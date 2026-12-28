@@ -1603,6 +1603,21 @@ UNG:['アジア騎兵師団（庫倫）','ウンゲルン軍','#d0a830','mon',0,
  SVN:['ベトナム国','南ベトナム','#c8b45a','mon',2,1,0,5,'バオ・ダイ','h:#e8c33a,#c0392b,#e8c33a,#c0392b,#e8c33a',.35,.35,[0,0,1,0],2,1,1,0],
  LAO:['ラオス王国','ラオス','#8a7ab0','mon',0,0,0,1,'シーサワーンウォン','v:#c0392b,#c0392b',.5,.3,[0,0,0,0],0,1,0,0],
  KHM:['カンボジア王国','カンボジア','#a8804a','mon',1,0,0,2,'ノロドム・シハヌーク','h:#2a4a9a,#c0392b,#c0392b,#2a4a9a',.6,.4,[0,0,0,0],0,1,0,0],
+ // 植民地から生まれうる国
+ GRL:['グリーンランド自治領','グリーンランド','#a8c4cc','dem',0,0,0,0,'臨時政府','h:#eee,#c0392b',.45,.4,[0,0,0,0],2,1,1,0],
+ WIF:['西インド連邦','西インド連邦','#5f9ab0','dem',0,0,0,0,'臨時政府','h:#2a5aa0,#eee,#2a5aa0,#eee,#2a5aa0',.45,.4,[0,0,0,0],2,1,1,0],
+ PRI:['プエルトリコ共和国','プエルトリコ','#b87a7a','dem',0,0,0,0,'臨時政府','h:#c0392b,#eee,#c0392b,#eee,#c0392b',.45,.4,[0,0,0,0],2,1,1,0],
+ GUY:['ギアナ連邦','ギアナ','#6a9a5a','dem',0,0,0,0,'臨時政府','h:#2e8a4a,#e8c33a,#c0392b',.45,.4,[0,0,0,0],2,1,1,0],
+ ESH:['西サハラ','西サハラ','#c8b088','dem',0,0,0,0,'臨時政府','h:#1a1a1a,#eee,#2e7a4a',.45,.4,[0,0,0,0],2,1,1,0],
+ MLT:['マルタ','マルタ','#c89a9a','dem',0,0,0,0,'臨時政府','v:#eee,#c0392b',.45,.4,[0,0,0,0],2,1,1,0],
+ CYP:['キプロス','キプロス','#c8a860','dem',0,0,0,0,'臨時政府','h:#eee,#d08a30,#eee',.45,.4,[0,0,0,0],2,1,1,0],
+ SYE:['南アラビア連邦','南アラビア','#a89868','dem',0,0,0,0,'臨時政府','h:#1a1a1a,#2e8a4a,#2a5aa0',.45,.4,[0,0,0,0],2,1,1,0],
+ BSW:['バストランド・スワジランド','バストランド','#7a9a88','dem',0,0,0,0,'臨時政府','h:#2a5aa0,#eee,#2e8a4a',.45,.4,[0,0,0,0],2,1,1,0],
+ MUS:['モーリシャス','モーリシャス','#8a7ab8','dem',0,0,0,0,'臨時政府','h:#c0392b,#2a4a9a,#e8c33a,#2e8a4a',.45,.4,[0,0,0,0],2,1,1,0],
+ HKG:['香港','香港','#c07a7a','dem',0,0,0,0,'臨時政府','v:#2a4a9a,#c0392b',.45,.4,[0,0,0,0],2,1,1,0],
+ TLS:['東ティモール','東ティモール','#a8705a','dem',0,0,0,0,'臨時政府','h:#c0392b,#e8c33a,#1a1a1a',.45,.4,[0,0,0,0],2,1,1,0],
+ MIC:['ミクロネシア連邦','ミクロネシア','#7ab0c8','dem',0,0,0,0,'臨時政府','ic:#5a9ac8,#eee,x_Star',.45,.4,[0,0,0,0],2,1,1,0],
+ OCN:['太平洋諸島連邦','太平洋諸島','#5aa0a0','dem',0,0,0,0,'臨時政府','ic:#1f6a80,#e8c33a,x_Star',.45,.4,[0,0,0,0],2,1,1,0],
 };
 // 植民地の州と、そこから生まれる国。中核として扱う
 const COLO={SUD:'ヌビア ハルツーム ポートスーダン 北ダルフール ゲジラ 北コルドファン 南ダルフール 南コルドファン 上ナイル 西バハル・アル・ガザール 中央エクアトリア',
@@ -1623,7 +1638,10 @@ ROD:'北ローデシア北部 フォート・ジェームソン ニヤサラン�
 MAD:'マダガスカル北部 アンタナナリボ東部 アンタナナリボ オート・マジーアラ コモロ',
 MLY:'北ボルネオ ペナン ジョホール サラワク',
 CEY:'コロンボ',
-PNG:'パプア セピック カイザー・ヴィルヘルムスラント ガダルカナル',
+PNG:'パプア セピック カイザー・ヴィルヘルムスラント ガダルカナル ノイポンメルン',
+GRL:'北東グリーンランド カースートスップ セルメルソーク ケカッタ クヤレック',WIF:'デンマーク領西インド バハマ ジャマイカ ベリーズ スフレ トリニダード キュラソー セント・ジョン教区',PRI:'プエルトリコ',GUY:'英領ギアナ スリナム',
+ESH:'タルファヤ サギア・エル・ハムラ スペイン領サハラ リオ・デ・オロ',MLT:'マルタ',CYP:'キプロス',SYE:'ハドラマウト アデン',BSW:'スワジランド バストランド',MUS:'モーリシャス セント・ローイス',HKG:'香港',TLS:'ポルトガル領ティモール',
+MIC:'北マリアナ マーシャル諸島 ポナペ パラオ グアム',OCN:'タヒチ ニューヘブリディーズ ウォリス・フツナ ニューカレドニア ドイツ領サモア アメリカ領サモア キリバス フィジー ヴァヴァウ諸島',
 OMA:'マスカット 休戦オマーン ドファール カタール クウェート',
 TAI:'台湾北部 台湾南部'};
 const MAJORS=['GER','AUH','FRA','ENG','RUS','ITA','TUR','JAP','USA'];
@@ -2110,6 +2128,283 @@ const AIRMIS=[['待機',''],['制空','敵機を排除し航空優勢を得る']
 const AIRZ=[['ブリテン島',-2,53.5],['アイルランド',-8,53.2],['北フランス',2,49.5],['南フランス',2,44.8],['低地諸国',5,51.5],['ラインラント',8,50],['北ドイツ',11,53],['南ドイツ',11,49],['プロイセン',17,53],['東プロイセン',21,54.2],['アルプス',10,46.5],['ボヘミア',15,49.8],['ポーランド',20.5,52],['ガリツィア',23,49.6],['ハンガリー',19.5,47],['トランシルヴァニア',24.5,46.6],['ワラキア',25.5,44.5],['セルビア',21,44],['ブルガリア',25,42.6],['マケドニア',22,41],['ギリシャ',22.5,38.5],['北イタリア',10.5,45],['南イタリア',15.5,40.8],['イベリア北部',-4,42.3],['イベリア南部',-5,38.4],['スカンディナヴィア南部',12,60],['スカンディナヴィア北部',18,66.5],['フィンランド',26,62],['デンマーク',9.8,56],['バルト地方',24.5,57],['白ルーシ',28,54],['西ウクライナ',28,49.6],['東ウクライナ',35,49],['黒海沿岸',33,46.5],['モスクワ',38,55.5],['ペトログラード',31,59.5],['ヴォルガ',47,53],['コーカサス',44,42.5],['ウラル',58,56],['北ロシア',45,64],['トラキア',28,41],['アナトリア西部',30,39],['アナトリア東部',39,39.2],['シリア',37.5,34.5],['メソポタミア',44,33],['アラビア',46,24],['エジプト',31,28],['リビア',17,29],['マグリブ',2,34],['モロッコ',-6,32],['ペルシア',54,33],['中央アジア',65,43],['西シベリア',75,57],['東シベリア',105,58],['極東ロシア',135,55],['満洲',126,46],['華北',114,38],['華中',113,31],['華南',111,24.5],['西部中国',98,35],['モンゴル',104,46],['朝鮮',127,38],['日本列島',138,36.5],['北海道',143,43.5],['台湾',121,24],['インドシナ',105,16],['シャム・ビルマ',98,19],['北インド',78,27],['南インド',78,15],['蘭印西部',105,-2],['蘭印東部',122,-3],['フィリピン',122,13],['ニューギニア',144,-6],['豪州東部',147,-30],['豪州西部',122,-26],['サハラ',5,22],['西アフリカ',-5,11],['中部アフリカ',18,3],['東アフリカ',37,-3],['アフリカの角',43,9],['スーダン',30,14],['南部アフリカ',24,-24],['米国東部',-80,39],['米国中部',-95,40],['米国西部',-115,40],['カナダ東部',-78,50],['カナダ西部',-112,54],['メキシコ',-102,23],['中米・カリブ',-80,17],['南米北部',-65,4],['ブラジル',-48,-13],['アンデス',-74,-13],['南米南部',-65,-34],['北極圏',-40,74]];
 
 Object.assign(FLAVOR_NAMES,{WUK:['ミロン・タルナフスキー','オレクサンデル・フレーコフ','ドミトロ・ヴィトフスキー'],SVS:['アントニーン・ヤノウシェク'],CLT:['ルツィヤン・ジェリゴフスキ'],WRV:['パーヴェル・ベルモント＝アヴァーロフ','リューディガー・フォン・デア・ゴルツ'],SIL:['マチェイ・ミェルジンスキ','カロル・グジェシク'],CRN:['ガブリエーレ・ダンヌンツィオ','グイード・ケッレル'],FRD:['アリ・アールトネン','フーゴ・サルメラ'],SBR:['ゲオルギ・ディミトロフ','ヴァシル・コラロフ']});
+
+// ==== regions.js
+// 傀儡国や独立国として建てられる、地方と民族の国。中核には数えず、講和・占領・独立のときだけ候補になる
+// 記号|正式名（空なら 名前＋共和国）|名前|旗|州。旗が空なら、すでにある国に州だけを足す。国の順は保存と結びつくので、必ず最後に足す
+const PUPT=`
+BAY|バイエルン王国|バイエルン|h:#eee,#5a9ad0|ニーダーバイエルン オーバーバイエルン シュヴァーベン フランケン
+SAX|ザクセン自由州|ザクセン|h:#eee,#2e8a4a|ライプツィヒ ドレスデン ラウジッツ
+WUR|ヴュルテンベルク自由人民国|ヴュルテンベルク|h:#1a1a1a,#c0392b|ヴュルテンベルク
+BDN||バーデン|h:#e8c33a,#c0392b,#e8c33a|バーデン
+HNV|ハノーファー王国|ハノーファー|h:#e8c33a,#eee|ハノーファー オルデンブルク
+RHL||ラインラント|v:#2e8a4a,#eee,#c0392b|ラインラント モーゼル プファルツ ヴェストファーレン
+HES|ヘッセン人民国|ヘッセン|h:#c0392b,#eee|ヘッセン
+THU|テューリンゲン自由州|テューリンゲン|h:#eee,#c0392b|テューリンゲン
+MCK|メクレンブルク自由州|メクレンブルク|h:#2a5aa0,#e8c33a,#c0392b|メクレンブルク
+SHL|シュレースヴィヒ＝ホルシュタイン公国|シュレースヴィヒ＝ホルシュタイン|h:#2a5aa0,#eee,#c0392b|シュレースヴィヒ＝ホルシュタイン 北シュレースヴィヒ
+PRE|プロイセン自由州|プロイセン|h:#1a1a1a,#eee|ブランデンブルク ベルリン フォアポンメルン プロイセン領ザクセン ケーニヒスベルク 西プロイセン ポンメルン 南東プロイセン ノイマルク ニーダーシュレージエン
+ELS||エルザス＝ロートリンゲン|h:#c0392b,#eee|エルザス ロートリンゲン
+BRT||ブルターニュ|h:#1a1a1a,#eee,#1a1a1a,#eee,#1a1a1a|ブルターニュ
+NMD||ノルマンディー|ic:#b3201f,#e8c33a,crown|上ノルマンディー 下ノルマンディー
+OCC||オクシタニア|ic:#c0392b,#e8c33a,x_Star|ギュイエンヌ ラングドック ガスコーニュ プロヴァンス リムーザン オーヴェルニュ
+SVY|サヴォワ公国|サヴォワ|c:#c0392b,#eee|サヴォワ ドーフィネ
+COR||コルシカ|h:#eee,#1a1a1a,#eee|コルシカ
+BGY|ブルゴーニュ公国|ブルゴーニュ|h:#2a4a9a,#e8c33a,#c0392b|ブルゴーニュ フランシュ＝コンテ ローヌ
+PIC||ピカルディ|v:#2a4a9a,#eee,#e8c33a|フランドル ピカルディ
+LOR|ロレーヌ公国|ロレーヌ|v:#e8c33a,#c0392b,#e8c33a|ロレーヌ シャンパーニュ
+SCO|スコットランド王国|スコットランド|ic:#2a5aa0,#eee,crown|ハイランド スコットランド東部 スコットランド低地
+WLS||ウェールズ|h:#eee,#2e8a4a|ウェールズ
+ENL||イングランド|c:#eee,#c0392b|イングランド北部 ヨークシャー ランカシャー 東ミッドランド 西ミッドランド イーストアングリア イングランド南部 イングランド西部 大ロンドン イングランド南東部
+NIR|アルスター自治領|アルスター|c:#e8c33a,#c0392b|アルスター
+FLK|フォークランド諸島|フォークランド|v:#2a4a9a,#eee,#2e8a4a|フォークランド諸島 サウスジョージア トリスタンダクーニャ
+QUE||ケベック|c:#2a5aa0,#eee|ケベック
+NFL|ニューファンドランド自治領|ニューファンドランド|v:#2e8a4a,#eee,#c97a8a|ニューファンドランド・ラブラドール ニュー・ブランズウィック ノバスコシア ミクロン＝ラングラード
+WCN|西カナダ連邦|西カナダ|h:#2a5aa0,#e8c33a,#2e8a4a|ブリティッシュコロンビア アルバータ サスカチュワン マニトバ ユーコン
+NUN|ヌナブト|ヌナブト|v:#e8c33a,#eee|北極諸島 ノースウエスト準州
+TEX||テキサス|h:#2a4a9a,#eee,#c0392b|テキサス
+CAL||カリフォルニア|h:#eee,#eee,#c0392b|カリフォルニア ネバダ
+CSA|アメリカ連合国|アメリカ連合国|h:#c0392b,#eee,#c0392b|バージニア ノースカロライナ サウスカロライナ ジョージア フロリダ アラバマ ミシシッピ ルイジアナ アーカンソー テネシー テキサス
+HAW|ハワイ王国|ハワイ|h:#eee,#c0392b,#2a5aa0,#eee,#c0392b,#2a5aa0|ハワイ
+ALK||アラスカ|ic:#1f3a6a,#e8c33a,x_Star|アラスカ
+NEN|ニューイングランド連邦|ニューイングランド|h:#c0392b,#eee,#2e6a4a|メイン ニューハンプシャー バーモント マサチューセッツ
+DES|デザレット国|デザレット|h:#2a5aa0,#eee,#2a5aa0|ユタ アイダホ ネバダ
+CSC||カスカディア|h:#2a5aa0,#eee,#2e8a4a|ワシントン オレゴン アイダホ
+PLN|大平原連邦|大平原連邦|h:#e8c33a,#c0392b,#1a1a1a|ノースダコタ サウスダコタ モンタナ ワイオミング ネブラスカ カンザス
+GLK|五大湖連邦|五大湖連邦|h:#2a5aa0,#eee,#5a9ad0|ミシガン ウィスコンシン ミネソタ イリノイ インディアナ オハイオ アイオワ
+NMX||ニューメキシコ|h:#e8c33a,#c0392b,#e8c33a|アリゾナ ニューメキシコ
+SEQ|セコイヤ|セコイヤ|ic:#5a9ad0,#e8c33a,x_Star|オクラホマ
+EZO|蝦夷共和国|蝦夷|ic:#2a4a9a,#c0392b,x_Star|北海道 南樺太
+RYU|琉球国|琉球|h:#2a4a9a,#eee,#c0392b|沖縄
+OUU|奥羽越列藩同盟|奥羽|ic:#1a1a1a,#e8c33a,x_Star|北東北 南東北
+KYU||九州|h:#c0392b,#1a1a1a,#c0392b|北九州 南九州
+SKK||四国|h:#2e8a4a,#eee,#2a5aa0|四国
+NSJ|西日本連邦|西日本|h:#eee,#c0392b,#c0392b,#eee|近畿 山陽 山陰 東海 北陸
+SCL|シチリア王国|シチリア|h:#c0392b,#e8c33a|シチリア
+SRD||サルデーニャ|c:#eee,#c0392b|サルデーニャ
+NAP|ナポリ王国|ナポリ|h:#eee,#e8c33a,#eee|カンパニア アブルッツォ プッリャ カラブリア
+VNT|ヴェネツィア共和国|ヴェネツィア|ic:#8a1f1f,#e8c33a,x_Star|ヴェネト
+LMB||ロンバルディア|c:#eee,#c0392b|ロンバルディア
+PMT|ピエモンテ王国|ピエモンテ|c:#c0392b,#eee|ピエモンテ リグーリア
+TSC|トスカーナ大公国|トスカーナ|h:#c0392b,#eee,#c0392b|トスカーナ エミリア＝ロマーニャ
+PAP|教皇領|教皇領|v:#e8c33a,#eee|ラツィオ ウンブリア＝マルケ
+TYR||チロル|h:#eee,#c0392b|チロル 南チロル
+TRS|トリエステ自由地域|トリエステ|ic:#c0392b,#eee,x_Star|イストリア
+BOS||ボスニア|h:#2e8a4a,#e8c33a,#2e8a4a|ボスニア ヘルツェゴヴィナ
+SLO||スロベニア|h:#eee,#2a5aa0,#c0392b|カルニオラ ケルンテン
+BOH|ベーメン・メーレン保護領|ベーメン|h:#eee,#c0392b,#2a5aa0|ボヘミア モラヴィア ズデーテン
+SVK||||西スロヴァキア 東スロヴァキア
+CRO||||クロアチア スラヴォニア ダルマチア
+RUT|カルパト・ウクライナ|カルパト・ウクライナ|h:#5a9ad0,#e8c33a|ルテニア
+GLC|ガリツィア王国|ガリツィア|h:#2a5aa0,#c0392b,#e8c33a|プシェミシル レンベルク 西ガリツィア タルノポリ スタニスラウ
+TSV|トランシルヴァニア公国|トランシルヴァニア|h:#2a5aa0,#c0392b,#e8c33a|トランシルヴァニア北部 トランシルヴァニア南部
+BKV|ブコヴィナ公国|ブコヴィナ|v:#2a5aa0,#c0392b|北ブコヴィナ ブコヴィナ
+VOJ||ヴォイヴォディナ|h:#c0392b,#2a5aa0,#eee|ヴォイヴォディナ バナト
+IDL|イデル＝ウラル国|イデル＝ウラル|h:#5a9ad0,#e8c33a,#5a9ad0|カザン ウファ チェボクサリ ツァリョヴォコクシャイスク サランスク イジェフスク
+SBI||シベリア|h:#eee,#2e8a4a|トムスク オムスク ノヴォニコラエフスク クラスノヤルスク クズネツク チュメニ イルクーツク ミヌシンスク オブドルスク ベリョーゾヴォ クルガン
+YAK||ヤクート|h:#5a9ad0,#eee,#c0392b,#2e8a4a|ヤクーツク マガダン チュクチ カムチャツカ
+FER||||ハバロフスク アムール 沿海州 ビロビジャン ザバイカリエ 北サハリン
+BRY||ブリヤート|h:#2a5aa0,#eee,#e8c33a|ブリヤート
+URL||ウラル|h:#eee,#5a9ad0,#2e8a4a|ペルミ エカテリンブルク チェリャビンスク オレンブルク
+ALT||アルタイ|h:#eee,#5a9ad0,#eee,#5a9ad0|アルタイ ゴルノ＝アルタイスク
+TUV|タンヌ・トゥヴァ人民共和国|トゥヴァ|ic:#5a9ad0,#e8c33a,x_Star|ウリャンハイ
+KUB|クバーニ人民共和国|クバーニ|h:#2a5aa0,#a02a5a,#2e8a4a|クバーニ スタヴロポリ
+MTN|山岳共和国|北カフカース|h:#2e8a4a,#eee,#2e8a4a,#eee,#2e8a4a|ダゲスタン テレク チェチェン
+DNC|ドン共和国|ドン・コサック|h:#2a5aa0,#e8c33a,#c0392b|ドン
+KLM||カルムイク|h:#e8c33a,#5a9ad0,#e8c33a|カルムイク草原 アストラハン
+CRM||クリミア|h:#5a9ad0,#5a9ad0,#e8c33a|クリミア
+MLD|モルダヴィア民主共和国|モルダヴィア|v:#2a5aa0,#e8c33a,#c0392b|キシニョフ ベルツィ 南ベッサラビア ヤシ ガラツィ
+KRL||カレリア|h:#c0392b,#5a9ad0,#2e8a4a|カレリア ムルマンスク
+KMI||コミ|h:#2a5aa0,#2e8a4a,#eee|ウスチ＝シソリスク ネネツ
+NOV|ノヴゴロド共和国|ノヴゴロド|h:#eee,#e8c33a,#eee|ノヴゴロド プスコフ サンクトペテルブルク
+MSC|モスクワ大公国|モスクワ|ic:#b3201f,#e8c33a,crown|モスクワ トヴェリ ヤロスラヴリ ヴラジーミル リャザン カルーガ トゥーラ コストロマ イヴァノヴォ
+VLG|ヴォルガ連邦|ヴォルガ|h:#5a9ad0,#eee,#5a9ad0|サマラ サラトフ シンビルスク ツァリーツィン ペンザ
+PMR|ポモリエ|ポモリエ|h:#eee,#2a5aa0,#1a1a1a|アルハンゲリスク ヴォログダ
+UZB||ウズベク|h:#5a9ad0,#eee,#2e8a4a|タシケント
+KHV|ヒヴァ・ハン国|ヒヴァ|h:#2e6a4a,#1a1a1a|ヒヴァ
+BKH|ブハラ・アミール国|ブハラ|h:#2e8a4a,#c0392b|東ブハラ
+TKM||トルクメン|h:#2e8a4a,#8a1f1f,#2e8a4a|アシハバード クラスノヴォツク チャルジュイ
+KGZ||キルギス|ic:#c0392b,#e8c33a,x_Star|ピシュペク
+KAZ||||カザリンスク
+MAN||||奉天 吉林 黒河 チチハル ハルビン 錦州 熱河 呼倫貝爾 関東州
+MEN||||チャハル 綏遠 アラシャン
+UYG|東トルキスタン共和国|東トルキスタン|ic:#5a9ad0,#eee,x_WeatherNight|ウルムチ ハミ カシュガル ホータン
+KGT|甘粛自治政府|甘粛|h:#e8c33a,#2e8a4a|蘭州 粛州 西寧 玉樹
+SHU|蜀国|四川|h:#c0392b,#e8c33a,#c0392b|成都 重慶
+YUE|広東自治政府|広東|h:#c0392b,#2a4a9a|広州 潮州 雷州・海南
+GNX|広西自治政府|広西|h:#2e8a4a,#e8c33a|広西
+DIA|雲南自治政府|雲南|h:#c0392b,#e8c33a,#2e8a4a|大理 昆明
+QIN|陝西自治政府|陝西|h:#1a1a1a,#e8c33a|陝西
+GUI|貴州自治政府|貴州|h:#2e8a4a,#eee,#2e8a4a|貴州
+MIN|福建人民政府|福建|h:#c0392b,#5a9ad0|福建
+JNG|江南自治政府|江南|h:#e8c33a,#eee,#2a5aa0|江蘇南部 浙江 安徽 江西 蘇北
+CHU|両湖自治政府|両湖|h:#c0392b,#1a1a1a,#e8c33a|湖北 湖南
+SDG|山東自治政府|山東|h:#e8c33a,#5a9ad0|山東東部 済南 膠州湾
+HBE|華北自治政府|華北|h:#c0392b,#e8c33a,#2a5aa0,#eee,#1a1a1a|北京 天津 保定 山西 河南
+KHA|カム|カム|h:#c0392b,#e8c33a,#8a1f1f|西康 チャムド
+KUR|クルディスタン王国|クルディスタン|h:#c0392b,#eee,#2e8a4a|ディヤルバクル ヴァン ハルプト ウルファ モースル ケルマーンシャー
+PNT||ポントス|h:#e8c33a,#1a1a1a|トレビゾンド サムスン
+ION|イオニア自治領|イオニア|c:#5a9ad0,#eee|スミルナ
+KNS|海峡自由国|海峡自由国|h:#5a9ad0,#eee,#c0392b|コンスタンティノープル 東トラキア ダーダネルス
+MKD||マケドニア|ic:#c0392b,#e8c33a,x_Star|マケドニア ピリン マケドニア沿岸
+KSV||コソヴォ|ic:#2a4a9a,#e8c33a,x_Star|コソヴォ サンジャク
+TRC|トラキア共和国|トラキア|h:#2e8a4a,#1a1a1a,#eee|西トラキア ロドピ
+CLK||キリキア|h:#c0392b,#2a5aa0,#e8a03a|キリキア
+ANT|アナトリア国|アナトリア|h:#c0392b,#eee,#5a9ad0|アンゴラ コンヤ カイセリ スィヴァス カスタモヌ キュタヒヤ ブルサ アンタルヤ
+ASI|アスィール首長国|アスィール|h:#2e8a4a,#eee|アスィール
+SHM|シャンマル首長国|シャンマル|h:#2a4a9a,#c0392b|ハーイル西部 ハーイル
+HSS|アハサー首長国|アハサー|h:#2e8a4a,#c0392b|ハサー ハサー南東部
+DOD|エーゲ諸島|エーゲ諸島|c:#2a5aa0,#eee|ドデカネス 北エーゲ諸島
+EPR|北イピロス自治共和国|イピロス|c:#5a9ad0,#eee|イピロス 南アルバニア
+KUW|クウェート首長国|クウェート|h:#2e8a4a,#eee,#c0392b|クウェート
+QAT|カタール首長国|カタール|v:#eee,#7a1f3a|カタール
+UAE|休戦オマーン首長国|休戦オマーン|v:#c0392b,#eee,#2e8a4a|休戦オマーン
+AZB|アゼルバイジャン国民政府|南アゼルバイジャン|h:#5a9ad0,#c0392b,#2e8a4a|西アーザルバーイジャーン 東アーザルバーイジャーン
+ARS|アラビスタン首長国|アラビスタン|h:#2e8a4a,#eee,#1a1a1a|フーゼスターン
+BLC|カラート・ハン国|バローチスターン|h:#2e8a4a,#c0392b|スィースターン・バルーチェスターン バローチスターン
+KHS|ホラーサーン自治政府|ホラーサーン|h:#e8c33a,#5a9ad0|ラザヴィー・ホラーサーン 南ホラーサーン
+FRS|ファールス|ファールス|h:#2a5aa0,#e8c33a|ファールス ホルモズガーン ケルマーン
+HRT|ヘラート首長国|ヘラート|h:#1a1a1a,#2e8a4a|ヘラート
+AFT|アフガン・トルキスタン|アフガン・トルキスタン|h:#2e8a4a,#5a9ad0|バルフ
+PTN|パシュトゥーニスタン|パシュトゥーニスタン|h:#c0392b,#1a1a1a,#c0392b|北西辺境州 カンダハール ガズニー ヘルマンド
+PAK||||北西辺境州 パンジャーブ シンド バローチスターン
+BNG||ベンガル|h:#1f6a4a,#c0392b,#1f6a4a|ベンガル ラジシャヒ ダッカ
+KSM|カシミール藩王国|カシミール|h:#c0392b,#e8c33a|カシミール ギルギット ラダック
+HYD|ハイデラバード藩王国|ハイデラバード|h:#e8c33a,#eee,#e8c33a|ハイデラバード
+MYS|マイソール藩王国|マイソール|h:#8a1f1f,#c0392b|マイソール
+TVC|トラヴァンコール藩王国|トラヴァンコール|ic:#c0392b,#eee,crown|トラヴァンコール
+DRV|ドラヴィダ・ナードゥ|ドラヴィダ|h:#1a1a1a,#c0392b|マドラス マドラス北部 マイソール トラヴァンコール
+SIK|シク国|シク|ic:#e08a30,#1f3a6a,g_crossedsabres|アムリトサル シムラー パンジャーブ
+RJP|ラージプーターナー連合|ラージプーターナー|h:#c0392b,#e8c33a,#eee,#2e8a4a,#2a5aa0|ラージプーターナー グジャラート
+ASM||アッサム|h:#c0392b,#eee,#2e8a4a|アッサム メーガーラヤ ミゾラム マニプル 北東辺境地区
+MRT|マラーター連合|マラーター|h:#e08a30,#e08a30|ボンベイ 中央州
+ORS||オリッサ|h:#e8c33a,#2a5aa0|オリッサ ジャールカンド チャッティースガル ビハール
+HDS|ヒンドゥスターン|ヒンドゥスターン|h:#e08a30,#eee,#2e8a4a|デリー 連合州 ウッタラーカンド ビハール 中央州
+SHN|シャン連邦|シャン|h:#e8c33a,#2e8a4a,#c0392b|シャン
+KCN|カチン国|カチン|h:#c0392b,#2e8a4a|カチン ザガイン
+KRN|コートレイ|カレン|h:#c0392b,#eee,#2a5aa0|テナセリム モン
+CTL||カタルーニャ|h:#e8c33a,#c0392b,#e8c33a,#c0392b,#e8c33a,#c0392b,#e8c33a|カタルーニャ ルション
+BSQ|バスク国|バスク|c:#c0392b,#eee|バスク＝ナバラ
+GLI||ガリシア|h:#eee,#5a9ad0,#eee|ガリシア
+ADL||アンダルシア|h:#2e8a4a,#eee,#2e8a4a|アンダルシア西部 アンダルシア東部
+VLC||バレンシア|h:#5a9ad0,#e8c33a,#c0392b|バレンシア バレアレス ムルシア
+ARA|アラゴン連合|アラゴン|h:#c0392b,#1a1a1a|アラゴン
+ASU||アストゥリアス|c:#5a9ad0,#e8c33a|アストゥリアス レオン
+KNI||カナリア諸島|v:#eee,#5a9ad0,#e8c33a|カナリア諸島
+CPV||カーボベルデ|h:#2a4a9a,#eee,#c0392b,#eee,#2a4a9a|カーボベルデ
+STP||サントメ|h:#2e8a4a,#e8c33a,#2e8a4a|サントメ
+GNB||ギニアビサウ|h:#e8c33a,#2e8a4a|ポルトガル領ギニア
+FLN||フランデレン|ic:#e8c33a,#1a1a1a,g_eagleemblem|アントウェルペン フランデレン ブラバント
+WAL||ワロン|ic:#e8c33a,#c0392b,g_eagleemblem|エノー リエージュ アルデンヌ
+KTG|カタンガ国|カタンガ|h:#c0392b,#2e8a4a,#eee|カタンガ
+KAS|南カサイ|カサイ|h:#c0392b,#e8c33a,#2e8a4a|東カサイ 西カサイ
+RWA|ルワンダ＝ウルンディ王国|ルワンダ＝ウルンディ|h:#c0392b,#e8c33a,#2e8a4a|ルワンダ ウルンディ
+FRI||フリースラント|h:#2a5aa0,#eee,#2a5aa0,#eee,#2a5aa0|フリースラント
+ACE|アチェ・スルタン国|アチェ|ic:#c0392b,#eee,x_WeatherNight|アチェ
+JVA||ジャワ|h:#c0392b,#eee,#2e8a4a|東ジャワ 中部ジャワ バタヴィア
+SMT||スマトラ|h:#1a1a1a,#c0392b,#e8c33a|北スマトラ 西スマトラ 南スマトラ ジャンビ リアウ
+BNO||ボルネオ|h:#e8c33a,#eee,#1a1a1a|東カリマンタン 西カリマンタン 中部カリマンタン 南カリマンタン 北ボルネオ サラワク
+SLW|東インドネシア国|東インドネシア|h:#c0392b,#eee,#2a5aa0|中部スラウェシ 南スラウェシ 南東スラウェシ モルッカ諸島 小スンダ列島
+WPG||西パプア|h:#2a4a9a,#eee,#2a4a9a,#eee|蘭領ニューギニア フォーヘルコップ
+AZW||アザワド|h:#2e8a4a,#c0392b,#1a1a1a|トンブクトゥ ガオ タマンラセット
+SEN||セネガル|v:#2e8a4a,#e8c33a,#c0392b|セネガル
+MLI|マリ|マリ|v:#2e8a4a,#e8c33a,#c0392b|バマコ トンブクトゥ ガオ
+CIV||コートジボワール|v:#e08a30,#eee,#2e8a4a|ブアケ アビジャン
+DAH|ダホメ王国|ダホメ|h:#e8c33a,#c0392b,#2e8a4a|ダホメ
+NGR||ニジェール|h:#e08a30,#eee,#2e8a4a|アガデス タウア ザンデール
+UVO||オートボルタ|h:#1a1a1a,#eee,#c0392b|ワガドゥグー ウエ
+MRN||モーリタニア|ic:#2e7a4a,#e8c33a,x_WeatherNight|ティリス・ゼムール ポール＝エティエンヌ ホズ・エッ・シャルギ ヌアクショット
+GIN||ギニア|v:#c0392b,#e8c33a,#2e8a4a|仏領ギニア マムー ゲケドゥ
+GMB||ガンビア|h:#c0392b,#2a4a9a,#2e8a4a|ガンビア
+SLE||シエラレオネ|h:#2e8a4a,#eee,#5a9ad0|シエラレオネ
+TCD||チャド|v:#2a4a9a,#e8c33a,#c0392b|ボルク ワダイ カネム バタ 東マヨ・ケッビ
+CAF||中央アフリカ|h:#2a4a9a,#eee,#2e8a4a,#e8c33a|ウバンギ東部 ウバンギ・シャリ ムバイキ
+GBN||ガボン|h:#2e8a4a,#e8c33a,#2a5aa0|エスチュエール ウォレウ・ンテム リーブルヴィル オイェム
+CGB|コンゴ共和国|ブラザヴィル・コンゴ|h:#2e8a4a,#e8c33a,#c0392b|サンガ ブラザヴィル ウェッソ
+TGO||トーゴ|h:#2e8a4a,#e8c33a,#2e8a4a,#e8c33a,#2e8a4a|北トーゴラント トーゴラント
+DJB||ジブチ|h:#5a9ad0,#2e8a4a|ジブチ
+CMR|コモロ|コモロ|h:#e8c33a,#eee,#c0392b,#2a5aa0|コモロ
+TNK|トンキン保護国|トンキン|h:#e8c33a,#c0392b,#e8c33a|ハイフォン イエンバイ ハノイ
+ANN|安南国|安南|ic:#e8c33a,#c0392b,crown|ゲアン フエ ビンディン 安南南部
+CCH|コーチシナ共和国|コーチシナ|h:#e8c33a,#5a9ad0,#eee,#5a9ad0,#e8c33a|コーチシナ
+BIA||ビアフラ|h:#c0392b,#1a1a1a,#2e8a4a|エヌグ
+HSA|ソコト帝国|北ナイジェリア|h:#2e8a4a,#eee|ソコト カノ カドゥナ ボルノ プラトー アダマワ
+YRB||ヨルバ|h:#5a9ad0,#2e8a4a,#c0392b|オヨ オンド
+UGA|ブガンダ王国|ブガンダ|v:#2a4a9a,#eee,#2a4a9a|ムバレ ブガンダ
+DAR|ダルフール・スルタン国|ダルフール|h:#2e8a4a,#eee,#1a1a1a|北ダルフール 南ダルフール
+SSD||南スーダン|h:#1a1a1a,#c0392b,#2e8a4a|上ナイル 西バハル・アル・ガザール 中央エクアトリア
+ZMB||北ローデシア|h:#2e8a4a,#e08a30|北ローデシア北部 フォート・ジェームソン バロツェランド カッパーベルト リヴィングストン
+SRH||南ローデシア|v:#2e8a4a,#eee,#2e8a4a|ソールズベリー ブラワヨ
+NYS||ニヤサランド|h:#1a1a1a,#c0392b,#2e8a4a|ニヤサランド ニヤサランド北部
+BCH||ベチュアナランド|h:#5a9ad0,#1a1a1a,#5a9ad0|東ベチュアナランド 西ベチュアナランド
+TVL|トランスヴァール共和国|トランスヴァール|h:#c0392b,#eee,#2a4a9a|北トランスヴァール トランスヴァール 西トランスヴァール
+OFS|オレンジ自由国|オレンジ自由国|h:#eee,#e08a30,#eee,#e08a30,#eee|オレンジ川
+ZUL|ズールー王国|ズールー|h:#c0392b,#2e8a4a,#e8c33a|ナタール
+CPC|ケープ自治領|ケープ|h:#2a4a9a,#e08a30|北ケープ 東ケープ 西ケープ
+TIG|ティグレ|ティグレ|h:#c0392b,#e8c33a|ティグレ
+ORM|オロミア|オロミア|h:#1a1a1a,#c0392b,#eee|南部諸民族 ディレ・ダワ
+AMH|アムハラ王国|アムハラ|h:#2e8a4a,#e8c33a,#c0392b|アムハラ アディスアベバ
+OGD|オガデン|オガデン|h:#2e8a4a,#c0392b,#5a9ad0|オガデン境界
+KNY||ケニア|h:#1a1a1a,#c0392b,#2e8a4a|リフトバレー ナイロビ モンバサ
+MND||ミンダナオ|h:#e8c33a,#2e8a4a|サンボアンガ半島 ダバオ カガヤン・デ・オロ
+CYR|キレナイカ首長国|キレナイカ|ic:#1a1a1a,#eee,x_WeatherNight|キレナイカ クフラ
+TRP||トリポリタニア|ic:#5a9ad0,#2e8a4a,x_Star|トリポリタニア
+FZN|フェザーン|フェザーン|h:#c0392b,#e8c33a|フェザーン
+RIF||リーフ|ic:#b3201f,#eee,x_WeatherNight|スペイン領モロッコ
+LNN|ラーンナー王国|ラーンナー|h:#c0392b,#eee,#c0392b|チエンマイ ラムパーン
+ISN|イーサーン|イーサーン|h:#2a4a9a,#c0392b,#2a4a9a|ノーンカーイ ウボンラーチャターニー ナコーンラーチャシーマー
+PTT|パタニ・スルタン国|パタニ|h:#2e8a4a,#eee,#c0392b|ソンクラー
+RML|東ルメリア自治州|東ルメリア|h:#eee,#2e8a4a,#c0392b|東ルメリア ブルガス
+DBR|ドブロジャ|ドブロジャ|h:#e8c33a,#5a9ad0|南ドブロジャ 北ドブロジャ
+WLC|ワラキア公国|ワラキア|h:#2a5aa0,#e8c33a|ピテシュティ プロイェシュティ オルテニア ブカレスト
+SKN||スコーネ|c:#c0392b,#e8c33a|スコーネ
+NRL||ノールランド|h:#eee,#5a9ad0,#2e8a4a|ノールランド南部 ヴェステルボッテン
+GTL||ゴットランド|c:#e8c33a,#2e8a4a|ゴットランド
+SAP|サーミ|サーミ|v:#c0392b,#2a5aa0,#2e8a4a,#e8c33a|フィンマルク ヌールラン ノールボッテン ラップランド
+FAR|フェロー諸島|フェロー諸島|c:#eee,#c0392b|フェロー諸島
+RMD|ロマンディ|ロマンディ|h:#2e8a4a,#eee|スイス西部
+YUC||ユカタン|h:#2e8a4a,#c0392b,#eee,#c0392b|ユカタン カンペチェ
+CPS||チアパス|h:#2e8a4a,#eee,#c0392b|チアパス オアハカ
+RGR|リオ・グランデ共和国|リオ・グランデ|h:#c0392b,#eee,#1a1a1a|ヌエボ・レオン コアウイラ タマウリパス
+SNR||ソノラ|v:#c0392b,#eee|ソノラ シナロア チワワ
+BJC||バハ・カリフォルニア|h:#e8c33a,#2a5aa0|バハ・カリフォルニア バハ・カリフォルニア・スル
+AMZ||アマゾニア|h:#eee,#c0392b,#eee|アマゾナス ロライマ ロンドニア パラー アマパー
+ACR|アクレ共和国|アクレ|h:#e8c33a,#2e8a4a|アクレ
+EQC|赤道連邦|赤道連邦|c:#5a9ad0,#eee|ペルナンブーコ パライバ リオグランデ・ド・ノルテ セアラー アラゴアス ピアウイ マラニョン
+RGS|リオグランデ共和国|リオグランデ|h:#2e8a4a,#c0392b,#e8c33a|リオグランデ・ド・スル サンタカタリーナ パラナ
+SPL||サンパウロ|h:#1a1a1a,#eee,#1a1a1a,#eee,#1a1a1a|サンパウロ
+MGR||マットグロッソ|h:#2a5aa0,#eee,#2e8a4a|マットグロッソ マットグロッソ・ド・スル
+BHI||バイーア|h:#eee,#c0392b,#eee,#c0392b|バイーア
+MGS||ミナス|h:#eee,#c0392b,#eee|ミナスジェライス
+PTG||パタゴニア|h:#5a9ad0,#eee,#2e8a4a|ネウケン リオネグロ チュブ リオ・ガジェゴス アイセン マゼラン
+ENR|エントレ・リオス共和国|エントレ・リオス|h:#5a9ad0,#c0392b,#5a9ad0|エントレ・リオス コリエンテス
+CUY||クージョ|h:#5a9ad0,#eee,#8a1f1f|メンドーサ サンフアン サンルイス
+BUE|ブエノスアイレス国|ブエノスアイレス|h:#5a9ad0,#eee|ブエノスアイレス
+TCM||トゥクマン|h:#eee,#5a9ad0,#eee|トゥクマン サルタ サンティアゴ・デル・エステロ
+ARC|アラウカニア・パタゴニア王国|アラウカニア|h:#2a5aa0,#eee,#2e8a4a|ラ・アラウカニア
+NTC|北部硝石共和国|北チリ|h:#c0392b,#e8c33a,#2a5aa0|タラパカ アントファガスタ
+SPU|南ペルー共和国|南ペルー|v:#2e8a4a,#c0392b,#eee|クスコ プーノ アレキパ イカ
+LRT||ロレート|h:#2e8a4a,#eee,#5a9ad0|ロレート ウカヤリ
+SCZ||サンタクルス|h:#2e8a4a,#eee,#2e8a4a|サンタクルス ベニ
+ANQ||アンティオキア|h:#eee,#2e8a4a|アンティオキア
+CUC||カウカ|h:#e8c33a,#2a5aa0,#c0392b|バジェ・デル・カウカ ナリーニョ
+ZLA||スリア|h:#2a5aa0,#1a1a1a|スリア タチラ
+GYQ|グアヤキル自由州|グアヤキル|h:#5a9ad0,#eee,#5a9ad0,#eee,#5a9ad0|グアヤス
+WAU||西オーストラリア|v:#e8c33a,#1a1a1a|西オーストラリア
+QLD||クイーンズランド|v:#8a1f3a,#eee|クイーンズランド
+TAS||タスマニア|h:#1f4a3a,#c0392b,#e8c33a|タスマニア
+AOT|アオテアロア|アオテアロア|h:#1a1a1a,#eee,#c0392b|オークランド
+SIS|ニュージーランド南島|南島|h:#2a5aa0,#2e8a4a|オタゴ カンタベリー
+COK|クック諸島|クック諸島|ic:#2e7a4a,#e8c33a,x_Star|ラロトンガ
+ORI|オリエンテ共和国|オリエンテ|h:#c0392b,#1a1a1a|サンティアーゴ・デ・クーバ
+WIF||||アンティル諸島
+GUY||||仏領ギアナ
+MUS||||レユニオン ケルゲレン諸島
+`;
+const PUPS={};{let k=0;for(const l of PUPT.trim().split('\n')){const[t,f,n,fl,s]=l.split('|');for(const x of s.split(' '))(PUPS[x]=PUPS[x]||[]).push(t);if(!fl)continue;
+ // 色は順に色相をずらして決める
+ const h=k++*137.5%360,q=x=>{const a=(x+h/30)%12,c=[.5,.58,.44][k%3];return Math.round(255*(c-.17*Math.max(-1,Math.min(a-3,9-a,1)))).toString(16).padStart(2,'0')};
+ COUNTRY[t]=[f||n+'共和国',n,'#'+q(0)+q(8)+q(4),'dem',0,0,0,0,'臨時政府',fl,.45,.4,[0,0,0,0],2,1,1,0]}}
 
 // ==== tech45.js
 // ================================================================ 1921〜1945年の技術。data.js の表に続きを足す（idは保存に残るので、変えずに末尾へ足すこと）
@@ -4177,8 +4472,9 @@ const isClaim=(s,i)=>G.claim[s]&&G.claim[s].includes(i);
 // ---- 州の種別。中核は、その民族が住む地（民族）と、国が自国の一部と唱える地（請求）に分かれる
 const CLM_OWN={AUH:['HUN'],RUS:['JAP'],TUR:[],ENG:[],RAJ:[],CHI:[]},CLM_X={ENG:'アルスター',TUR:'スミルナ コンスタンティノープル 東トラキア'},
  CLM_L={FRA:'エルザス ロートリンゲン',GER:'ポーゼン クルム オーバーシュレージエン',POL:'ポンメルン 南東プロイセン ノイマルク ニーダーシュレージエン ヴィリニュス',LIT:'メーメル ヴィリニュス',CZE:'ズデーテン',DEN:'シュレースヴィヒ＝ホルシュタイン',GRE:'スミルナ コンスタンティノープル',SER:'マケドニア コソヴォ',ROM:'南ドブロジャ',JAP:'北サハリン',BUL:'東トラキア'};
+let PUPM=null;const pupOf=s=>{if(!PUPM||PUPM.m!==M){PUPM=M.S_.map((q,k)=>q?(PUPS[M._sn0?M._sn0[k]:q.n]||[]).map(t=>TI[t]):[]);PUPM.m=M}return PUPM[s]};
 let CLMC=null;const coreK=(s,i)=>{if(!isCore(s,i))return'';if(!CLMC||CLMC.m!==M){CLMC=new Map();CLMC.m=M}const k=s*NC+i;let v=CLMC.get(k);if(v)return v;const t=TL[i-1]==='SOV'?'RUS':TL[i-1],q=M.S_[s],has=L=>L&&L.split(' ').includes(q.n);
- if(!q.cores.includes(t)&&t!=='CRE')v='clm';else if(has(CLM_L[t]))v='clm';else if(CLM_OWN[t]&&!has(CLM_X[t])&&q.cores.some(x=>x!==t&&!CLM_OWN[t].includes(x)))v='clm';else v='nat';CLMC.set(k,v);return v};
+ if(!q.cores.includes(t)&&t!=='CRE'&&!pupOf(s).includes(i))v='clm';else if(has(CLM_L[t]))v='clm';else if(CLM_OWN[t]&&!has(CLM_X[t])&&q.cores.some(x=>x!==t&&!CLM_OWN[t].includes(x)))v='clm';else v='nat';CLMC.set(k,v);return v};
 // 中核でない領土は、首都のある本土と陸で続けば編入地、離れていれば植民地
 const COLP=['KAZ','TKS'];
 function stKinds(){let h=7;for(let s=1;s<=M.SN;s++)h=Math.imul(h,31)+(G.so[s]||0)+G.core[s].length*131|0;for(let i=1;i<NC;i++)h=Math.imul(h,31)+(C(i).capp||0)|0;if(G._kd&&G._kh===h)return G._kd;const K=new Array(M.SN+1).fill(''),land=new Uint8Array(M.SN+1);
@@ -4332,7 +4628,8 @@ function initRuntime(){
  G._air={};G._nav={};G._sup=new Float32Array(M.P+1).fill(1);reindex();tally();scanFronts();
 }
 const atAdd=d=>{(G._at[d.p]||(G._at[d.p]=[])).push(d)},atDel=d=>{const l=G._at[d.p];if(l){const i=l.indexOf(d);if(i>=0)l.splice(i,1);if(!l.length)G._at[d.p]=null}};
-const saveStr=()=>JSON.stringify(G,(k,v)=>k[0]==='_'?undefined:typeof v==='number'&&!Number.isInteger(v)?Math.round(v*1e4)/1e4:v);
+const saveTrim=()=>{const c=G.c.slice();while(c.length>1){const x=c[c.length-1];if(x.ex||x.cap||x.tpl.length||isP(x.i))break;c.pop()}return{...G,c}};
+const saveStr=()=>JSON.stringify(saveTrim(),(k,v)=>k[0]==='_'?undefined:typeof v==='number'&&!Number.isInteger(v)?Math.round(v*1e4)/1e4:v);
 function loadStr(s){const g=JSON.parse(s);if(!g||g.v!==3||!g.c)throw new Error('このバージョンのセーブデータではありません');G=g;names36();fixGen();if(!g.k3){const o={};for(const k in g.op)o[Math.floor(k/100)*1000+k%100]=g.op[k];g.op=o;g.k3=1}for(const w of G.wg||[])if(w.d>30)w.d=30;
  // 前の版の保存に、新しい初期の国民精神を足す
  if(!g.sp2){g.sp2=1;for(const c of g.c)if(c&&c.ideas)for(const k of['schlieffen','babel'])if((START_IDEAS[c.tag]||[]).includes(k)&&!c.ideas.includes(k))c.ideas.push(k)}
@@ -4566,7 +4863,8 @@ const joinable=(a,b)=>warsOf(b).filter(w=>!w.sm&&!w.A.includes(a)&&!w.D.includes
 // 装備の供与
 function lendEq(a,b,k,n){if(hostile(a,b))return'交戦中です';if(C(a).eq[k]<n)return'備蓄が足りません';C(a).eq[k]-=n;addEq(C(b),k,n,C(a).lv[k]);{const f=facOf(a);if(f&&f.m.includes(b))(f.ld=f.ld||{})[a]=(f.ld[a]||0)+n*EQ[k][1]}setOp(b,a,Math.min(15,n*EQ[k][1]/60));return''}
 // 国内の民族国家を属国として独立させる
-function relStates(a,i){const r=[];if(C(i).ex)return r;const cp=C(a).capp?M.ps[C(a).capp]:0;let own=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===a){own++;if(s!==cp&&isCore(s,i))r.push(s)}return r.length<own?r:[]}
+function relAll(a){const r={},cp=C(a).capp?M.ps[C(a).capp]:0;let own=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===a){own++;if(s!==cp)for(const t of new Set([...G.core[s],...pupOf(s)]))if(!C(t).ex)(r[t]=r[t]||[]).push(s)}for(const t in r)if(r[t].length>=own)delete r[t];return r}
+const relStates=(a,i)=>relAll(a)[i]||[];
 const friendly=(a,b)=>{const f=facOf(a);return f&&f.m.includes(b)||lordOf(a)===b||lordOf(b)===a||G.guar.some(g=>g[0]===b&&g[1]===a)};
 function diplo(a,k,b){const d=DIPLO[k],e=d[2](a,b);if(e)return e;if(C(a).pp<d[1])return'政治力が '+d[1]+' 必要です';C(a).pp-=d[1];d[3](a,b);return''}
 // 提案。相手がプレイヤーなら画面へ、AIなら判断関数へ
@@ -5201,7 +5499,7 @@ function checkEnd(w){
 function closeWar(w){if(G.war.includes(w))warKeep(w);const i=G.war.indexOf(w);if(i>=0)G.war.splice(i,1);for(const x of[...w.A,...w.D])if(!warsOf(x).length)volHome(x);for(const x of[...w.A,...w.D])if(!warsOf(x).length){const c=C(x);c.w0=0;c.defw=0;c.brk=0;c.ws=clamp(c.ws+.05,0,1);c.st=Math.max(c.st,.1);c.gie=null;c.ideas=c.ideas.filter(k=>k!=='exhausted'&&k!=='collapse');for(const a of c.arms){a.ex=0;a.off=[]}}for(const a of w.A)for(const b of w.D){G.nap=G.nap.filter(n=>!(n[0]===a&&n[1]===b||n[0]===b&&n[1]===a));G.nap.push([a,b,G.h+24*540])}G.wg=G.wg.filter(g=>!(w.A.concat(w.D).includes(g.by)&&w.A.concat(w.D).includes(g.to)));G.inv=(G.inv||[]).filter(v=>hostile(v.o,G.pc[v.to]));rebuildDip();G.ten=Math.max(0,G.ten-(sideMajors(w.A).length&&sideMajors(w.D).length?15:2));scanFronts()}
 function restore(w){// 所有者に支配を戻す
  rebuildDip();for(let s=1;s<=M.SN;s++){const o=G.so[s];for(const p of M.S_[s].p)if(G.pc[p]!==o&&!hostile(G.pc[p],o))setCtl(p,o)}evictTroops();tally()}
-function whitePeace(w,why){closeWar(w);for(const x of[...w.A,...w.D])if(C(x).cap){C(x).cap=0;reviveCheck(x)}restore(w);news(w.n+'、終結',(why||'')+'領土の変更なしに講和が成立した。',0)}
+function whitePeace(w,why){closeWar(w);if(G.wp)wpBack(e=>!hostile(e[1],e[2]));for(const x of[...w.A,...w.D])if(C(x).cap){C(x).cap=0;reviveCheck(x)}restore(w);news(w.n+'、終結',(why||'')+'領土の変更なしに講和が成立した。',0)}
 function reviveCheck(i){const c=C(i);c.cap=0;c.ex=G.so.includes(i)?1:0;if(c.ex&&(!c.capp||G.so[M.ps[c.capp]]!==i)){let b=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===i&&(!b||M.S_[s].vp+(isCore(s,i)?50:0)>M.S_[b].vp+(isCore(b,i)?50:0)))b=s;c.capp=M.S_[b].main}
  if(!c.ex){const f=facOf(i);if(f)leaveFac(i);delete G.sub[i];for(const k in G.sub)if(G.sub[k][0]===i)delete G.sub[k];for(const d of[...divs(i)])delDiv(d);c.fleets=[];c.air=[];c.arms=[];G.guar=G.guar.filter(g=>!g.includes(i));if(isP(i))asP(i,()=>{G.over=1});news(c.full+'、消滅','国家は地図から姿を消した。',i,!isMajor(i))}
  else if(!divs(i).length)for(let k=0;k<3;k++)addDiv(c,1,c.capp,{xp:.1})}
@@ -5210,7 +5508,7 @@ function evictTroops(){let back={};for(const d of[...G.d]){if(d.sea){if(!passOk(
 function nearHome(d){let b=0,bd=1e9;for(let p=1;p<=M.P;p++)if(G.pc[p]===d.o){const x=M.pd(p,d.p)*(M.comp[p]===M.comp[d.p]?1:3);if(x<bd){bd=x;b=p}}return b}
 // 講和会議
 const stCost=(s,i)=>{const q=M.S_[s],b=G.sb[s];let v=3+q.vp*.9+usedSlots(s)*1.2+Math.min(8,q.pop/1e6*.8);if(isCore(s,i))v*=coreK(s,i)==='nat'?.4:.5;else if(isClaim(s,i))v*=.55;if(sCtl(s)===i)v*=.75;return Math.max(1,Math.round(v))};
-function quitWar(w,L){for(const x of L){const S=w.A.includes(x)?'A':'D',O=S==='A'?w.D:w.A;w[S]=w[S].filter(y=>y!==x);w.out=w.out||{};w.out[x]=[S,G.h];for(const o of O){G.nap=G.nap.filter(n=>!(n[0]===x&&n[1]===o||n[0]===o&&n[1]===x));G.nap.push([x,o,G.h+24*540])}G.wg=G.wg.filter(g=>!(g.by===x&&O.includes(g.to)||g.to===x&&O.includes(g.by)));const c=C(x);c.gie=null;if(facOf(x))leaveFac(x);if(!warsOf(x).length){volHome(x);c.w0=0;c.defw=0;c.brk=0;c.st=Math.max(c.st,.1);c.ideas=c.ideas.filter(k=>k!=='exhausted'&&k!=='collapse')}}G.inv=(G.inv||[]).filter(v=>hostile(v.o,G.pc[v.to]));rebuildDip();if(!w.A.length||!w.D.length)closeWar(w);scanFronts()}
+function quitWar(w,L){if(G.wp)L=[...new Set([...L,...G.wp.filter(e=>L.includes(e[2])&&lordOf(e[3])===e[2]&&(w.A.includes(e[3])||w.D.includes(e[3]))).map(e=>e[3])])];for(const x of L){const S=w.A.includes(x)?'A':'D',O=S==='A'?w.D:w.A;w[S]=w[S].filter(y=>y!==x);w.out=w.out||{};w.out[x]=[S,G.h];for(const o of O){G.nap=G.nap.filter(n=>!(n[0]===x&&n[1]===o||n[0]===o&&n[1]===x));G.nap.push([x,o,G.h+24*540])}G.wg=G.wg.filter(g=>!(g.by===x&&O.includes(g.to)||g.to===x&&O.includes(g.by)));const c=C(x);c.gie=null;if(facOf(x))leaveFac(x);if(!warsOf(x).length){volHome(x);c.w0=0;c.defw=0;c.brk=0;c.st=Math.max(c.st,.1);c.ideas=c.ideas.filter(k=>k!=='exhausted'&&k!=='collapse')}}G.inv=(G.inv||[]).filter(v=>hostile(v.o,G.pc[v.to]));rebuildDip();if(!w.A.length||!w.D.length)closeWar(w);scanFronts()}
 function peaceConf(w,sd,only){
  if(h36()&&!only&&pc36(w,w[sd].filter(x=>!C(x).cap&&C(x).ex),(sd==='A'?w.D:w.A).slice()))return;
  const win=w[sd].filter(x=>!C(x).cap&&C(x).ex),L=sd==='A'?w.D:w.A,lose=only||L.slice();if(!win.length){whitePeace(w);return}
@@ -5220,7 +5518,8 @@ function peaceConf(w,sd,only){
  for(const x of w[sd])if(C(x).cap){pts[x]=Math.round(5+total*(h36()?.02:.08))}
  const pc={w:w.id,wn:only?nm(only[0])+'との戦争':w.n,part:only?1:0,win:Object.keys(pts).map(Number).sort((a,b)=>pts[b]-pts[a]),lose,pts,tot:{...pts},st:states,do:{},round:1,pass:{}};
  // 取り戻すべき自国領は最初に返還
- for(const s of states){for(const x of pc.win)if(isCore(s,x)&&(!isCore(s,G.so[s])||h36()&&['CRO','SVK','RSI','MAN','MEN','WJW'].includes(TL[G.so[s]-1])&&x!==G.so[s])){pc.do[s]={by:x,k:'annex'};break}}
+ for(const[s,o,,t]of G.wp||[])if(states.includes(s)&&G.so[s]===t&&pc.win.includes(o))pc.do[s]={by:o,k:'annex'};
+ for(const s of states){if(pc.do[s])continue;for(const x of pc.win)if(isCore(s,x)&&(!isCore(s,G.so[s])||h36()&&['CRO','SVK','RSI','MAN','MEN','WJW'].includes(TL[G.so[s]-1])&&x!==G.so[s])){pc.do[s]={by:x,k:'annex'};break}}
  if(pc.win.some(isP))G.pc_=pcInit(pc);else{aiPeace(pc,.5);aiPeace(pc,1);aiTerms(pc);finishPeace(pc)}
 }
 const inEu=s=>{const p=M.S_[s].main,x=M.px[p],y=M.py[p];return y<M.gy(36)&&x>M.gx(-10)&&x<M.gx(40)};
@@ -5231,7 +5530,7 @@ function aiPeace(pc,share,only){for(const i of pc.win){if(only?i!==only:isP(i))c
   const lib={};for(const s of pc.st)if(!pc.do[s])for(const t of G.core[s])if((coreK(s,t)==='nat'||M.S_[s].n==='ズデーテン')&&!C(t).ex&&t!==G.so[s]&&!pc.lose.includes(t)&&['POL','CZE','HUN','YUG','FIN','LIT','LAT','EST','UKR','BLR','SYR','IRQ','HEJ','ALB','KOR','IRE'].includes(C(t).tag))(lib[t]=lib[t]||[]).push(s);
   for(const t in lib){const v=lib[t];const cost=Math.round(sum(v.map(s=>stCost(s,i)))*.3);if(cost<=pc.pts[i]&&pc.lose.some(l=>isMajor(l))){pc.pts[i]-=cost;for(const s of v)pc.do[s]={by:i,k:'free',t:+t}}}}}
 // ---- プレイヤーが加わる会議。交渉回ごとに全員が同時に要求を出し、重なった要求は争奪になる
-const PACT={annex:['併合','自国の領土に加えます',1],free:['独立','その地を中核とする民族の国を建てます',.3],sub:['傀儡化','その地に国を建て、自国の属国にします。植民地だけを選べます',.5],dmz:['非武装化','要塞と航空基地を撤去し、十年のあいだ再建を禁じます。土地は相手に残ります',.25]};
+const PACT={annex:['併合','自国の領土に加えます',1],free:['独立','その地を中核とする民族の国を建てます',.3],sub:['傀儡化','その地に国を建て、自国の属国にします。植民地のほか、本土の地方だけも選べます',.5],dmz:['非武装化','要塞と航空基地を撤去し、十年のあいだ再建を禁じます。土地は相手に残ります',.25]};
 const LACT={puppet:['属国化','会議で誰の手にも渡らなかった領土ごと、属国として従えます'],gov:['政体の変更','自国と同じ政治体制の政府に替えます'],rep:['賠償金','五年のあいだ、民需工場の15%の働きを受け取ります'],arms:['軍備制限','十五年のあいだ、師団の数を今の15%（最低5個）までに抑え、軍需工場・造船所・要塞・航空基地の新設を禁じます。相手が戦争状態になると解けます'],navy:['艦隊の引き渡し','残っている艦隊をすべて受け取ります'],ind:['工業の解体','本土の軍需工場と造船所の半分を取り壊します'],ore:['資源の権利','十年のあいだ、産出する資源の半分を受け取ります'],claim:['請求権の放棄','ほかの国の土地への領有の主張を、すべて取り下げさせます']};
 const PCMAX=6,lkey=(l,k)=>'L'+l+'/'+k,lpart=key=>{const[a,b]=String(key).slice(1).split('/');return[+a,b]},isL=key=>String(key)[0]==='L';
 function pcInit(pc){if(!pc.dem){pc.dem={};pc.lv={};pc.ld=pc.ld||{};pc.lg=[];pc.round=1}if(!pc.sh){pc.sh={...pc.tot};for(const e of plAll())pcFloor(pc,e);if(pc.round===1&&!pc.pool&&pc.win.length>1){pc.pool={};for(const i of pc.win){const k=Math.floor(pc.pts[i]*(isP(i)?.45:.5));pc.pool[i]=k;pc.pts[i]-=k}}}
@@ -5255,9 +5554,22 @@ function demCost(pc,key,k,i){if(isL(key)){const[l]=lpart(key),t=pc.st.filter(s=>
 // 陣営の講和の方針による費用の増減
 const facPeace=(k,i)=>{const f=facOf(i),r=f?frul(f,'peace'):'any';return r==='lib'?k==='free'?.75:k==='annex'?1.15:1:r==='pup'?k==='puppet'||k==='sub'?.75:1:r==='take'?k==='annex'?.9:k==='free'?1.25:1:1};
 // 独立させられる民族
-const freeOf=s=>G.core[s].filter(t=>t!==G.so[s]&&!C(t).ex).sort((a,b)=>(coreK(s,b)==='nat')-(coreK(s,a)==='nat'));
+const regOf=s=>pupOf(s).filter(t=>!G.core[s].includes(t)),freeOf=s=>[...G.core[s].filter(t=>t!==G.so[s]&&!C(t).ex).sort((a,b)=>(coreK(s,b)==='nat')-(coreK(s,a)==='nat')),...regOf(s).filter(t=>!C(t).ex)];
 // 傀儡にできる国。まだない国か、すでに自国の属国になっている国
-const subOf=(s,i)=>[...freeOf(s),...G.core[s].filter(t=>t!==G.so[s]&&C(t).ex&&lordOf(t)===i)],candOf=(s,k,i)=>k==='sub'?subOf(s,i):k==='free'?freeOf(s):[];
+const subOf=(s,i)=>[...freeOf(s),...[...G.core[s],...regOf(s)].filter(t=>t!==G.so[s]&&C(t).ex&&lordOf(t)===i)],candOf=(s,k,i)=>k==='sub'?subOf(s,i):k==='free'?freeOf(s):[];
+// ---- 戦争のあいだに、占領地へ傀儡国を建てる。本土の州は、持ち主が降伏してから
+const wpWar=(a,b)=>G.war.find(w=>!w.sm&&w.hk!=='civ'&&!RVK[w.hk]&&(w.A.includes(a)&&w.D.includes(b)||w.D.includes(a)&&w.A.includes(b)));
+const wpHeld=(s,a)=>M.S_[s].p.every(p=>(G.pc[p]===a||lordOf(G.pc[p])===a)&&!(G._at[p]||[]).some(d=>hostile(d.o,a)));
+// 建てられる国ごとの [占領した州, 建てられる州すべて]
+function wpList(a,b){const r={};if(!wpWar(a,b))return r;for(let s=1;s<=M.SN;s++)if(G.so[s]===b&&(C(b).cap||!isCore(s,b)))for(const t of subOf(s,a)){const q=r[t]=r[t]||[[],[]];q[1].push(s);if(wpHeld(s,a))q[0].push(s)}return r}
+const wpCost=t=>C(t).ex?20:50;
+function wpErr(a,b,t,L=wpList(a,b)){if(lordOf(a))return'属国は傀儡国を持てません';if(C(a).cap)return'我が国は降伏しています';if(G.pc_)return'講和会議の最中です';if(!L[t]||!L[t][0].length)return'州をまるごと占領すると建てられます';if(C(a).pp<wpCost(t))return'政治力が '+wpCost(t)+' 必要です';return''}
+function wpMake(a,b,t){const L=wpList(a,b),e=wpErr(a,b,t,L);if(e)return e;const S=L[t][0],c=C(t),nw=!c.ex;C(a).pp-=wpCost(t);
+ if(nw){release(c.tag,S,{lord:a,aut:25,div:2});c.ideo=C(a).ideo;setOp(t,a,20);dirty(c)}else for(const s of S){G.so[s]=t;delete G.occ[s];for(const p of M.S_[s].p)setCtl(p,t)}
+ G.wp=(G.wp||[]).concat(S.map(s=>[s,b,a,t]));for(const w of warsOf(a))if(!w.sm&&w.hk!=='civ'&&!RVK[w.hk])joinWar(w,t,w.A.includes(a)?'A':'D',1);
+ rebuildDip();evictTroops();tally();calcClaims();scanFronts();news(nw?nm(t)+'、建国':nm(t)+'の領土が広がる',nw?nm(a)+'が'+nm(b)+'から奪った地に、'+c.full+'が建てられた。'+nm(a)+'の傀儡国として、ともに戦う。':nm(a)+'が占領した '+S.length+' 州が加えられた。',t,1);return''}
+// 元の持ち主へ返す。f で返す地を選ぶ
+function wpBack(f){const T_=new Set();G.wp=(G.wp||[]).filter(e=>{const[s,o,,t]=e;if(!f(e))return true;if(G.so[s]===t&&C(o).ex){G.so[s]=o;delete G.occ[s];for(const p of M.S_[s].p)setCtl(p,o);T_.add(t)}return false});for(const t of T_)reviveCheck(t)}
 function demErr(pc,key,k,i){if(isL(key)){const[l]=lpart(key),c=C(l);if(pc.ld[l]&&pc.ld[l][k])return'すでに決まっています';if(k==='puppet'){if(!pcLeft(pc,l).length)return'残る領土がありません';if(!pcLeft(pc,l).some(s=>isCore(s,l)))return'本土が残っていません'}if(k==='gov'&&c.ideo===C(i).ideo)return'すでに同じ政治体制です';if(k==='navy'&&!sum(c.fleets.map(fleetN)))return'引き渡す艦隊がありません';if(k==='navy'&&!Object.keys(G.port).some(p=>G.pc[p]===i))return'自国に軍港がありません';if(k==='rep'&&civOf(l,pc)<7)return'支払う力がありません';if(k==='ind'&&!pcInd(l,pc).length)return'取り壊す工場がありません';if(k==='ore'&&!pcLeft(pc,l).some(s=>Object.keys(M.S_[s].res).length))return'資源の産地が残っていません';if(k==='claim'&&!pcClm(l).length)return'領有の主張がありません';if(k==='arms'&&warsOf(l).some(w=>w.id!==pc.w))return'ほかの戦争を続けています';return''}
  if(!pc.st.includes(+key))return'敗戦国の領土ではありません';if(pc.do[key])return'すでに決まっています';if(k==='free'&&!freeOf(+key).length)return'独立を望む民族がいません';if(k==='sub'){if(!subOf(+key,i).length)return'国を建てられる民族がいません';if(lordOf(i))return'属国は傀儡国を持てません'}return''}
 function demDel(pc,key,i){const d=pc.dem[key],x=d&&d[i];if(!x)return;pc.pts[i]+=x.c;delete d[i];if(!Object.keys(d).length){delete pc.dem[key];delete pc.lv[key]}}
@@ -5359,7 +5671,7 @@ function volHome(b,of){if(!G.vn)return;const n={};for(const d of[...divs(b)])if(
 function romDay(){const c=C(TI.ROM);if(!c.ex)return;const on=inWW('ROM'),h=c.ideas.includes('romrot');if(on&&!h){c.ideas.push('romrot');dirty(c)}else if(!on&&h){c.ideas=c.ideas.filter(k=>k!=='romrot');dirty(c)}}
 // AIどうしの、陸でも海でも手の届かない戦争は、一年半で立ち消えになる
 function farWars(){for(const w of[...G.war]){if(w.ww||w.sm||RVK[w.hk]||G.h-w.h<24*540||!G.obs&&(w.A.some(isP)||w.D.some(isP))||warMajors(w,'A').some(isMajor)&&warMajors(w,'D').some(isMajor)||w.A.some(a=>w.D.some(b=>landLink(a,b)||landLink(b,a))))continue;whitePeace(w,'互いに手の届かないまま戦争は立ち消えになり、')}}
-function dipDay(){warLog();ausName();romDay();if(Math.floor(G.h/24)%30===3)farWars();
+function dipDay(){if(G.wp){G.wp=G.wp.filter(e=>hostile(e[1],e[2])&&G.so[e[0]]===e[3]);if(!G.wp.length)delete G.wp}warLog();ausName();romDay();if(Math.floor(G.h/24)%30===3)farWars();
  if(G.ir&&G.ir.length)G.ir=G.ir.filter(([a,b])=>{const c=C(a);if(!c.ex||!C(b).ex||hostile(a,b)||c.pp<.2)return false;c.pp-=.2;setOp(b,a,.5);setOp(a,b,.15);if((G.op[opk(b,a)]||0)>=70){note(a,nm(b)+'との関係は十分に改善しました','dipg');return false}return true});
  if(G.att&&G.att.length)G.att=G.att.filter(([a,b])=>{if(!C(a).ex||!C(b).ex||!atWar(b)||hostile(a,b))return false;const x=C(a).xp;x[0]=Math.min(500,x[0]+.12);return true});
  if(G.arm)for(const i in G.arm)if(atWar(+i)&&+!isP(i)&&warsOf(+i).every(w=>EEW.has(w.hk)))continue;else if(atWar(+i))armFree(+i,'戦争状態に入ったため、講和条約の制限は効力を失った。');else if(G.arm[i][1]<=G.h)armFree(+i,'講和条約が定めた期限を迎えた。');
@@ -7892,7 +8204,7 @@ function pc36(w,win,lose){if(!h36())return false;const mine=!G.obs&&warP(w),L=lo
  if(w.hk==='eur'&&L.includes('GER')&&G.hist&&w.D.includes(win[0])&&(!mine||win.some(isP))){if(mine)return asP(win.find(isP),()=>ask45('eur'));potsdam36(w);return true}
  if(w.hk==='chi'&&L.includes('JAP')&&G.hist&&w.D.includes(win[0])&&(!mine||win.some(isP))){if(mine)return asP(win.find(isP),()=>ask45('chi'));vj36(w);return true}return false}
 const back36=(t,L,o={})=>{const c=T(t),S=L.split(' ').map(x=>SID(x)).filter(Boolean);if(!S.length)return;if(!c.ex){release(t,S,{div:o.div??3})}else for(const s of S){G.so[s]=c.i;delete G.occ[s];for(const p of M.S_[s].p)setCtl(p,c.i);if(!isCore(s,c.i)&&o.core!==0)G.core[s].push(c.i)}if(o.lead)c.lead=o.lead;if(o.ideo){c.ideo=o.ideo;c.party={dem:.12,mon:.05,soc:.12,nat:.05,[o.ideo]:.7}}if(o.full){c.full=o.full;c.name=o.name||c.name}if(CAP36[t]){const p=pid36(CAP36[t]);if(p>0&&G.so[M.ps[p]]===c.i)c.capp=p}dirty(c)};
-function clear36(w){const L=[...w.A,...w.D];closeWar(w);for(const x of L){C(x).cap=0;C(x).gie=null}for(const x of L)if(C(x).ex)G.nap=G.nap.filter(n=>!n.includes(x));return L}
+function clear36(w){if(G.wp)wpBack(e=>C(e[2]).cap);const L=[...w.A,...w.D];closeWar(w);for(const x of L){C(x).cap=0;C(x).gie=null}for(const x of L)if(C(x).ex)G.nap=G.nap.filter(n=>!n.includes(x));return L}
 function potsdam36(w){const L=clear36(w);G.fired.ve36=1;wnews('peace','ドイツ、無条件降伏','ヨーロッパの戦争が終わった。タイムズ・スクエアで、トラファルガー広場で、赤の広場で、知らない者どうしが抱きあう。','GER',pid36('ベルリン'));for(const t of['RSI','CRO','SVK'])if(T(t).ex){const to=t==='RSI'?'ITA':t==='CRO'?'YUG':'GER';absorb(TI[t],TI[to],{keep:0,lose:1})}for(const t of['RSI','CRO','SVK','VIC'])for(let s=1;s<=M.SN;s++)G.core[s]=G.core[s].filter(x=>x!==TI[t]);
  back36('CZE','ズデーテン ボヘミア モラヴィア 西スロヴァキア 東スロヴァキア テッシェン',{lead:'エドヴァルド・ベネシュ',ideo:'dem',full:'チェコスロヴァキア共和国',name:'チェコスロヴァキア'});
  back36('AUH','下オーストリア 上オーストリア シュタイアーマルク チロル ケルンテン',{lead:'カール・レンナー',ideo:'dem',full:'オーストリア共和国',name:'オーストリア',div:1});
@@ -8251,7 +8563,7 @@ const SND={
   const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=o.rate||1;const g=c.createGain();g.gain.value=o.v===undefined?1:o.v;s.connect(g);let e=g;if(o.pan&&c.createStereoPanner){e=c.createStereoPanner();e.pan.value=clamp(o.pan,-1,1);g.connect(e)}e.connect(this.gr[o.g||'ui']);this.live++;s.onended=()=>{this.live--;s.disconnect();g.disconnect();e.disconnect()};s.start();if(this.log)this.log.push(k);return 1},
  err(){this.ne++;this.play('err',{gap:200})},
  // 画面のボタン
- act(f,a){const m={grp:0,grps:'paper',mars:'paper',tnew:'paper',tobs:'paper',setmar:'stamp',promo:'stamp',gnew:'stamp',gall:'stamp',tab:0,pause:0,arm:0,selfree:0,lowsup:0,seld:0,war2:0,snd:0,auto:'toggle',mus:'toggle',musn:'paper',facs:'paper',facv:'toggle',facm:0,nga:'toggle',ngh:'toggle',menu:'paper',focus:'paper',tech:'paper',world:'paper',edit:'paper',nation:'paper',help:'paper',logs:'paper',credits:'paper',thelp:'paper',tcred:'paper',tload:'paper',gens:'paper',cty:'paper',close:'paperc',hide:'paperc',tback:'paperc',title:'paperc',setlaw:'stamp',hire:'stamp',fire:'stamp',dec:'stamp',dx:'stamp',gov:'stamp',setfoc:'stamp',setres:'stamp',just:'stamp',dip:'stamp',lend:'stamp',rel2:'stamp',haul:'roll',supri:'stamp',hub:'paper',ev:'stamp',offer:'stamp',tsave:'stamp',setgen:'stamp',peaceoff:'stamp',pan:'stamp',plib:'stamp',ppup:'stamp',bq:'nail',padd:'nail',dadd:'nail',train:'march',depl:'roll',newarm:'roll',abil:'whistle',retr:'roll',fleet:'horn',fm:'horn',wing:'plane',wm:'plane',start:'anthem',cont:'anthem'};
+ act(f,a){const m={grp:0,grps:'paper',mars:'paper',tnew:'paper',tobs:'paper',setmar:'stamp',promo:'stamp',gnew:'stamp',gall:'stamp',tab:0,pause:0,arm:0,selfree:0,lowsup:0,seld:0,war2:0,snd:0,auto:'toggle',mus:'toggle',musn:'paper',facs:'paper',facv:'toggle',facm:0,nga:'toggle',ngh:'toggle',menu:'paper',focus:'paper',tech:'paper',world:'paper',edit:'paper',nation:'paper',help:'paper',logs:'paper',credits:'paper',thelp:'paper',tcred:'paper',tload:'paper',gens:'paper',cty:'paper',close:'paperc',hide:'paperc',tback:'paperc',title:'paperc',setlaw:'stamp',hire:'stamp',fire:'stamp',dec:'stamp',dx:'stamp',gov:'stamp',setfoc:'stamp',setres:'stamp',just:'stamp',dip:'stamp',lend:'stamp',rel2:'stamp',wpup:'stamp',haul:'roll',supri:'stamp',hub:'paper',ev:'stamp',offer:'stamp',tsave:'stamp',setgen:'stamp',peaceoff:'stamp',pan:'stamp',plib:'stamp',ppup:'stamp',bq:'nail',padd:'nail',dadd:'nail',train:'march',depl:'roll',newarm:'roll',abil:'whistle',retr:'roll',fleet:'horn',fm:'horn',wing:'plane',wm:'plane',start:'anthem',cont:'anthem'};
   if(f==='exec'){const x=me().arms.find(x=>x.id===SEL.arm);return this.play(x&&x.ex?'whistle':'click')}
   const k=f in m?m[f]:'click';if(k)this.play(k,{gap:k==='horn'||k==='plane'?1500:k==='march'?700:60})},
  // 画面の隅に出る短い知らせ
@@ -9044,7 +9356,7 @@ function boot(){
 }
 const HELP=`<h3>マルチ</h3><p>タイトルの「マルチ」で部屋を作ると、招待URLが出ます。そのURLを開いた人だけが入れます（部屋主を含めて8人まで）。遊んでいる途中の戦役は、メニューの「友だちを招く」で部屋にできます。部屋で見せる名前とアイコンは、「マルチ」の画面か、部屋の参加者欄の「変更」で選べます。</p><p>世界を進めるのは部屋主のパソコンです。部屋主がゲームを閉じると部屋も終わります。席を外した人の国は、20秒たつとAIが引き継ぎ、同じURLから戻ると元の国を続けられます。速さは部屋主が決め、停止と再開は誰でもできます。講和会議は、参加者が全員「提出」を押すか、時間が切れると次の回へ進みます。</p><p>参加者は部屋主と直接つながるため、互いのIPアドレスが伝わります。会社や学校など、回線によってはつながらないことがあります。</p><h3>二つの時代</h3><p>「新しい戦役」で1910年と1936年を選べます。1936年の開戦や併合は、日付ではなく国家方針で起きます。各国の方針の「史実の歩み」を終えると、ラインラント進駐、ポーランド侵攻、真珠湾攻撃などが実行されます。史実どおりのAIは、史実の日に合わせてこの方針を選びます。操作国では、五か月ほど早くから選べ、選ばないこともできます。</p><p>戦いの行方は、師団、補給、国民精神、AIの判断で決まります。奇襲の衝撃や冬将軍、伸びきった補給線などの国民精神は、戦線の様子に応じて付いたり消えたりします。そのため、降伏や陥落の日付は毎回変わります。史実どおりの AI は、その時期に史実の軍がめざした線まで攻め、届くと止まって補給を待ちます。</p><h3>1945年のあと</h3><p>大戦が終わると、ドイツと朝鮮の分割、東ヨーロッパの共産化、国共内戦、朝鮮戦争、植民地の独立が続きます。大国の方針「戦後の歩み」が動きを起こし、内戦や戦争は両軍が実際に戦います。勝った側で終戦を迎えると、史実の取り決めに従うか、自分の講和会議を開くかを選べます。</p><h3>参戦の要請</h3><p>自国が戦争に入ると、陣営の仲間、属国、独立を保証する国のうち、どこに参戦を求めるかを選べます。あとから呼ぶときは、外交画面の「陣営」か、その国の画面から要請します。AI の国は、敵側に同じ陣営の国や宗主国がいるときを除き、要請に応じます。届いた要請は、受諾、拒否、七日後に答える、から選べます。毎回選ぶか、全員に送るか、送らないかは設定の「参戦要請の送り方」で決められます。</p><h3>海軍</h3><p>「海軍」の画面で任務部隊を選び、任務を決めてから、地図の海を押すと、その海域で活動します。もう一度押すと外れます。軍港を右クリックすると母港を移します。交戦規則と、修理に帰る基準も部隊ごとに決められ、自国の部隊は修理が終わると任務に戻ります。機雷は敵の艦隊を少しずつ傷つけ、掃海で取り除けます。</p><h3>航空</h3><p>「航空」の画面で航空団を選び、任務を決めてから、地図の区域を押すと、そこへ飛びます。届く飛行場に空きがあれば、基地も自動で移ります。制空は航空優勢を、迎撃は敵の爆撃機を、近接航空支援は地上戦を、海上攻撃は区域に面した海の敵艦をねらいます。</p><h3>1933年からの戦い</h3><p>電撃戦、空地協同、対戦車陣地など、十二の戦術が加わります。戦車師団や近接航空支援がないと使えない戦術もあります。戦車と自動車化歩兵を組み合わせた師団は、攻撃が 10% 上がります。AIは攻勢の重点に戦車を集めます。</p><h3>世界ニュース</h3><p>大きな事件は新聞で届きます。新聞は上の部分をつかんで動かせ、置いた場所は次からも保たれます。読み返すときは「出来事の記録」へ。出し方は設定の「知らせ」で変えられます。</p><h3>講和会議</h3><p>点数は交渉のたびに配られます。工業の解体、資源の権利、請求権の放棄も求められます。敵の本土を併合するほど、世界緊張度が上がります。</p><h3>まず行うこと</h3><p>左上の警告アイコンを順に押すと、国家方針、研究、工場の割り当て、建設へ移れます。準備ができたら Space で時間を進めます。</p><h3>自動化</h3><p>左上の「自動化」で、研究・国家方針・建設をそれぞれオン・オフできます。「›」を押すと生産、政治、編成、陸海空の指揮も任せられます。各画面の上にも同じスイッチがあります。</p>
 <h3>AI観戦</h3><p>開始画面の「AI観戦を始める」で、すべての国をAIに任せて眺められます。左上の国旗、地図の部隊、または国土のダブルクリックで、映す国を変えます。右クリックで国の詳しい情報を開きます。「出来事を追う」を入れると、陥落や宣戦のあった場所へ地図が動きます。遊んでいる途中でも、メニューから観戦と操作を切り替えられます。</p><h3>戦争の詳細</h3><p>左上の「戦争」、または外交や世界情勢の「詳細」で開きます。両陣営の主要国ごとに、師団数、死傷者、包囲で失った師団、降伏進行度を見られます。終わった戦争の記録も残ります。</p><h3>二重帝国の崩壊</h3><p>オーストリア＝ハンガリーが第一次世界大戦に敗れると、諸民族の国に分かれ、残りはドイツ＝オーストリア共和国になります。戦争のほかでハンガリーが独立したときは、国名がオーストリアに変わります。</p><h3>国民精神の前提条件</h3><p>国民精神には、手に入れるための前提と、効果が出る条件があります。国旗を押して開く国の画面で、どちらも✓と✗で見られます。条件を満たさなくなると「休止中」になって効果が止まり、満たすとまた効きます。たとえば「戦時公債」は戦争中だけ、「電撃戦」は戦車を持つ師団が 5 個あるときだけ効きます。まだ持っていない精神も、必要な国家方針やディシジョンと一緒に並びます。</p><h3>ディシジョン</h3><p>政治力を払って国の行動を選びます（F2）。列強には専用の項目と、期限つきの任務があります。✗の条件がすべて✓になると選べます。</p><h3>ドイツ革命を避けるには</h3><p>ドイツでは、ディシジョンの画面に革命の危険度が出ます。1918年11月3日に50未満なら反乱は起きず、帝国が続きます。選挙法の改革、議会君主制、東方の穀物などで下げられます。それより前に大戦が終われば、反乱は起きません。</p><h3>包囲</h3><p>隣に味方の地がない師団や、首都にも港にもつながらない地域の師団には、補給が届きません。塹壕も崩れ、掘り直せません。</p><h3>設定</h3><p>題名の画面とゲーム中のメニューの「設定」で、時間の速さ、自動で止める条件、自動保存、知らせ、文字の大きさ、地図の細かさ、キーの割り当て、音量を変えられます。キーは「HOI4風」（Q W E R T Y U I で各画面、F1〜F9 で地図の種類）も選べます。</p><h3>諜報</h3><p>政治力で諜報機関を設け、工作員を外国へ送ると情報網が育ちます。網の深さに応じて、技術を盗む、工場を爆破する、鉄道を寸断する、占領地の抵抗を助けるなどの工作ができます。交戦国に張った網は戦闘も少し有利にします。失敗すると工作員が60日のあいだ使えなくなります。</p><h3>将校団と勲章</h3><p>陸海空の経験値で、士官学校や司令部の気風を選びます。一日以上続いた戦いに勝った師団には戦歴が残り、勲章を授けると強くなります。師団の名前も変えられます。</p><h3>天候</h3><p>空模様は区域ごとに四日ほどで変わります。雨・泥濘・雪・吹雪・酷暑は、攻撃する側の力と移動の速さを下げます。東欧では春と秋に泥濘が増えます。ロシア、北欧、カナダなどは雪の不利が半分です。地図の「天候」で見られます。</p><h3>内戦と軍閥</h3><p>中国とロシアの勢力では、ディシジョンの「動乱の情勢」から駆け引きができます。師団の買収、将軍の引き抜き、敵の後方での蜂起、単独の休戦、味方への誘い、討伐の宣言、外国の借款、臨時の徴発の八つです。中国の政府では将軍たちの忠誠も管理します。55 以上に保てば、史実で離反した将軍が政府に残ります。日本では1918年に、シベリアへ送る兵の数を選びます。</p><h3>地図の操作</h3><table><tr><td>左クリック</td><td>州・部隊・戦闘・艦隊を選ぶ</td></tr><tr><td>左ドラッグ</td><td>師団をまとめて選ぶ（Shift で追加）</td></tr><tr><td>右クリック</td><td>選んだ師団を移動・攻撃。艦隊を選んでいれば海域の指定</td></tr><tr><td>Ctrl＋右クリック</td><td>隣の敵地へ支援攻撃（戦うが前進しない）</td></tr><tr><td>右・中ドラッグ、WASD、矢印</td><td>地図を動かす</td></tr><tr><td>ホイール</td><td>拡大・縮小（引くと師団の駒は消えます）</td></tr><tr><td>師団の駒</td><td>緑は自国、青は味方、赤は敵、灰は中立。数字は師団の数、上の棒は指揮統制、下の棒は兵力。近くにいる同じ立場の国の師団は一つの駒にまとまり、小さい旗が付きます。印は赤が戦闘中、青が移動中、橙が補給切れ</td></tr><tr><td>Space / 1〜5</td><td>停止・再開 / 速さ</td></tr><tr><td>F1〜F9</td><td>各パネル</td></tr><tr><td>M</td><td>効果音のオン・オフ（音量はメニュー）</td></tr><tr><td>タッチ</td><td>1本指で移動、2本指で拡大、長押しで命令</td></tr></table>
-<h3>戦争の進め方</h3><ol><li>下の軍カードを選び、「前線」を押して国境をクリックします。師団が自動で並びます。国境の一部だけを受け持たせるには、始めから終わりまでドラッグでなぞります。なぞった区間はその軍だけのものになり、残りをほかの軍が分けます。軍を選ぶと前線の両端に丸いつまみが出るので、動かして伸び縮みさせられます。</li><li>「攻勢線」で、進ませたい線を敵地に引きます。軍はその線まで攻め、奪った所は線が薄くなります。待つほど計画ボーナスが貯まります。Shift を押しながら続けて引くと、次の段階の攻勢線になり、到達すると自動で次へ進みます。地図の線を押すとその軍を選べ、「線を消す」で一本ずつ消せます。「突破」は、細い正面に兵力を集めて敵の後ろへ抜ける矢印です。「退却線」を先に引いておくと、ボタン一つで全軍がそこまで下がって守ります。</li><li>「作戦開始」で攻勢を始めます。慎重・標準・強攻で、攻撃に踏み切る基準が変わります。軍は地形・要塞・塹壕を織り込んで勝てる所を選び、目標の近くに兵を集めます。勝てる相手がいなければ攻撃を控え、計画を貯めます。</li></ol><p>宣戦には、外交画面で戦争を正当化して戦争目標を得る必要があります。相手の陣営と保証国も敵に回ります。拠点（都市）を奪うほど降伏に近づきます。陣営の主要国がすべて降伏すると、残る国もまとめて降伏し、講和会議が開かれます。</p><p>正当化には政治力を使い、どの国が相手でも30日で終わります。</p><h3>軍集団と元帥</h3><p>軍カードを選んで「軍集団」を押すと、五つまでの軍を一人の元帥にまとめられます。下段の元帥の札を押すと全軍が選ばれ、前線・攻勢線・実行を一度に命じられます。前線は師団の数に応じて各軍が分担します。元帥の技量と特性は、指揮下のすべての軍に半分の強さで効きます。技量3以上の将官は、政治力50で元帥に昇進できます。下段の軍カードをつまんで動かすと、別の軍集団へ移せます。</p><h3>所属と型</h3><p>師団を選んで軍カードを右クリックすると、その軍へ移ります。軍をまるごと移すときは Ctrl を押しながらクリックします。師団の画面の「所属を移す」からも選べます。「型を変える」では、能力の差と足りない装備を見比べて、まとめて編成を変えられます。変えた直後は指揮統制と充足率が下がります。</p><h3>州の種別</h3><p>${Object.values(KIND).map(k=>'<b>'+k[0]+'</b>　'+k[1]+'。').join('<br>')}</p><p>編入地と植民地は、州の画面から政治力と時間を使って中核州にできます。隣国の州には領有を請求できます。地図の「種別」で色分けを見られます。</p><h3>講和会議</h3><p>戦争への貢献で点数が配られ、最大6回の交渉で使います。戦勝国が我が国だけなら、点数に限りはありません。貢献が小さくても、我が国には敗戦国の全領土を求められるだけの点数が必ず配られます。争奪の上乗せには余りを使います。地図の州を押して併合・独立・傀儡化・非武装化を要求し（傀儡化なら、オランダからインドネシアだけを選ぶこともできます）、左の一覧から属国化、政体の変更、賠償金、軍備制限、艦隊の引き渡しも求められます。軍備制限は、相手が戦争状態になると解けます。「提出」すると各国の要求が同時に明かされ、重なった州は争奪になります。点数を上乗せするか譲るかを選んでください。中核州、領有を請求している州、自軍の占領地は安く済みます。要求を出さずに待つと、次の回の点数が少し増えます。</p>
+<h3>戦争の進め方</h3><ol><li>下の軍カードを選び、「前線」を押して国境をクリックします。師団が自動で並びます。国境の一部だけを受け持たせるには、始めから終わりまでドラッグでなぞります。なぞった区間はその軍だけのものになり、残りをほかの軍が分けます。軍を選ぶと前線の両端に丸いつまみが出るので、動かして伸び縮みさせられます。</li><li>「攻勢線」で、進ませたい線を敵地に引きます。軍はその線まで攻め、奪った所は線が薄くなります。待つほど計画ボーナスが貯まります。Shift を押しながら続けて引くと、次の段階の攻勢線になり、到達すると自動で次へ進みます。地図の線を押すとその軍を選べ、「線を消す」で一本ずつ消せます。「突破」は、細い正面に兵力を集めて敵の後ろへ抜ける矢印です。「退却線」を先に引いておくと、ボタン一つで全軍がそこまで下がって守ります。</li><li>「作戦開始」で攻勢を始めます。慎重・標準・強攻で、攻撃に踏み切る基準が変わります。軍は地形・要塞・塹壕を織り込んで勝てる所を選び、目標の近くに兵を集めます。勝てる相手がいなければ攻撃を控え、計画を貯めます。</li></ol><p>宣戦には、外交画面で戦争を正当化して戦争目標を得る必要があります。相手の陣営と保証国も敵に回ります。拠点（都市）を奪うほど降伏に近づきます。陣営の主要国がすべて降伏すると、残る国もまとめて降伏し、講和会議が開かれます。</p><p>正当化には政治力を使い、どの国が相手でも30日で終わります。</p><h3>軍集団と元帥</h3><p>軍カードを選んで「軍集団」を押すと、五つまでの軍を一人の元帥にまとめられます。下段の元帥の札を押すと全軍が選ばれ、前線・攻勢線・実行を一度に命じられます。前線は師団の数に応じて各軍が分担します。元帥の技量と特性は、指揮下のすべての軍に半分の強さで効きます。技量3以上の将官は、政治力50で元帥に昇進できます。下段の軍カードをつまんで動かすと、別の軍集団へ移せます。</p><h3>所属と型</h3><p>師団を選んで軍カードを右クリックすると、その軍へ移ります。軍をまるごと移すときは Ctrl を押しながらクリックします。師団の画面の「所属を移す」からも選べます。「型を変える」では、能力の差と足りない装備を見比べて、まとめて編成を変えられます。変えた直後は指揮統制と充足率が下がります。</p><h3>州の種別</h3><p>${Object.values(KIND).map(k=>'<b>'+k[0]+'</b>　'+k[1]+'。').join('<br>')}</p><p>編入地と植民地は、州の画面から政治力と時間を使って中核州にできます。隣国の州には領有を請求できます。地図の「種別」で色分けを見られます。</p><h3>講和会議</h3><p>戦争への貢献で点数が配られ、最大6回の交渉で使います。戦勝国が我が国だけなら、点数に限りはありません。貢献が小さくても、我が国には敗戦国の全領土を求められるだけの点数が必ず配られます。争奪の上乗せには余りを使います。戦争のあいだでも、占領した植民地や、降伏した国の占領地には、外交でその国を選んで傀儡国を建てられます。地図の州を押して併合・独立・傀儡化・非武装化を要求し（傀儡化なら、オランダからインドネシアだけを選ぶこともできます。地図にまだない国も、左の「まとめて傀儡にする」から一度に選べます）、左の一覧から属国化、政体の変更、賠償金、軍備制限、艦隊の引き渡しも求められます。軍備制限は、相手が戦争状態になると解けます。「提出」すると各国の要求が同時に明かされ、重なった州は争奪になります。点数を上乗せするか譲るかを選んでください。中核州、領有を請求している州、自軍の占領地は安く済みます。要求を出さずに待つと、次の回の点数が少し増えます。</p>
 <h3>師団の編成</h3><p>「編成」の「設計」で師団を組みます。縦の列が一つの連隊で、歩兵・機動・機甲のどれか一系統の大隊を5つまで置けます。左端には支援中隊を5つまで置けます。雛形を選ぶと一度に組めます。変更には陸軍経験を使います。</p>
 <h3>地形</h3><table><tr><td>地形</td><td>攻撃側</td><td>移動</td><td>向く兵科</td></tr>${TERRAIN.map((t,i)=>`<tr><td>${t[0]}</td><td>${t[3]?Math.round(t[3]*100)+'%':'—'}</td><td>${t[2]===1?'標準':'1/'+t[2]}</td><td>${Object.keys(TERMOD).filter(k=>TERMOD[k][i]&&TERMOD[k][i][0]>=.05).map(k=>BAT[k][0]).join('、')||'—'}</td></tr>`).join('')}</table><p>ほかに渡河は −30%、上陸は −55%、要塞は1段階ごとに −12%、夜は −35% です。兵科ごとの得手不得手は設計画面の表に出ます。戦闘の印を押すと、実際に効いている補正を確認できます。</p>
 <h3>戦闘の仕組み</h3><p>戦場には地形ごとの正面幅があり、入りきらない師団は予備に回ります。攻める方向が増えると幅は広がりますが、6個師団目から（方向が一つ増えるごとに3個ずつ余裕が増えます）は詰め込みすぎで戦力が落ちます。戦術には相性があり、技量の高い司令官ほど相手の戦術を読んで無効にします。戦闘が四日を超えると双方の疲労が増し、十日を超えると新手は加われません。退けられた軍は、同じ地を数日のあいだ攻め直しません。完全に包囲された師団は防御 -30%（港があっても同じ）で、塹壕も一週間ほどでなくなります。港町では船で補給が届きますが、量は港の大きさまでです。包囲されているあいだは、指揮統制の回復も三分の一ほどに落ちます。首都にも港にもつながらない部隊は、三日で手持ちの補給が尽きます。その後は兵と装備が日ごとに失われ、補充は届かず、指揮統制の上限が三十日かけて 35% まで下がります。都市に籠もっても同じです。指揮統制が尽きた師団は退却し、逃げ場がなければ壊滅します。塹壕、要塞、河川、山岳は守る側に有利です。開戦から一か月ほどで戦線は塹壕戦に移り、攻撃の威力が落ちます。突撃部隊、重砲、戦車の研究で取り戻せます。この時期、追い詰められた国は激しく粘り、AI同士の戦線では突破後の前進も遅くなります。開戦から三年あまりで各国が疲弊し、戦線は再び動きだします。機関銃の時代、準備のない正面攻撃は攻める側の損害が大きくなります。砲兵、計画、制空、突撃部隊、戦車で突破口を作ってください。</p>
@@ -9315,19 +9627,22 @@ function facView(i){const f=facOf(i);if(!f)return`<p class="mut">${nm(i)}は陣�
 function relView(i){const R=relRows(i);let h=sec('条約と関係',R.map(r=>cRow(r[0],r[1],`<i class="mk ${r[2]}">${{r:'敵',g:'約',b:'属'}[r[2]]||'交'}</i>`)).join('')||'<p class="mut">結んでいる条約はありません</p>');
  const o=[];for(let j=1;j<NC;j++)if(j!==i&&C(j).ex&&(isMajor(j)||j===G.me))o.push(j);h+=sec('列強の感情',o.sort((a,b)=>opin(b,i)-opin(a,i)).map(j=>`<div class="cc" data-a="cty:${j}" data-t="${esc(opTip(j,i))}">${flag(j)}<span>${nm(j)}</span>${sgn(opin(j,i))}</div>`).join(''));return h}
 function infoView(i){const c=C(i),W=warsOf(i);return row('首都',c.capp?M.pn[c.capp]:'なし')+row('民需 / 軍需 / 造船',c.n.civ+' / '+c.n.mil+' / '+c.n.dock)+row(i===G.me||G.obs?'師団':'師団（推定）',(i===G.me||G.obs?'':'約 ')+est(i))+row('艦艇',sum(c.fleets.map(fleetN))+' 隻')+row('安定度 / 戦争協力度',pct(stab(c))+' / '+pct(wsup(c)))+row('累計の戦死傷',num(G.cas[i]||0))+(c.foc.cur&&FOC[c.foc.cur]?row('国家方針',FOC[c.foc.cur][1]):'')+(W.length?sec('戦争',W.map(w=>`<div class="war"><b>${w.n}</b><small>敵：${(w.A.includes(i)?w.D:w.A).map(nm).join('、')}</small></div>`).join('')):'')+sec('国民精神',spirits(c))+B('国家詳細を開く','nation:'+i,{c:'wide'})}
-function ownActs(){const a=G.me,g=G.wg.filter(w=>w.by===a),R=[];for(let i=1;i<NC;i++){const s=relStates(a,i);if(s.length)R.push([i,s])}
+function wpSec(b){const a=G.me;if(G.obs||b===a||!hostile(a,b))return'';const L=wpList(a,b),K=Object.keys(L).sort((x,y)=>L[y][0].length-L[x][0].length||L[y][1].length-L[x][1].length);if(!K.length)return'';
+ return sec('占領地に傀儡国を建てる',K.map(t=>{const[h,all]=L[t],e=wpErr(a,b,+t,L),nw=!C(+t).ex,on=UI.da==='w'+t;return`<div class="cc" data-a="da:w${t}">${flag(+t)}<span>${nm(+t)}<small>占領した州 ${h.length} / ${all.length}${h.length?'：'+h.slice(0,3).map(s=>M.S_[s].n).join('、')+(h.length>3?' ほか':''):''}</small></span></div>${on?`<div class="dbox"><p>${nw?`占領した州に${nm(+t)}を建て、我が国の傀儡国にします。すぐに我が国の側で参戦します。`:`占領した州を、傀儡国の${nm(+t)}に加えます。`}${nm(b)}の側が戦争に勝つと、土地は${nm(b)}へ戻ります。</p>${e?`<div class="vd ng">${esc(e)}</div>`:''}${B((nw?'建国させる':'州を加える')+`<em>政治力 ${wpCost(+t)}</em>`,'wpup:'+b+':'+t,{c:'pri wide',d:!!e})}</div>`:''}`}).join('')+(C(b).cap?'':'<p class="mut">植民地は占領すればすぐに、本土は相手が降伏してから建てられます。</p>'))}
+function ownActs(){const a=G.me,g=G.wg.filter(w=>w.by===a),R=Object.entries(relAll(a)).map(([i,s])=>[+i,s]);
  return sec('正当化と戦争目標',g.map(w=>cRow(w.to,w.d>0?'残り '+Math.ceil(w.d)+' 日':'宣戦できます')).join('')||'<p class="mut">ありません。国を選ぶと正当化を始められます</p>')+sec('進めている外交',relRows(a).filter(r=>/関係改善を進|観戦武官を送|禁輸して|派遣中/.test(r[1])).map(r=>cRow(r[0],r[1])).join('')||'<p class="mut">ありません</p>')+(facOf(a)?`<div class="acts">${actRow('leave',facOf(a).m.find(x=>x!==a))}</div>`:'')+sec('国を独立させる',R.map(([i,s])=>`<div class="cc" data-a="rel:${i}">${flag(i)}<span>${nm(i)}<small>${s.length} 州：${s.slice(0,4).map(x=>M.S_[x].n).join('、')}${s.length>4?' ほか':''}</small></span></div>${UI.da==='r'+i?`<div class="dbox"><p>${s.length} 州を手放し、${nm(i)}を我が国の属国として独立させます。元には戻せません。</p>${B('独立させる','rel2:'+i,{c:'pri wide',d:atWar(a),t:atWar(a)?'戦争中はできません':''})}</div>`:''}`).join('')||'<p class="mut">独立させられる国はありません</p>')}
 function dipView(){const i=dipOf(),c=C(i),own=i===G.me,f=facOf(i),t=G.obs&&(UI.dt||'act')==='act'?'info':UI.dt||'act',a=opin(i,G.me),b=opin(G.me,i);
  const big=(x,y,v)=>`<div data-t="${esc(opTip(x,y))}"><small>${G.obs?nm(x)+' → '+nm(y):x===G.me?'我が国 → 相手':'相手 → 我が国'}</small>${sgn(v)}<span class="opb"><i style="left:${(v+100)/2}%"></i></span></div>`;
  const T={act:'外交行動',rel:'関係',fac:'陣営',info:'国の情報'};if(G.obs)delete T.act;
  return dipList()+`<div class="dr"><div class="dh">${por(c)}<div><b>${c.full}</b><span class="ldr">${c.lead}</span><span><i class="idc" style="background:${IDEO[c.ideo][1]}"></i>${IDEO[c.ideo][0]}${lordOf(i)?'・'+nm(lordOf(i))+'の属国':''}</span><span>${f?facPill(f)+(f.l===i?'盟主':'加盟国'):'陣営なし'}</span>${trCard(c.lead,c.ideo)}</div>${B('地図','gocap',{t:'首都を地図で見る'})}${G.obs&&!own?B('この国を見る','eyeon',{t:'映す国をこの国に変えます'}):''}</div>
 <div class="party">${IDS.map(k=>`<i style="width:${c.party[k]*100}%;background:${IDEO[k][1]}" data-t="${IDEO[k][0]} ${pct(c.party[k])}"></i>`).join('')}</div>${own?'':`<div class="ops">${big(i,G.me,a)}${big(G.me,i,b)}</div>`}
-<div class="tabs dt">${Object.keys(T).map(k=>B(ic({act:'dip',rel:'pact',fac:'m_fac',info:'info'}[k])+T[k],'dt:'+k,{c:k===t?'on':''})).join('')}</div><div class="scr" id="dr">${t==='rel'?relView(i):t==='fac'?facView(i):t==='info'?infoView(i):own?ownActs():DGRP.map(([n,L])=>{const h=L.map(k=>actRow(k,i)).join('');return h?sec(n,`<div class="das">${h}</div>`):''}).join('')}</div></div>`}
+<div class="tabs dt">${Object.keys(T).map(k=>B(ic({act:'dip',rel:'pact',fac:'m_fac',info:'info'}[k])+T[k],'dt:'+k,{c:k===t?'on':''})).join('')}</div><div class="scr" id="dr">${t==='rel'?relView(i):t==='fac'?facView(i):t==='info'?infoView(i):own?ownActs():DGRP.map(([n,L])=>{const h=L.map(k=>actRow(k,i)).join('');return h?sec(n,`<div class="das">${h}</div>`):''}).join('')+wpSec(i)}</div></div>`}
 P.dip=P.country=dipView;
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.frule,f=k&&facOf(G.me);if(f&&f.l===G.me&&!G.obs){UI.err(setRule(f,k,e.target.value));UI.draw()}});
 Object.assign(ACT,{fgs(s){UI.fg=UI.fg===+s?-1:+s;UI.draw()},fgoal(k){const f=facOf(G.me);if(f&&f.l===G.me){UI.err(pickGoal(f,k));UI.fg=-1;UI.draw()}},fnew(){const v=($('fnm').value||'').trim().slice(0,20),e=diplo(G.me,'fnew',G.me);if(!e&&v)facOf(G.me).n=v.replace(/[<>&"']/g,'');UI.err(e);UI.draw()},
  da(k){UI.da=UI.da===k?'':k;UI.draw()},dt(k){UI.dt=k;UI.draw();$('dr').scrollTop=0},dfl(k){UI.dfl=k;UI.draw()},dso(k){UI.dso=k;UI.draw()},rel(i){UI.da=UI.da==='r'+i?'':'r'+i;UI.draw()},
  rel2(i){i=+i;const s=relStates(G.me,i);if(!s.length||atWar(G.me))return;release(C(i).tag,s,{lord:G.me,aut:60,div:2});evictTroops();calcClaims();scanFronts();news(nm(i)+'、独立',nm(G.me)+'の属国として国を建てた。',i,1);UI.da='';V.dirty=true;UI.draw()},
+ wpup(b,t){const e=wpMake(G.me,+b,+t);if(!e){UI.da='';V.dirty=true;UI.toast(nm(+t)+'を傀儡国にしました')}UI.err(e);UI.draw()},
  lend(k,n){const e=lendEq(G.me,UI.dipSel,k,+n);if(!e)UI.toast(nm(UI.dipSel)+'へ'+EQ[k][0]+' '+num(+n)+' を送りました');UI.err(e)}});
 
 // ==== supply.js
@@ -9379,7 +9694,7 @@ UI.peace=function(){
  const W=pc.win.map(x=>`<div class="pw ${x===i?'me':''}">${flag(x)}<span>${nm(x)}<small>貢献 ${pct(pcShare(pc,x))}　獲得 ${got(x)} 州</small></span><b data-t="${pc.inf?'単独の戦勝国なので、点数に限りはありません':'残りの点数 / 初めの点数'}">${pc.inf?'∞':Math.round(pc.pts[x])+`<small>/${Math.round(pc.tot[x])}</small>`}</b>${bar(pc.pts[x]/Math.max(1,pc.tot[x]))}</div>`).join('');
  const lo=pc.lose.map(x=>{const n=pc.st.filter(s=>G.so[s]===x).length;return`<button data-a="pl:${x}" class="${x===l?'on':''}">${flag(x)}<span>${nm(x)}</span><small>${pcLeft(pc,x).length}/${n}</small></button>`}).join('');
  const la=Object.keys(LACT).map(k=>{const key=lkey(l,k),d=pc.dem[key]&&pc.dem[key][i],w=pc.ld[l]&&pc.ld[l][k],e=demErr(pc,key,k,i),c=w||e&&!d?0:demCost(pc,key,k,i);return`<button data-a="pld:${k}" class="${d?'on':''}" ${pc.end||w||e&&!d?'disabled':''} data-t="${esc(LACT[k][1]+(w?'\n決定：'+nm(w):e&&!d?'\n'+e:''))}">${ic({navy:'fleet',arms:'loss',ind:'x_Factory',ore:'res',claim:'flag'}[k]||k)}<span>${LACT[k][0]}</span><b>${w?nm(w):d?'✓ '+d.c:c||'—'}</b></button>`}).join('');
- const bk=this.pk==='sub'?'sub':'free',lib={};for(const s of pcLeft(pc,l))if(!pdm(pc,s))for(const t of candOf(s,bk,i))(lib[t]=lib[t]||[]).push(s);const lb=pc.end?'':Object.keys(lib).map(t=>{const c=sum(lib[t].map(s=>demCost(pc,s,bk,i)));return`<button data-a="plib:${t}" ${pc.pts[i]<c?'disabled':''} data-t="${esc(lib[t].map(s=>M.S_[s].n).join('、'))}">${flag(+t)}<span>${nm(+t)}<small>${lib[t].length} 州</small></span><b>${c}</b></button>`}).join('');
+ const bk=pcBk(),lib={};for(const s of pcLeft(pc,l))if(!pdm(pc,s))for(const t of candOf(s,bk,i))(lib[t]=lib[t]||[]).push(s);const lb=pc.end?'':Object.keys(lib).map(t=>{const c=sum(lib[t].map(s=>demCost(pc,s,bk,i)));return`<button data-a="plib:${t}" ${pc.pts[i]<c?'disabled':''} data-t="${esc(lib[t].map(s=>M.S_[s].n).join('、'))}">${flag(+t)}<span>${nm(+t)}<small>${lib[t].length} 州</small></span><b>${c}</b></button>`}).join('');
  const dr=k=>`<div class="pd"><span ${isL(k)?'':`data-a="pgo:${k}"`}>${pcName(k,pc.dem[k][i])}</span><b>${pc.dem[k][i].c}</b>${B('×','pdx:'+k,{t:'取り下げて点数を戻す'})}</div>`;
  const wr=k=>{const d=pc.dem[k],m=d[i],n=m&&raiseCost(m),J=Object.keys(d).sort((a,b)=>d[b].c-d[a].c);return`<div class="pcw"><span ${isL(k)?'':`data-a="pgo:${k}"`}>${pcName(k,d[J[0]])}<small>${pc.lv[k]>=2||pc.round>=PCMAX?'次の提出で決着':'次も並べば争奪が続きます'}</small></span><div>${J.map(x=>`<i class="${+x===i?'me':''}">${flag(+x)}${d[x].c}${isL(k)||J.every(y=>d[y].k===d[J[0]].k)?'':'<small>'+PACT[d[x].k][0]+'</small>'}</i>`).join('')}</div>${m?`<div class="acts">${B(m.up?'上乗せ済み':'上乗せ −'+n,'pup:'+k,{d:m.up||pc.pts[i]<n,c:m.up?'on':'',t:'この州に点数を足し、相手より高く付けます'})}${B('譲る','pdx:'+k,{t:'要求を取り下げ、使った点数を戻します'})}</div>`:''}</div>`};
  const lg=pc.lg.filter(r=>!r.p||r.i===G.me).map(r=>r.p?`<p>要求せずに待ち、${r.p} 点を得ました</p>`:r.x?`<p class="dn">争奪：${r.t}（${r.x.map(nm).join('、')}）</p>`:`<p>${flag(r.w)} ${r.t}<b>${r.c}</b></p>`).join('');
@@ -9391,11 +9706,12 @@ UI.peace=function(){
 <div class="scr">${war.length?`<h3 class="dn">争奪中 ${war.length}</h3>${war.map(wr).join('')}`:''}<h3>我が国の要求 ${mine.length}</h3>${mine.map(dr).join('')||'<p class="mut">地図の明るい州を押すと要求できます。ドラッグでまとめて選べます。もう一度押すと取り消します。</p>'}${lg?`<h3>前回の結果</h3><div class="plg">${lg}</div>`:''}<h3>${nm(l)}の州</h3>${sl||'<p class="mut">領土は残っていません</p>'}</div></aside>
 <footer><div class="pts"><small>残りの点数</small><b class="${pc.inf?'inf':''}">${pc.inf?'∞':Math.round(pc.pts[i])}</b>${!pc.end&&pcInc(pc,i)?`<small data-t="点数は交渉のたびに配られます。使わずに残した点も、次の回へ持ち越せます">次の回に +${pcInc(pc,i)}</small>`:''}<small class="pten" data-t="敵の本土を併合したり属国にしたりすると、世界は身構えます">世界緊張度 ${pcTen(pc)?'+'+pcTen(pc):'±0'}</small></div>${pc.end?B('条約に調印する','psign',{c:'pri'}):`${B('おすすめを選ぶ','prec',{t:'中核州、領有を請求している州、隣り合う占領地から選びます'})}${B('会議を切り上げる','pend',{t:'今の要求だけを出し、残りの交渉は待ちに回します'})}${B(fresh?'要求を提出する（'+fresh+'）':'今回は待つ',"pnext",{c:'pri',t:fresh?'各国が同時に要求を出します。同じ州を望んだ国がいれば争奪になります':'要求を出さず、次の回に使える点数を少し増やします'})}`}</footer>`,'peace');
  document.querySelectorAll('#modal .scr').forEach((e,n)=>e.scrollTop=sc[n]||0)};
+const pcBk=()=>UI.pk==='free'||lordOf(G.me)?'free':'sub';
 function pcClose(){document.body.classList.remove('peace');UI.pcf=0;UI.hide();UI.mode(UI.pcm&&UI.pcm!=='peace'?UI.pcm:'pol')}
 Object.assign(ACT,{
  pl(l){UI.pl=+l;pcFit(+l);pcRepaint()},pk(k){UI.pk=k;pcRepaint()},pst(s){const q=M.S_[s];pcToggle(+s);flyTo(q.x,q.y,Math.max(V.z,.6))},pgo(s){const q=M.S_[s];flyTo(q.x,q.y,Math.max(V.z,.8))},pdx(k){demDel(G.pc_,k,G.me);pcRepaint()},
  pup(k){const e=demRaise(G.pc_,k,G.me);if(e)UI.toast(e,'bad');pcRepaint()},pld(k){const pc=G.pc_,key=lkey(UI.pl,k),d=pc.dem[key]&&pc.dem[key][G.me];let e='';if(d){if(d.on)e='争奪中です。右の一覧で選んでください';else demDel(pc,key,G.me)}else e=demAdd(pc,key,k,G.me);if(e)UI.toast(e,'bad');pcRepaint()},
- plib(t){const pc=G.pc_,bk=UI.pk==='sub'?'sub':'free';for(const s of pcLeft(pc,UI.pl))if(!pdm(pc,s)&&candOf(s,bk,G.me).includes(+t)&&demAdd(pc,s,bk,G.me,+t))break;pcRepaint()},
+ plib(t){const pc=G.pc_,bk=pcBk();for(const s of pcLeft(pc,UI.pl))if(!pdm(pc,s)&&candOf(s,bk,G.me).includes(+t)&&demAdd(pc,s,bk,G.me,+t))break;pcRepaint()},
  prec(){const pc=G.pc_,q={...pc,do:{...pc.do},pts:{...pc.pts}};for(const k in pc.dem)if(!isL(k)&&pdm(pc,k))q.do[k]={by:pc.dem[k][G.me]?G.me:-1,k:'hold'};const b=new Set(Object.keys(q.do));aiPeace(q,pc.round>2?1:.8,G.me);let n=0;for(const s in q.do)if(!b.has(s)&&!demAdd(pc,s,q.do[s].k,G.me,q.do[s].t))n++;UI.toast(n?n+' 件を要求に加えました':'加えられる要求はありません');pcRepaint()},
  pnext(){const pc=G.pc_;if(pc.end)return;pcRound(pc);SND.play(pc.lg.some(r=>r.x)?'bell':'stamp');pcRepaint()},pend(){const pc=G.pc_;let n=0;while(!pc.end&&n++<9)pcRound(pc);pcRepaint()},
  psign(){const pc=G.pc_;finishPeace(pc);SND.play('stamp');pcClose();V.dirty=true}});
@@ -10172,11 +10488,11 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='819be8585e',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3;
+const MPVER='5ff060878b',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
-const MPR=new Set('stcore stclaim gov dec dx dip peaceoff just war2 fgoal fnew rel2 lend lle itf ito itu rva loyd ev offer cusend cunone'.split(' ')),MPHIDE=new Set(['war2','ev','offer','cusend','cunone']);
+const MPR=new Set('stcore stclaim gov dec dx dip peaceoff just war2 fgoal fnew rel2 wpup lend lle itf ito itu rva loyd ev offer cusend cunone'.split(' ')),MPHIDE=new Set(['war2','ev','offer','cusend','cunone']);
 const mpP=s=>MPL.P.find(p=>p.s===s),mpOf=i=>MPL.P.find(p=>p.i===i),mpNm=i=>{const p=mpOf(i);return p?p.n:''};
 const mpClean=s=>String(s||'').replace(/[\u0000-\u001f<>&"'`]/g,'').trim().slice(0,16);
 const mpStore=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('tetsu_mp_'+k)||'null');localStorage.setItem('tetsu_mp_'+k,JSON.stringify(v))}catch(e){return null}};
