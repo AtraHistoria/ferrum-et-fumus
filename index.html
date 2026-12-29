@@ -5517,7 +5517,7 @@ function capCheck(){
   if(!hist36()&&wsup(c)<.06&&stab(c)<.3&&G.h-(c.w0||0)>24*400){c.brk=(c.brk||0)+1;if(c.brk===30&&isP(i))note(i,'革命の気運が高まっています。このままでは戦争を続けられません','bad');if(c.brk>75&&!c.ideas.includes('collapse'))spirit(i,'collapse',0)}else c.brk=Math.max(0,(c.brk||0)-1)}
 }
 function capitulate(i,why){
- if(rusExit(C(i))||rvHold(i))return;const c=C(i),ws=warsOf(i);c.cap=1;c.ch=G.h;news(nm(i)+'が降伏',why+'、'+c.full+'は武器を置いた。',i,!isMajor(i)&&!isP(i)&&!ws.some(w=>w.A.concat(w.D).some(isP)));
+ if(rusExit(C(i))||rvHold(i))return;const c=C(i),ws=warsOf(i);if(c.tag==='GER'&&!G.sc&&inWW('GER'))G.fired.gerlost=1;c.cap=1;c.ch=G.h;news(nm(i)+'が降伏',why+'、'+c.full+'は武器を置いた。',i,!isMajor(i)&&!isP(i)&&!ws.some(w=>w.A.concat(w.D).some(isP)));
  wnCap(i);const foe={};for(const w of ws){const S=w.A.includes(i)?w.D:w.A;for(const x of S)foe[x]=(foe[x]||0)+(w.sc[x]||0)+.1}const fl=Object.keys(foe).map(Number).filter(x=>!C(x).cap).sort((a,b)=>foe[b]-foe[a]);
  const pal=ws.flatMap(w=>w.A.includes(i)?w.A:w.D).filter(x=>x!==i&&!C(x).cap);
  const to=capTo(i,foe,fl);exile(i,pal);capGear(c,to);
@@ -5545,7 +5545,7 @@ function checkEnd(w){
 // フランス、イタリア、ベルギー、ルクセンブルク、エジプトと、すでに降伏していた国を敗戦国とし、戦い続けていた協商の国は領土の変更なしに講和する
 const ENT_L=['FRA','ITA','BEL','LUX','EGY'],EGY_ST='西方砂漠 アレクサンドリア スエズ シナイ カイロ 上エジプト';
 function entEnd(w){if(!w||!w.ww||G.sc||G.pc_||!G.war.includes(w))return false;const F=TI.FRA,S=w.A.includes(F)?'A':w.D.includes(F)?'D':'',up=i=>C(i).ex&&!C(i).cap;if(!S||!C(F).cap)return false;const O=S==='A'?'D':'A';if(!w[O].includes(TI.GER)||!up(TI.GER))return false;
- if(!G.fired.brd&&!hkW('civ')&&(up(TI.RUS)||up(TI.SOV)))return false;
+ if(!G.fired.brd&&!hkW('civ')&&[TI.RUS,TI.SOV].some(i=>w[S].includes(i)&&up(i)))return false;
  // 内戦のさなかでまだ大戦に残るロシアは、先にブレスト＝リトフスク条約で離れる
  if(!G.fired.brd){const r=[TI.SOV,TI.RUS].find(i=>w[S].includes(i)&&C(i).ex);if(r){G.fired.Ebrest=1;forP(()=>{G.ev=(G.ev||[]).filter(x=>x!=='brest')});brest(C(r));return true}}
  if(!T('EGY').ex&&w[S].includes(TI.ENG)){const st=EGY_ST.split(' ').map(n=>SID(n,TI.ENG)).filter(s=>s&&G.so[s]===TI.ENG);if(st.length)release('EGY',st,{lord:TI.ENG,aut:60,div:0})}
@@ -5570,7 +5570,7 @@ const stCost=(s,i)=>{const q=M.S_[s],b=G.sb[s];let v=3+q.vp*.9+usedSlots(s)*1.2+
 function quitWar(w,L,keep){if(G.wp)L=[...new Set([...L,...G.wp.filter(e=>L.includes(e[2])&&lordOf(e[3])===e[2]&&(w.A.includes(e[3])||w.D.includes(e[3]))).map(e=>e[3])])];for(const x of L){const S=w.A.includes(x)?'A':'D',O=S==='A'?w.D:w.A;w[S]=w[S].filter(y=>y!==x);w.out=w.out||{};w.out[x]=[S,G.h];for(const o of O){G.nap=G.nap.filter(n=>!(n[0]===x&&n[1]===o||n[0]===o&&n[1]===x));G.nap.push([x,o,G.h+24*540])}G.wg=G.wg.filter(g=>!(g.by===x&&O.includes(g.to)||g.to===x&&O.includes(g.by)));const c=C(x);c.gie=null;if(!keep&&facOf(x))leaveFac(x);if(!warsOf(x).length){volHome(x);c.w0=0;c.defw=0;c.brk=0;c.st=Math.max(c.st,.1);c.ideas=c.ideas.filter(k=>k!=='exhausted'&&k!=='collapse')}}G.inv=(G.inv||[]).filter(v=>hostile(v.o,G.pc[v.to]));rebuildDip();if(!w.A.length||!w.D.length)closeWar(w);scanFronts()}
 function peaceConf(w,sd,only){
  if(h36()&&!only&&pc36(w,w[sd].filter(x=>!C(x).cap&&C(x).ex),(sd==='A'?w.D:w.A).slice()))return;
- const win=w[sd].filter(x=>!C(x).cap&&C(x).ex),L=sd==='A'?w.D:w.A,lose=only||L.slice();if(!win.length){whitePeace(w);return}
+ const win=w[sd].filter(x=>!C(x).cap&&C(x).ex),L=sd==='A'?w.D:w.A,lose=only||L.slice();if(!win.length){whitePeace(w);return}if(w.ww&&!G.sc)for(const x of lose)G.fired['wl_'+TL[x-1]]=1;if(G.sc&&w.hk==='eur'&&lose.includes(TI.GER))G.fired.gl36=1;
  if(w.sm){warEndSm(w,sd);return}const states=[];for(let s=1;s<=M.SN;s++)if(lose.includes(G.so[s]))states.push(s);const total=sum(states.map(s=>3+M.S_[s].vp*.9+usedSlots(s)*1.2+Math.min(8,M.S_[s].pop/1e6*.8)));
  const lords=win.filter(x=>!(lordOf(x)&&win.includes(lordOf(x)))),sc=sum(lords.map(x=>w.sc[x]||1));const pts={};for(const x of lords)pts[x]=Math.round(8+total*.75*((w.sc[x]||1)+sum(subsOf(x).map(k=>w.sc[k]||0)))/Math.max(1,sc));
  // 勝者側で降伏した国も権利を持つ
@@ -5891,7 +5891,7 @@ function aiPol(c){
  if(c.pp>170){const o=war?[['ind',0],['arm',0],['des',0],['pol',4],['the',1]]:[['ind',0],['pol',3],['des',0],['pol',0],['the',0]];for(const[k,i]of o)if(!advErr(c,k,i)){hire(c,k,i);break}}
  if(!isP(c.i))dxAi(c);if(stab(c)<.35&&c.pp>90)decide(c,'relief');if(war&&w<.45&&c.pp>70)decide(c,'prop');if(war&&c.pp>120)decide(c,'bond');
  // 革命の渦中のロシアは、十月革命まで選挙や政変では体制を変えない
- if(!(c.tag==='RUS'&&G.hist&&c.ideas.includes('revolution')&&inWW('RUS')&&!T('SOV').ex&&!past([1917,11,20]))&&!hist36())for(const k of IDS)if(k!==c.ideo&&c.party[k]>.55){c.ideo=k;news(c.name+'で政変',IDEO[k][0]+'勢力が政権を握った。',c.i,!isMajor(c.i));dirty(c)}
+ if(!(c.tag==='RUS'&&G.hist&&c.ideas.includes('revolution')&&inWW('RUS')&&!T('SOV').ex&&!pastF([1917,11,20],'w'))&&!hist36())for(const k of IDS)if(k!==c.ideo&&c.party[k]>.55){c.ideo=k;news(c.name+'で政変',IDEO[k][0]+'勢力が政権を握った。',c.i,!isMajor(c.i));dirty(c)}
 }
 // --- 研究
 function aiRes(c){
@@ -5979,8 +5979,8 @@ const RESV={GER:1,AUH:1,FRA:1,TUR:34,RUS:36};
 const luxAI=c=>c.tag==='LUX'&&hist10()&&!isP(c.i);
 function luxDay(){const c=T('LUX');if(!c.ex||!luxAI(c))return;c.tq.length=0;for(const d of divs(c.i).slice(1)){c.man+=dstat(d).man*d.str;delDiv(d)}}
 function heimat(){if(G.sc)return;stopAdv();luxDay();{const c=T('RUS'),h=c.ideas.includes('slowmob'),w=c.ex&&!c.cap&&G.hist&&!isP(c.i)&&hostile(c.i,TI.GER)&&G.h-(c.w0||0)<24*110;if(w!==h){if(w)c.ideas.push('slowmob');else c.ideas=c.ideas.filter(x=>x!=='slowmob');dirty(c)}}
- for(const t of['GER','AUH']){const c=T(t),h=c.ideas.includes('heimat'),on=c.ex&&!c.cap&&G.hist&&!isP(c.i)&&inWW(t)&&!hostP(c.i)&&!past([1917,t==='GER'?12:9,1]),r=on?surrPr(c):0,want=on&&(h?r>.02:r>.07);if(want!==h){if(want)c.ideas.push('heimat');else c.ideas=c.ideas.filter(x=>x!=='heimat');dirty(c)}}
- {const c=T('ITA'),h=c.ideas.includes('isonzo'),w=c.ex&&!c.cap&&G.hist&&!isP(c.i)&&hostile(c.i,TI.AUH)&&!past([1918,10,24]);if(w!==h){if(w)c.ideas.push('isonzo');else c.ideas=c.ideas.filter(x=>x!=='isonzo');dirty(c)}}}
+ for(const t of['GER','AUH']){const c=T(t),h=c.ideas.includes('heimat'),on=c.ex&&!c.cap&&G.hist&&!isP(c.i)&&inWW(t)&&!hostP(c.i)&&!pastF([1917,t==='GER'?12:9,1],'w'),r=on?surrPr(c):0,want=on&&(h?r>.02:r>.07);if(want!==h){if(want)c.ideas.push('heimat');else c.ideas=c.ideas.filter(x=>x!=='heimat');dirty(c)}}
+ {const c=T('ITA'),h=c.ideas.includes('isonzo'),w=c.ex&&!c.cap&&G.hist&&!isP(c.i)&&hostile(c.i,TI.AUH)&&!pastF([1918,10,24],'w');if(w!==h){if(w)c.ideas.push('isonzo');else c.ideas=c.ideas.filter(x=>x!=='isonzo');dirty(c)}}}
 function reserves(c){if(!RESV[c.tag]||!hist10()||!inWW(c.tag)||isP(c.i)||hostP(c.i)&&RESV[c.tag]===1||c.ideas.includes('revolution')||weary(c)>0||!c.capp||G.pc[c.capp]!==c.i)return;const n=divs(c.i).length,a=c.ai;a.wn=Math.max(a.wn||0,n,RESV[c.tag]);const t=c.tpl[0],m=tstat(c,t.id).man;for(let k=0;k<3&&n+k<a.wn*.92&&c.man>m*2;k++){c.man-=m;addDiv(c,t.id,c.capp,{xp:.05,eq:.75})}}
 // ドイツがベルギーと戦っている間、ベルギーとルクセンブルクに面した前線は、フランス国境と分けて一つの軍に任せる
 const BELQ=[.4,.4];
@@ -6274,8 +6274,9 @@ const EVT=[
  ['grevs',[1917,7,9],'BRA',()=>alive('BRA'),'サンパウロのゼネスト','織物工の葬列に、七万人が加わった。八時間労働と子供の労働の禁止を求めている。',[['賃上げを仲介する',c=>{c.st+=.02;c.pp-=20}],['騎兵で散らす',c=>{c.st-=.06}]]],
 ];
 // 国民精神を、その日付まで付ける
-const until=(i,id,...d)=>{const n=Math.ceil((hOf(...d)-G.h)/24);if(n>0)spirit(i,id,n)};
+const until=(i,id,...d)=>{const n=Math.ceil((hOf(...d)+sftOf('w')-G.h)/24);if(n>0)spirit(i,id,n)};
 const EVI={};for(const e of EVT)EVI[e[0]]=e;
+const EVTS={has:id=>EVT.some(e=>e[0]===id)};
 // 十月革命で赤軍（ソ連）につく地方。ヨーロッパ・ロシアの中央と北西。南、東、北の果ては白軍に残る
 const isRed=s=>{const q=M.S_[s];return !isCore(s,TI.UKR)&&q.y<M.gy(50.45)&&q.x<M.gx(52)&&!['アルハンゲリスク','ムルマンスク'].includes(q.n)||q.n==='ツァリーツィン'};
 // ロシアを、白軍のロシアとソ連に分ける。土地にいる師団・工場・艦隊はその土地の側につく
@@ -6300,7 +6301,7 @@ function splitRus(c){
  dirty(n);dirty(c);tally();G.fired.brest=1;const w=WW();if(w&&(w.A.includes(r)||w.D.includes(r)))joinWar(w,v,w.A.includes(r)?'A':'D');rebuildDip();evictTroops();tally();scanFronts();calcClaims();
  if(!isP(v))aiSetup(n);return n}
 // 内戦のあいだ、両軍は月ごとに志願兵と徴募兵で新しい師団を起こす。白軍への志願は1921年で細る
-function civilRecruit(){rvRecruit();const w=G.war.find(w=>w.hk==='civ');if(!w||Math.floor(G.h/24)%30)return;for(const i of[TI.RUS,TI.SOV]){const c=C(i);if(!c.ex||c.cap||!(w.A.includes(i)||w.D.includes(i)))continue;const wh=i===TI.RUS,cap=wh?past([1921,1,1])?6:past([1919,12,1])?12:26:past([1919,6,1])?95:70,p=c.capp&&G.pc[c.capp]===i?c.capp:homeProv(c);if(!p||!c.tpl.length)continue;if(!wh)c.man+=45000;for(let k=0;k<(wh?2:past([1919,6,1])?8:5)&&divs(i).length<cap&&c.man>12000;k++){c.man-=9000;addDiv(c,1,p,{xp:.15,eq:.7})}}}
+function civilRecruit(){rvRecruit();const w=G.war.find(w=>w.hk==='civ');if(!w||Math.floor(G.h/24)%30)return;for(const i of[TI.RUS,TI.SOV]){const c=C(i);if(!c.ex||c.cap||!(w.A.includes(i)||w.D.includes(i)))continue;const wh=i===TI.RUS,cap=wh?pastF([1921,1,1],'r')?6:pastF([1919,12,1],'r')?12:26:pastF([1919,6,1],'r')?95:70,p=c.capp&&G.pc[c.capp]===i?c.capp:homeProv(c);if(!p||!c.tpl.length)continue;if(!wh)c.man+=45000;for(let k=0;k<(wh?2:pastF([1919,6,1],'r')?8:5)&&divs(i).length<cap&&c.man>12000;k++){c.man-=9000;addDiv(c,1,p,{xp:.15,eq:.7})}}}
 function civilWar(){const r=T('RUS'),n=T('SOV');if(!r.ex||!n.ex||r.cap||n.cap||hostile(r.i,n.i))return;G.nap=G.nap.filter(x=>!(x.includes(r.i)&&x.includes(n.i)));declareWar(n.i,r.i,'ロシア内戦',{sm:1,hk:'civ'});for(const c of[r,n])spirit(c.i,'civilwar',0);scanFronts()}
 // 操作する国を替える
 function takeOver(c){if(G.mp&&G.mp[c.i])return;const o=C(G.me);G.me=c.i;c.arms=[];for(const d of divs(c.i))d.a=0;playerSetup(c);if(o){o.arms=[];for(const d of divs(o.i))d.a=0;aiSetup(o)}rebuildDip();scanFronts();if(typeof UI!=='undefined'&&typeof SEL!=='undefined'&&ME0<0){SEL.d.clear();SEL.arm=SEL.f=0;UI.wings=[];UI.hubSel=0;UI.dipSel=0;UI.bat=null;V.dirty=V.over=true;calcSupply(c.i)}}
@@ -6308,7 +6309,7 @@ function takeOver(c){if(G.mp&&G.mp[c.i])return;const o=C(G.me);G.me=c.i;c.arms=[
 function rusExit(c){const w=WW();if(!w||c.tag!=='RUS'&&c.tag!=='SOV'||!inWW(c.tag)||G.fired.brd)return false;
  const O=wwFoe(c.tag);
  // 史実のAIでは、1918年3月3日までは領土を失っても戦争にとどまる（操作国が大戦の敵としてロシアを倒した場合を除く）
- if(G.hist&&!past([1918,3,3])&&(G.obs||!O.some(isP)))return true;
+ if(G.hist&&!pastF([1918,3,3],'w')&&(G.obs||!O.some(isP)&&!isP(c.i)))return true;
  if(!O.some(x=>C(x).ex&&!C(x).cap))return false;
  if(!T('SOV').ex){news('敗戦と革命','前線の崩壊が首都の蜂起を呼び、ボリシェヴィキが権力を握った。',c.i);if(!splitRus(c)){brest(c);return true}}const L=['feb','nicho','keren','oct','civil','brest'];for(const k of L)G.fired['E'+k]=1;G.ev=G.ev.filter(x=>!L.includes(x));brest(T('SOV'));civilWar();return true}
 // 条約。ロシアとソ連がそろって大戦を離れる
@@ -6331,17 +6332,52 @@ function wwOn(w,call){w.ww=1;w.n='第一次世界大戦';G.fired.ww=1;if(!call)r
 function wwFix(){if(G.sc||G.fired.ww||WW()||yearF()>=1925)return;for(const w of[...G.war]){if(w.sm||w.hk)continue;const has=(S,...t)=>t.some(x=>S.includes(TI[x])),mj=sideMajors(w.A).length+sideMajors(w.D).length;
   if([[w.A,w.D],[w.D,w.A]].some(([x,y])=>has(x,'GER')&&has(y,'RUS')||mj>=3&&has(x,'GER','AUH')&&has(y,'RUS','FRA'))){wwOn(w,0);return}
   if(G.hist&&!G.obs&&isP(TI.AUH)&&past([1914,6,28])&&hostile(TI.AUH,TI.SER)&&inWar(w,TI.AUH)&&inWar(w,TI.SER)){news('七月危機','セルビアでの戦いは、もう二国だけのものではなくなった。列強が次々と動員を始めている。',TI.AUH);wwOn(w,1);itaOut();return}}}
+// ---------------------------------------------------------------- 歴史の旗
+// 人が史実を外れても、日付だけでなく実際に起きたことで歴史をつなぐ。旗は G.fired に残る
+//  wwh 大戦が始まった時刻、wwend 終わった時刻、brdh ロシアが離脱した時刻、gerlost ドイツが大戦に敗れた
+//  wl_国 講和会議で大戦の敗戦国になった
+//  flv 2 なら旗を最初から記録している。1 は大戦のあとの古い保存で、前の判定を使う
+const hum=()=>!G.obs&&!!G.me;
+// 中央同盟が大戦に勝って終わった
+const cpWon=()=>!G.sc&&!WW()&&!!G.fired.wl_FRA&&!G.fired.gerlost&&!G.fired.wl_GER;
+function flagDay(){if(G.sc)return;const F=G.fired,w=WW();if(!F.flv){F.flv=w||!past([1914,9,1])?2:1;if(F.brd)F.brdh=hOf(1918,3,3)}
+ if(w){if(!F.wwh)F.wwh=w.h>=hOf(1914,6,28)?w.h:G.h}else if(F.wwh&&!F.wwend)F.wwend=G.h;if(F.brd&&!F.brdh)F.brdh=G.h;
+ const S=G._sft={w:0,r:0,p:0,m:0};if(!hum()||!G.hist||F.flv!==2)return;const s=(h,d,k)=>h&&Math.abs(h-hOf(...d))>=k*24?h-hOf(...d):0;
+ S.w=s(F.wwh,[1914,7,28],20);S.r=s(F.brdh,[1918,3,3],20);S.p=Math.max(0,s(F.wwend,[1918,11,11],60));S.m=Math.max(S.r,S.p)}
+// 旗のずれを足した日付を過ぎたか。w 開戦、r ロシアの離脱、p 大戦の終わり、m その遅いほう
+const sftOf=k=>k&&G._sft?G._sft[k]:0,pastF=(d,k)=>G.h>=hOf(...d)+sftOf(k);
+// 出来事がどの旗に合わせて動くか
+const WWEV={};function evK(e){if(WWEV[e[0]]!==undefined)return WWEV[e[0]];const y=e[1][0]*1e4+e[1][1]*100+e[1][2],s=String(e[3]);return WWEV[e[0]]=['sibjp','civend'].includes(e[0])?'r':e[0]==='stgerm'?'p':y>19140728&&y<19190101&&(['keren','oct','civil','brest'].includes(e[0])||/WW\(|hostile\(/.test(s))?'w':''}
+// 人が加わった中央同盟が勝っているあいだは、敗戦の出来事を起こさない
+const LOSEV=new Set(['natfall','salon','mudros','kiel','piavel','amiens','megid']);
+// ドイツがすでに倒れているのに、勝っているロシアで革命と単独講和が起きないようにする
+const RUSEV=new Set(['feb','nicho','korn','lenin','oct','brest']),rusWin=()=>hum()&&!!WW()&&inWW('GER')&&!alive('GER')&&(inWW('RUS')||inWW('SOV'));
+function cpWin(){const w=WW(),f=T('FRA');if(!w||!hum()||!inWW('GER')||!alive('GER')||!plAll().some(i=>inWar(w,i)&&!hostile(i,TI.GER)))return false;return!!f.cap||surr(f)>.3||!!G.fired.brd&&(T('ITA').cap||surr(f)>.15)}
+// 開戦の連鎖。操作国が答えない、断る、呼ばないときも、AIの列強は史実の順に戦争へ入る
+function wwChain(){const w=WW();if(!w||!G.hist||G.sc||!hum()||G.fired.wwch||G.fired.flv!==2)return;const d=(G.h-G.fired.wwh)/24;if(d>45){G.fired.wwch=1;return}
+ const S=w.A.includes(TI.AUH)?'A':w.D.includes(TI.AUH)?'D':'';if(!S)return;const O=S==='A'?'D':'A',ai=t=>alive(t)&&!isP(TI[t])&&!inWar(w,TI[t]),on=(t,k)=>w[k].includes(TI[t]);
+ const go=(t,k,ti,x)=>{joinWar(w,TI[t],k);if(inWar(w,TI[t])){news(ti,x,TI[t]);refresh()}};
+ if(d>=3&&ai('RUS')&&on('SER',O)&&T('SER').ex)go('RUS',O,'ロシア、総動員令','セルビアを見捨てないという約束が、皇帝に署名をさせた。');
+ if(d>=4&&ai('GER')&&(on('RUS',O)||on('FRA',O))&&facOf(TI.GER)&&facOf(TI.GER)===facOf(TI.AUH))go('GER',S,'ドイツ、ロシアに宣戦','ロシアの動員を止める最後通牒に、返事はなかった。');
+ if(d>=6&&on('GER',S)&&!isP(TI.GER)&&alive('FRA')&&!inWar(w,TI.FRA)){forP(()=>{if(+G.me===TI.FRA)G.off=G.off.filter(o=>o.w!==w.id)});go('FRA',O,'ドイツ、フランスに宣戦','西方作戦計画は、待つことを許さない。フランスがどう動くつもりでも、軍用列車はもう西へ走り出している。')}}
+// 返事のない出来事と要請。情勢が変わったものは取り下げ、長く放っておかれたものは史実どおりに進める
+const evOk=id=>{const e=EVI[id];if(!e||!EVTS.has(id))return true;try{return!!e[3]()}catch(x){return false}};
+function evWait(){const E=G.evt=G.evt||{},L=G.ev=G.ev||[];if(!G.mp)for(const k in E)if(!L.includes(k))delete E[k];for(const id of[...L]){const h=E[id]=E[id]||G.h,n=EVI[id]&&EVI[id][4];if(G.h-h<48||!n)continue;
+  if(!evOk(id)){G.ev=G.ev.filter(x=>x!==id);delete E[id];note(+G.me,'情勢が変わり、「'+n+'」への返事は要らなくなりました','pol');continue}
+  const lim=id==='july'?7:30;if(!G.mp&&G.hist&&G.h-h>=24*lim){chooseEvent(id,0);note(+G.me,'「'+n+'」は '+lim+' 日のあいだ返事がなかったため、史実どおりに進みました','pol')}}
+ if(G.mp||!G.hist||G.sc)return;for(const o of[...(G.off||[])]){if(o.k!=='call'&&o.k!=='callq')continue;const w=G.war.find(w=>w.id===o.w);if(!w){G.off=G.off.filter(x=>x!==o);continue}if(!w.ww||G.h-(o.h||G.h)<24*(o.k==='callq'?3:7)||o.k==='call'&&!aiAnswer(+G.me,o))continue;
+  G.off=G.off.filter(x=>x!==o);resolve(+G.me,o,1);note(+G.me,o.k==='callq'?'返事がなかったため、同盟国に参戦を求めました':'返事がなかったため、同盟の約束どおりに参戦しました','war')}}
 // 開戦が史実より遅れた日数だけ、大戦の出来事の期限を延ばす。返事を待つあいだは期限を切らない
 function wwLate(e){const t=hOf(...e[1]);if(!G.hist||G.sc||t<hOf(1914,7,1)||t>hOf(1919,1,1))return 0;const w=WW();if(w)return Math.max(0,w.h-hOf(1914,7,31));return G.fired.july===1&&!G.fired.ww||plAll().some(i=>{const v=(i===+G.me?G:G.mp[i]).ev||[];return v.includes('sara')||v.includes('july')})?1e9:0}
 const HISTEV=new Set(['agadir','congo','fez','libya','libe','crete','bal1','bal1j','bal1e','bal2','bal2r','bal2e','sara','july','belg','engfac','japww','turww','itaww','bulww','porww','romww','feb','nicho','usaww','greww','oct','brest','siaww','chiww','braww','cubww','panww','stgerm']);
 function events(){
  forP(()=>{if(G.later)for(const o of[...G.later])if(o.h<=G.h){G.later.splice(G.later.indexOf(o),1);const w=G.war.find(w=>w.id===o.w);if(w&&!inWar(w,+G.me)&&inWar(w,o.f)&&!C(o.f).cap)G.off.push(o)}});
- wwFix();entEnd(WW());civilRecruit();if(!G.sc)forP(misDay);if(!G.sc&&(G.h/24|0)%3===0)tsing10();riotDay();heimat();(wnDay(),s36Day());
+ wwFix();flagDay();wwChain();entEnd(WW());forP(evWait);civilRecruit();if(!G.sc)forP(misDay);if(!G.sc&&(G.h/24|0)%3===0)tsing10();riotDay();heimat();(wnDay(),s36Day());
  if(G.ti&&G.ti.length)G.ti=G.ti.filter(x=>{if(x[2]>G.h)return true;const c=C(x[0]);c.ideas=c.ideas.filter(k=>k!==x[1]);dirty(c);if(isP(x[0]))note(x[0],'国民精神「'+IDEAS[x[1]][0]+'」の期限が切れました','pol');return false});
  for(const l of LEAD){const k='L'+l[0]+l[1]+l[3];if(!G.fired[k]&&past(l)){G.fired[k]=1;const c=T(l[3]);if(c.ex&&(l[5]==='*'||(l[5]||cdef(l[3])[3])===c.ideo)){const o=c.lead;c.lead=l[4];if(o!==l[4]&&isP(c.i))note(c.i,'新たな指導者：'+l[4],'pol')}}}
- for(const e of EVT){if(G.fired['E'+e[0]])continue;if(!past(e[1]))continue;const h=HISTEV.has(e[0]);
+ for(const e of EVT){if(G.fired['E'+e[0]])continue;const sk=evK(e);if(!pastF(e[1],sk))continue;const h=HISTEV.has(e[0]);if(LOSEV.has(e[0])&&cpWin()||RUSEV.has(e[0])&&rusWin())continue;
   if(h&&!G.hist&&!['bal1e','bal2e','libe'].includes(e[0])){G.fired['E'+e[0]]=1;continue}
-  const PL=G.mp&&e[2]==='@'?plAll().filter(h=>asP(h,()=>e[3]())):null;if(PL?!PL.length:!e[3]()){if(G.h>hOf(...e[1])+wwLate(e)+24*(['marne','stgerm'].includes(e[0])?1200:['engfac','belg','feb','nicho','oct','civil','brest'].includes(e[0])?200:['natfall','kiel'].includes(e[0])?150:20))G.fired['E'+e[0]]=1;continue}
+  const PL=G.mp&&e[2]==='@'?plAll().filter(h=>asP(h,()=>e[3]())):null;if(PL?!PL.length:!e[3]()){if(G.h>hOf(...e[1])+Math.max(sftOf(sk),wwLate(e))+24*(['marne','stgerm'].includes(e[0])?1200:['engfac','belg','feb','nicho','oct','civil','brest'].includes(e[0])?200:['natfall','kiel'].includes(e[0])?150:20))G.fired['E'+e[0]]=1;continue}
   G.fired['E'+e[0]]=1;if(PL){for(const h of PL)asP(h,()=>{G.ev.push(e[0])});continue}const w=e[2]==='@'?+G.me:TI[e[2]];
   if(isP(w))asP(w,()=>{G.ev.push(e[0])});else{if(!h||['sara','feb','nicho','oct','agadir','congo','fez','crete'].includes(e[0]))news(e[4],e[5],w,!isMajor(w)&&!['xinhai','abdic','portrev','madero','mongol','crete','amund'].includes(e[0]));e[6][0][1](C(w))}}
 }
@@ -6357,7 +6393,7 @@ const revRisk=c=>clamp(sum(revParts(c).map(x=>x[1])),0,100);
 function dxAi(c){if(G.hist&&!G.sc||G.sc&&G.hist&&!atWar(c.i)||rnd()>.2)return;const L=dcOf(c).filter(d=>!dxErr(c,d)&&c.pp>d.pp+30);if(L.length)dxDo(c,pick(L).id)}
 // 任務は操作国だけに出る
 function misDay(){const c=C(G.me);if(!c||!c.ex||G.obs)return;const S=c.mis=c.mis||{};for(const m of MISN){if(m.tag!==c.tag)continue;const v=S[m.id];if(v===undefined){if(atWar(c.i)&&m.start(c)&&G.h-(c.w0||0)<24*30){S[m.id]=G.h+m.days*24;note(c.i,'新しい任務「'+m.n+'」'+m.d,'pol')}continue}if(typeof v!=='number')continue;const k=!!m.ok(c),end=G.h>=v||!atWar(c.i);if(m.hold?end&&k:k){S[m.id]='ok';applyFx(c,m.win);note(c.i,'任務「'+m.n+'」を達成しました。'+fxText(m.win),'win')}else if(end||m.hold&&!k){S[m.id]='ng';applyFx(c,m.ng);note(c.i,'任務「'+m.n+'」に失敗しました。'+fxText(m.ng),'bad')}}}
-function chooseEvent(id,k){const e=EVI[id],c=C(e[2]==='@'?G.me:TI[e[2]]);G.ev=G.ev.filter(x=>x!==id);e[6][k][1](c);dirty(c)}
+function chooseEvent(id,k){const e=EVI[id],c=C(e[2]==='@'?G.me:TI[e[2]]),h=(G.evt||{})[id];G.ev=G.ev.filter(x=>x!==id);if(G.evt)delete G.evt[id];if(h&&G.h-h>=48&&!evOk(id)){note(+G.me,'情勢が変わり、「'+e[4]+'」の決定は意味を失いました','pol');return}e[6][k][1](c);dirty(c)}
 
 // ==== revolt.js
 // 内戦と革命。辛亥革命から軍閥の抗争までと、ロシア内戦の諸勢力。決起、寝返り、匪賊、疫病、講和を扱う
@@ -6401,7 +6437,7 @@ function absorb(v,t,o={}){
  for(const w of warsOf(v))quitWar(w,[v]);if(facOf(v))leaveFac(v);for(const k in G.sub)if(G.sub[k][0]===v)G.sub[k][0]=t;delete G.sub[v];G.guar=G.guar.filter(g=>!g.includes(v));G.ti=(G.ti||[]).filter(x=>x[0]!==v);
  Object.assign(n,{ex:0,cap:0,fleets:[],air:[],arms:[],tq:[],bq:[],gie:null});if((o.lose||G.mp)&&isP(v))asP(v,()=>{G.over=1});dirty(c)}
 // AIだけの中国の内戦は、史実の日付まで降伏で終わらせない。北方の内戦でも、史実設定の赤軍は1919年末まで持ちこたえる
-function rvHold(i){if(h36()&&keep45(i))return true;const W=warsOf(i);if(!W.length||!W.every(w=>RVK[w.hk]))return false;if(!G.obs&&W.some(w=>warP(w)))return false;if(W.some(w=>(RVHOLD[w.hk]||[]).includes(TL[i-1])))return true;return W.some(w=>['xin','hug','huf','anz','fen'].includes(w.hk))||!!G.hist&&i===TI.SOV&&!past([1921,3,1])}
+function rvHold(i){if(h36()&&keep45(i))return true;const W=warsOf(i);if(!W.length||!W.every(w=>RVK[w.hk]))return false;if(!G.obs&&W.some(w=>warP(w)))return false;if(W.some(w=>(RVHOLD[w.hk]||[]).includes(TL[i-1])))return true;return W.some(w=>['xin','hug','huf','anz','fen'].includes(w.hk))||!!G.hist&&i===TI.SOV&&!pastF([1921,3,1],'r')}
 // 片側の一国だけが倒れたら、その国だけを相手に吸収し、残りは戦い続ける
 function rvEnd(w){if(w.hk==='bei'&&!w.D.some(upC)&&w.A.some(upC))beiNext();for(const[S,E]of[['A','D'],['D','A']]){const f=w[E].filter(upC);if(!f.length)continue;if(!w[S].some(upC)){warEndSm(w,E);return}
   for(const x of[...w[S]])if(C(x).cap&&EEW.has(w.hk))eeOut(w,x);else if(C(x).cap){const cn=Object.fromEntries(f.map(i=>[i,0]));for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)if(G.pc[p]in cn)cn[G.pc[p]]++;let t=f.sort((a,b)=>cn[b]-cn[a])[0];if(RVT.has(TL[t-1])&&RUT.includes(TL[t-1])&&lordOf(t))t=lordOf(t);say(nm(x)+'の壊滅','最後の部隊が散り、'+C(x).full+'の支配地は'+nm(t)+'の手に落ちた。',TL[x-1],1);if(w.hk==='civ'&&!inner(x)){quitWar(w,[x]);vassal(x,C(t))}else absorb(x,t,{lose:1,keep:0,core:w.hk==='civ'});refresh()}}}
@@ -6522,7 +6558,7 @@ const sovAt=(t,hk,name)=>{const i=TI[t];if(!alive(t)||!alive('SOV')||lordOf(i)&&
 rv('r_bal',[1918,11,28],()=>civOn()&&['EST','LAT','LIT'].some(t=>alive(t)&&!(lordOf(TI[t])&&upC(lordOf(TI[t])))),()=>{let k=0;for(const t of['EST','LAT','LIT'])k+=sovAt(t,'bal','バルト独立戦争');if(k){for(const t of['EST','LAT','LIT'])if(alive(t))spirit(TI[t],'baltdef',900);refresh();say('西へ向かう赤軍','ドイツ軍が引いたあとの空白へ、赤軍が進む。ナルヴァの橋で、学生の部隊が待ち構えた。','SOV')}},400);
 rv('r_ukr',[1919,1,16],()=>civOn()&&alive('UKR')&&!(lordOf(TI.UKR)&&upC(lordOf(TI.UKR))),()=>{let k=sovAt('UKR','ukr','ウクライナ・ソヴィエト戦争');if(k){sovAt('BLR','ukr','');refresh();say('キエフをめぐる争い','首都の主が二年で十数回も替わる。住民は、旗を裏返して使うことを覚えた。','UKR')}},500);
 rv('r_pol',[1919,2,14],()=>alive('POL','SOV')&&!(lordOf(TI.POL)&&upC(lordOf(TI.POL)))&&!hostile(TI.POL,TI.SOV),()=>{if(sovAt('POL','pol','ポーランド・ソヴィエト戦争')){spirit(TI.POL,'vistula',900);refresh();say('ベレザの銃撃戦','宣戦の言葉もないまま、ポーランド兵と赤軍が小さな町で撃ち合いを始めた。','POL')}},500);
-const grn=(id,d,st,t,x,k=3)=>rv(id,d,()=>alive('SOV')&&!!G.fired.brd&&(civOn()||past([1920,6,1])),()=>{const n=rvJoin(rise('GRN',st,{from:['SOV'],div:k,flip:.2,ideas:['partisan']}),'grn','農民戦争','A','SOV');if(n){spirit(TI.SOV,'greens',200);say(t,x,'GRN',0,n.capp)}},90);
+const grn=(id,d,st,t,x,k=3)=>rv(id,d,()=>alive('SOV')&&!!G.fired.brd&&(civOn()||pastF([1920,6,1],'r')),()=>{const n=rvJoin(rise('GRN',st,{from:['SOV'],div:k,flip:.2,ideas:['partisan']}),'grn','農民戦争','A','SOV');if(n){spirit(TI.SOV,'greens',200);say(t,x,'GRN',0,n.capp)}},90);
 grn('r_chp',[1919,3,3],'シンビルスク','チャパンの反乱','長い上着の農民十万人が、熊手と斧を手に徴発隊を追い返した。');
 grn('r_gri',[1919,5,7],'ヘルソン オデッサ','グリゴリエフの反乱','皇帝、中央ラーダ、赤軍と主人を替えてきた隊長が、また裏切った。今度は誰にもつかない。');
 grn('r_tam',[1920,8,19],'タンボフ ペンザ','タンボフの農民戦争','穀物をすべて取り上げられた県で、アントーノフの二つの軍が立ち上がった。赤軍は毒ガスまで使う。',5);
@@ -6535,7 +6571,7 @@ rv('r_kazr',[1920,1,5],()=>civOn()&&T('KAZ').ex&&!isP(TI.KAZ),()=>{absorb(TI.KAZ
 rv('r_kolx',[1920,2,7],()=>civOn()&&alive('RUS')&&!isP(TI.RUS),()=>{const c=T('RUS');c.lead='ウラジーミル・カッペリの残党';c.ideas=c.ideas.filter(x=>x!=='supreme'&&x!=='czlegion');c.st-=.2;c.ws-=.2;say('コルチャークの処刑','チェコ軍団に引き渡された提督が、イルクーツクの氷の川へ落とされた。残った兵は、凍ったバイカル湖を歩いて渡る。','RUS')},60);
 rv('r_wra',[1920,4,4],()=>civOn()&&T('DON').ex,()=>{const c=T('DON');Object.assign(c,{full:'南ロシア政府（ロシア軍）',name:'ロシア軍',lead:'黒い男爵 ピョートル・ヴランゲリ'});c.ideas=c.ideas.filter(x=>x!=='moscowdir'&&x!=='typhus'&&x!=='whitecol');spirit(c.i,'icemarch',200);c.st+=.1;c.ws+=.1;say('黒い男爵','敗残の軍を、ヴランゲリがクリミアで立て直した。農民に土地を約束する。二年、遅かった。','DON')},60);
 rv('r_fer',[1920,4,6],()=>civOn()&&(T('RUS').ex||T('TRB').ex),()=>{const n=rise('FER','アムール ハバロフスク ビロビジャン',{from:['RUS','TRB'],div:4,flip:.4,ideas:['partisan']});if(n){G.sub[n.i]=[TI.SOV,60];rebuildDip();joinWar(hkW('civ'),n.i,'A');refresh();say('極東共和国','モスクワが、日本軍と直接ぶつからないための国をつくった。議会も切手もある。','FER')}},120);
-for(const[id,d,t,x,y]of[['r_azr',[1920,4,27],'AZR','バクーの石油','装甲列車が夜明けのバクーに入った。油井には、一つも火がついていない。'],['r_arm',[1920,11,29],'ARM','挟まれたアルメニア','西からトルコ軍、東から赤軍。残された道は一つだった。'],['r_geo',[1921,2,11],'GEO','ティフリスへの進軍','承認の条約から九か月、赤軍が五つの峠を越えた。']])rv(id,d,()=>alive(t,'SOV')&&!(lordOf(TI[t])&&upC(lordOf(TI[t])))&&!!G.fired.brd&&(T('GRN').ex||past([1920,4,1])),()=>{if(sovAt(t,'kav','カフカースのソヴィエト化')){refresh();say(x,y,'SOV')}},200);
+for(const[id,d,t,x,y]of[['r_azr',[1920,4,27],'AZR','バクーの石油','装甲列車が夜明けのバクーに入った。油井には、一つも火がついていない。'],['r_arm',[1920,11,29],'ARM','挟まれたアルメニア','西からトルコ軍、東から赤軍。残された道は一つだった。'],['r_geo',[1921,2,11],'GEO','ティフリスへの進軍','承認の条約から九か月、赤軍が五つの峠を越えた。']])rv(id,d,()=>alive(t,'SOV')&&!(lordOf(TI[t])&&upC(lordOf(TI[t])))&&!!G.fired.brd&&(T('GRN').ex||pastF([1920,4,1],'r')),()=>{if(sovAt(t,'kav','カフカースのソヴィエト化')){refresh();say(x,y,'SOV')}},200);
 rv('r_makx',[1920,11,26],()=>alive('MAK','SOV')&&!hostile(TI.MAK,TI.SOV)&&!isP(TI.SOV),()=>{const w=hkW('civ');if(w&&inWar(w,TI.MAK))quitWar(w,[TI.MAK]);G.nap=G.nap.filter(x=>!(x.includes(TI.MAK)&&x.includes(TI.SOV)));declareWar(TI.SOV,TI.MAK,'黒軍の討伐',{sm:1,hk:'mak'});refresh();say('同盟の終わり','ペレコープをともに越えた黒軍の隊長たちが、祝いの席に招かれ、そのまま撃たれた。','MAK')},120);
 // 条約で、赤軍に飲みこまれていたバルトの国も独立を取り戻す
 rv('r_brest',[1920,2,2],()=>alive('SOV')&&!!G.fired.Vr_bal&&(hkW('bal')?noMe('bal')():!isP(TI.SOV)||G.obs),()=>{if(hkW('bal'))rvStop(hkW('bal'));const B=['EST','LAT','LIT'];for(const t of B){const st=[];for(let s=1;s<=M.SN;s++)if(G.so[s]===TI.SOV&&G.core[s].includes(TI[t])&&!B.some(x=>x!==t&&T(x).ex&&G.core[s].includes(TI[x])))st.push(s);if(!st.length)continue;if(T(t).ex)give(st.map(s=>M.S_[s].n),t,'SOV',1);else release(t,st,{div:4});if(T(t).ex)G.nap.push([TI.SOV,TI[t],G.h+24*3000])}evictTroops();refresh();say('タルトゥ条約','赤軍は北西の国境を認めた。封鎖された国の、最初の窓が開く。','EST')});
@@ -6567,9 +6603,15 @@ function mayhem(){for(const w of[...G.war]){if(!(w.hk==='civ'&&G.fired.brd||['xi
   else if(w.hk==='civ'){const L=divs(i).filter(d=>!d.sea&&!d.bt);for(const d of L.slice(0,6)){d.str=Math.max(.2,d.str-.12);d.org*=.8}c.loss+=L.length*400;rep('疫病の列車','チフスの患者を乗せた列車が、着く駅ごとに病を降ろしていく。',c.capp)}}}
 // 内戦の勢力は、月ごとに志願兵と徴募兵を集める
 const RCAP={DON:18,NRU:6,KOM:8,TRB:6,KAZ:5,TKS:7,FER:9,NWA:7,MAK:11,GRN:9,CRV:14,YUN:9,GDG:9,GXC:8,SIC:9,HNN:6,JXI:6,JSU:7,ZHJ:5,ANH:5,FUJ:5,SHX:5,SXI:6,GZH:4,FNG:22,ZHL:14,XIN:5};
-function rvRecruit(){if(G.fired.civx)for(const k of['redarmy'])T('SOV').ideas=T('SOV').ideas.filter(x=>x!==k);if(Math.floor(G.h/24)%30)return;for(const t in RCAP){const c=T(t);if(!c.ex||c.cap||!atWar(c.i)||!c.tpl.length)continue;const late=RUT.includes(t)&&!['FER','MAK','GRN'].includes(t)&&past([1920,4,1]),p=c.capp&&G.pc[c.capp]===c.i?c.capp:homeProv(c),n=divs(c.i).length;if(!p||n>=(late?6:RCUP[t]?RCUP[t]():RCAP[t]))continue;for(let k=0;k<(n<4?2:1);k++)addDiv(c,c.tpl[0].id,p,{xp:.15,eq:.7})}}
+function rvRecruit(){if(G.fired.civx)for(const k of['redarmy'])T('SOV').ideas=T('SOV').ideas.filter(x=>x!==k);if(Math.floor(G.h/24)%30)return;for(const t in RCAP){const c=T(t);if(!c.ex||c.cap||!atWar(c.i)||!c.tpl.length)continue;const late=RUT.includes(t)&&!['FER','MAK','GRN'].includes(t)&&pastF([1920,4,1],'r'),p=c.capp&&G.pc[c.capp]===c.i?c.capp:homeProv(c),n=divs(c.i).length;if(!p||n>=(late?6:RCUP[t]?RCUP[t]():RCAP[t]))continue;for(let k=0;k<(n<4?2:1);k++)addDiv(c,c.tpl[0].id,p,{xp:.15,eq:.7})}}
+// 年表の出来事が合わせる旗。ロシアの内戦は離脱の日、東欧の国境争いは大戦の終わりから数える
+const RVK_M=/^(r_(pol|riga|bal|brest|ukr)|w_(kiev|bud|slt|vis|zel|zel2|tes3|fint|riga2))$/,RVK_R=/^(r_|s_|w_fin|w_bes$|w_het$)/;
+const rvK=e=>e[1][0]<1917||e[1][0]>1922?'':RVK_M.test(e[0])?'m':RVK_R.test(e[0])?'r':e[0].startsWith('w_')?'p':'';
+// 大戦がまだ続いているか、ロシアがまだ離脱していないあいだは、その後の出来事を期限切れにしないで待つ
+const CPNO=/^(r_het|w_(wuk|buk|cz28|pil|gpu|tes|tes3|hal|wil|ver|cor|zel|riga2|kir|alba|kun|rohu|czhu|tri|rut|horw|horr|le1|le2|kr1|kr2|bur|bet|yug|krt|krp|fiu|imr|sud|fpa|ber|mem|sil[1235]|ple))$/;
+const rvWait=e=>{const k=rvK(e);if(!k||!hum()||!G.hist||G.sc||G.fired.flv!==2)return false;const w=WW();return!!w&&(k==='p'&&e[1][0]*100+e[1][1]>=191811||k!=='p'&&!G.fired.brd&&(inWar(w,TI.RUS)||inWar(w,TI.SOV)))};
 function riotDay(){for(const w of[...G.war])for(const x of[...w.A,...w.D])if(!C(x).ex&&G.war.includes(w))quitWar(w,[x]);
- for(const e of RV){const k='V'+e[0];if(G.fired[k]||!past(e[1]))continue;if(G.h>hOf(...e[1])+24*(e[4]+1)){G.fired[k]=1;continue}let y=false;try{y=e[2]()}catch(x){y=false}if(!y){if(G.h>hOf(...e[1])+24*e[4])G.fired[k]=1;continue}G.fired[k]=1;e[3]()}mayhem();chaosDay()}
+ for(const e of RV){const k='V'+e[0];if(G.fired[k])continue;if(CPNO.test(e[0])&&past(e[1])&&cpWon()){G.fired[k]=1;continue}const f0=hOf(...e[1])+sftOf(rvK(e));if(G.h<f0||rvWait(e))continue;if(G.h>f0+24*(e[4]+1)){G.fired[k]=1;continue}let y=false;try{y=e[2]()}catch(x){y=false}if(!y){if(G.h>f0+24*e[4])G.fired[k]=1;continue}G.fired[k]=1;e[3]()}mayhem();chaosDay()}
 
 // ==== chaos.js
 // 動乱の続き。シベリア出兵、二十年代の軍閥、北伐から中原大戦まで。軍閥と白軍の駆け引き（買収・密約・借款・討伐）もここ
@@ -6976,7 +7018,7 @@ const eeMe=t=>isP(TI[t])&&!G.obs,esay=(t,d,tag,sm)=>say(t,d,tag,sm&&!(G.me&&EES.
 // 他国の支配下にない国
 const eeFree=(...t)=>t.every(x=>alive(x)&&!(lordOf(TI[x])&&upC(lordOf(TI[x]))));
 // ドイツが大戦に敗れたか、オーストリアが解体したか
-const gerLost=()=>!WW()&&(!alive('GER')||!!G.fired.Ekiel||T('GER').ideas.includes('armlim')||T('GER').ideo==='dem');
+const gerLost=()=>!WW()&&(G.fired.flv===2?!!(G.fired.gerlost||G.fired.wl_GER)&&!cpWon():!alive('GER')||!!G.fired.Ekiel||T('GER').ideas.includes('armlim')||T('GER').ideo==='dem');
 const auhLost=()=>T('HUN').ex&&!(lordOf(TI.HUN)===TI.AUH)||T('CZE').ex;
 const eeOwn=n=>{const s=SID(n);return s?TL[G.so[s]-1]:''};
 // 新しい師団と装備
@@ -7015,17 +7057,17 @@ const TIDE=[
  ['civ',['SOV'],['RUS','DON','NRU','NWA','KOM','TRB','KAZ','TKS'],[[[1919,10,20],0,0],[[1999,1,1],.4,-.2]]],
  ['civ',['SOV'],['UKR','BLR'],[[[1919,1,16],0,0],[[1999,1,1],.4,-.2]]]];
 // 攻守の一方の補正を返す。a は自国、b は相手
-function eeTide(a,b,att){if(G.sc)return 0;const E=G._eet;if(!E||!G.hist)return 0;const x=TL[(att?a:b)-1],y=TL[(att?b:a)-1];for(const[hk,A,D,L]of TIDE)if(E[hk]&&A.includes(x)&&D.includes(y)){for(const[d,p,q]of L)if(!past(d))return att?p:q}return 0}
+function eeTide(a,b,att){if(G.sc)return 0;const E=G._eet;if(!E||!G.hist)return 0;const x=TL[(att?a:b)-1],y=TL[(att?b:a)-1];for(const[hk,A,D,L]of TIDE)if(E[hk]&&A.includes(x)&&D.includes(y)){const sk=hk==='civ'?'r':hk==='bal'||hk==='pol'?'m':'p';for(const[d,p,q]of L)if(!pastF(d,sk))return att?p:q}return 0}
 // 史実の時期まで進ませない方向。a が b の地点 p へ攻めこむのを止める
 function eeBar(a,b,p){if(G.sc)return false;const E=G._eet;if(!G.hist||!b||!hostile(a,b))return false;const x=TL[a-1],y=TL[b-1],cap=()=>C(b).capp&&M.ps[p]===M.ps[C(b).capp];
- if(y==='SOV')return x!=='POL'&&(E.red||E.civ&&past([1919,11,14])&&['RUS','DON','NRU','NWA','UKR'].includes(x))?true:x==='POL'&&!!E.pol&&past([1920,6,5])&&!past([1920,8,13]);
- if(x==='SOV'){if(y==='POL')return!!E.pol&&(!past([1920,6,5])||past([1920,8,13])||cap());if(E.bal&&(y==='EST'||y==='LAT'||y==='LIT'))return past([1919,3,1])||cap();return false}
- if(E.wuk&&(x==='WUK'&&y==='POL'))return past([1918,12,1])||cap();
- if(E.hun){if(y==='HUN'&&(x==='ROM'||x==='CZE'))return past([1919,5,2])&&!past([1919,7,20])||cap()&&!past([1919,7,26]);if(x==='HUN'&&y==='ROM')return true;if(x==='HUN'&&y==='CZE')return!past([1919,5,20])||past([1919,7,1])||cap()}
+ if(y==='SOV')return x!=='POL'&&(E.red||E.civ&&pastF([1919,11,14],'r')&&['RUS','DON','NRU','NWA','UKR'].includes(x))?true:x==='POL'&&!!E.pol&&pastF([1920,6,5],'m')&&!pastF([1920,8,13],'m');
+ if(x==='SOV'){if(y==='POL')return!!E.pol&&(!pastF([1920,6,5],'m')||pastF([1920,8,13],'m')||cap());if(E.bal&&(y==='EST'||y==='LAT'||y==='LIT'))return pastF([1919,3,1],'m')||cap();return false}
+ if(E.wuk&&(x==='WUK'&&y==='POL'))return pastF([1918,12,1],'p')||cap();
+ if(E.hun){if(y==='HUN'&&(x==='ROM'||x==='CZE'))return pastF([1919,5,2],'p')&&!pastF([1919,7,20],'p')||cap()&&!pastF([1919,7,26],'p');if(x==='HUN'&&y==='ROM')return true;if(x==='HUN'&&y==='CZE')return!pastF([1919,5,20],'p')||pastF([1919,7,1],'p')||cap()}
  if(E.ltw&&(x==='LIT'&&y==='CLT'||x==='CLT'&&y==='LIT'))return true;return false}
-function eeDay(){if(G.sc)return;const E={};for(const hk of['bal','pol','wuk','hun','civ','ltw']){const w=hkW(hk);if(w&&(G.obs||!G.me&&!G.mp||!warP(w)))E[hk]=1}if(E.civ&&!past([1921,6,1])){let n=0;const s=TI.SOV;for(let p=1;p<=M.P;p++)if(G.pc[p]===s)n++;if(n<330)E.red=1}G._eet=E;if(Math.floor(G.h/24)%30===0&&G.hist){// 白軍は1919年の秋から溶けていく。志願兵だけで膨らみ続けないようにする
-  const sh=(t,n,d,k,lo)=>{if(!alive(t)||eeMe(t))return;const q=past(d)?Math.max(lo,n-Math.floor((G.h-hOf(...d))/730)*k):n;if(divs(TI[t]).length>q)trimDiv(T(t),q)};
-  if(E.civ&&past([1918,8,1])){sh('RUS',45,[1919,10,14],9,3);sh('DON',24,[1919,11,20],4,4);sh('NRU',12,[1919,11,1],3,1);sh('NWA',7,[1919,11,20],3,1)}
+function eeDay(){if(G.sc)return;const E={};for(const hk of['bal','pol','wuk','hun','civ','ltw']){const w=hkW(hk);if(w&&(G.obs||!G.me&&!G.mp||!warP(w)))E[hk]=1}if(E.civ&&!pastF([1921,6,1],'r')){let n=0;const s=TI.SOV;for(let p=1;p<=M.P;p++)if(G.pc[p]===s)n++;if(n<330)E.red=1}G._eet=E;if(Math.floor(G.h/24)%30===0&&G.hist){// 白軍は1919年の秋から溶けていく。志願兵だけで膨らみ続けないようにする
+  const sh=(t,n,d,k,lo)=>{if(!alive(t)||eeMe(t))return;const sk=t==='POL'?'m':'r',q=pastF(d,sk)?Math.max(lo,n-Math.floor((G.h-hOf(...d)-sftOf(sk))/730)*k):n;if(divs(TI[t]).length>q)trimDiv(T(t),q)};
+  if(E.civ&&pastF([1918,8,1],'r')){sh('RUS',45,[1919,10,14],9,3);sh('DON',24,[1919,11,20],4,4);sh('NRU',12,[1919,11,1],3,1);sh('NWA',7,[1919,11,20],3,1)}
   if(hkW('ukr')&&!eeMe('SOV'))sh('UKR',20,[1919,11,1],3,3);if(E.pol)sh('POL',44,[1921,3,1],8,30)}
  if(E.hun&&Math.floor(G.h/24)%20===0&&alive('HUN')&&T('HUN').ideo==='soc'&&divs(TI.HUN).length<14)eeRaise('HUN',2,{xp:.3})}
 Object.assign(RCAP,{EST:7,LAT:8,LIT:7,WUK:12,CLT:5,SIL:7,WRV:7,FRD:6,SVS:3,SBR:4,CRN:3,POL:26});
@@ -7053,7 +7095,7 @@ eeN('het',[1918,4,29],()=>alive('UKR')&&!eeMe('UKR'),'ヘーチマンの即位',
 eeN('wuk',[1918,11,1],()=>auhLost()&&alive('POL')&&!T('WUK').ex&&['POL','UKR'].includes(eeOwn('レンベルク')),'レンベルクの十一月','夜のうちに、市庁舎に青と黄の旗が上がった。朝、ポーランド人の学生と少年が、駅と学校を取り返し始める。','POL',()=>{
  G.sub[TI.POL]&&gerLost()&&delete G.sub[TI.POL];const n=rise('WUK','タルノポリ スタニスラウ レンベルク',{from:['POL','UKR','AUH'],div:11,flip:.15,man:90000,ideas:['halych']});if(!n)return false;eeRaise('POL',5,{xp:.3});eeJoin(n,'wuk','ポーランド・ウクライナ戦争','D','POL')},400);
 eeN('buk',[1918,11,11],()=>auhLost()&&alive('ROM')&&['UKR','WUK','AUH','HUN'].includes(eeOwn('北ブコヴィナ')),'チェルノヴィッツのルーマニア軍','大学と喫茶店の町に、ルーマニア軍が入った。','ROM',()=>{cede('北ブコヴィナ ブコヴィナ',['UKR','WUK','AUH','HUN'],'ROM')},600,1);
-eeAsk('pil',[1918,11,11],'POL',()=>!WW()||gerLost(),'ピウスツキの帰還','マグデブルクの要塞から釈放されたユゼフ・ピウスツキが、灰色の朝のワルシャワ駅に降りた。摂政評議会は全権を渡し、百二十三年ぶりの国家が動き出す。軍はまだ、三つの軍服の寄せ集めである。',[['ピウスツキを国家主席に迎える',c=>{delete G.sub[c.i];rebuildDip();eePro(c,{full:'ポーランド共和国',name:'ポーランド',lead:'国家主席 ユゼフ・ピウスツキ',ideo:'dem'});spirit(c.i,'legiony',900);eeRaise('POL',6,{xp:.3});c.st+=.1;c.ws+=.15}],['ルブリンの人民政府を立てる',c=>{delete G.sub[c.i];rebuildDip();eePro(c,{full:'ポーランド人民共和国',name:'ポーランド',lead:'イグナツィ・ダシンスキ',ideo:'soc'});spirit(c.i,'legiony',900);eeRaise('POL',4);c.party.soc+=.1;if(alive('SOV'))setOp(TI.SOV,c.i,30)}]],700);
+eeAsk('pil',[1918,11,11],'POL',()=>!WW()&&(eeFree('POL')||lordOf(TI.POL)===TI.GER&&gerLost()||lordOf(TI.POL)===TI.AUH&&(G.fired.wl_AUH||auhLost())),'ピウスツキの帰還','マグデブルクの要塞から釈放されたユゼフ・ピウスツキが、灰色の朝のワルシャワ駅に降りた。摂政評議会は全権を渡し、百二十三年ぶりの国家が動き出す。軍はまだ、三つの軍服の寄せ集めである。',[['ピウスツキを国家主席に迎える',c=>{delete G.sub[c.i];rebuildDip();eePro(c,{full:'ポーランド共和国',name:'ポーランド',lead:'国家主席 ユゼフ・ピウスツキ',ideo:'dem'});spirit(c.i,'legiony',900);eeRaise('POL',6,{xp:.3});c.st+=.1;c.ws+=.15}],['ルブリンの人民政府を立てる',c=>{delete G.sub[c.i];rebuildDip();eePro(c,{full:'ポーランド人民共和国',name:'ポーランド',lead:'イグナツィ・ダシンスキ',ideo:'soc'});spirit(c.i,'legiony',900);eeRaise('POL',4);c.party.soc+=.1;if(alive('SOV'))setOp(TI.SOV,c.i,30)}]],700);
 eeN('cz28',[1918,10,28],()=>alive('CZE'),'チェコスロヴァキア共和国','ヴァーツラフ広場で双頭の鷲が引き下ろされた。亡命先のマサリクが、大統領に選ばれる。','CZE',()=>{setC('CZE',{full:'チェコスロヴァキア共和国',lead:'トマーシュ・マサリク',ideo:'dem'});spirit(TI.CZE,'hrad',0);spirit(TI.CZE,'minor5',0);eeRaise('CZE',5,{xp:.4})},600,1);
 eeN('gpu',[1918,12,27],()=>gerLost()&&eeFree('POL')&&alive('GER')&&eeOwn('ポーゼン')==='GER','大ポーランド蜂起','パデレフスキの演説の翌日、ポーゼンの広場で銃声が上がった。郵便局と要塞が、一日で蜂起軍の手に落ちる。','POL',()=>{if(!eeWage('POL','GER','大ポーランド蜂起','gpu'))return false;eeSeize('ポーゼン','POL');eeRaise('POL',5,{at:'ポーゼン',xp:.4,nm:'大ポーランド軍'})},400);
 eeN('tes',[1919,1,23],()=>eeFree('POL','CZE')&&eeOwn('テッシェン')==='POL','テッシェンの七日間戦争','炭鉱と鉄道のある谷へ、チェコの軍が進んだ。協商国の将校の軍服を着た使者が、撤退を命じたという。','CZE',()=>{if(!eeWage('CZE','POL','テッシェンの七日間戦争','tes'))return false},400);
@@ -7131,7 +7173,7 @@ eeN('fiu',[1919,9,12],()=>alive('ITA')&&['SER','YUG'].includes(eeOwn('イスト�
 eeN('rap',[1920,12,24],()=>alive('ITA')&&T('CRN').ex,'血のクリスマス','ラパッロの条約に従わない詩人の宮殿へ、イタリアの戦艦が砲弾を撃ちこんだ。十六か月の「海賊の共和国」が終わる。','ITA',()=>{absorb(TI.CRN,TI.ITA,{keep:.2,core:1});T('ITA').st-=.02},300);
 eeN('vlo',[1920,6,4],()=>alive('ALB','ITA')&&!hostile(TI.ALB,TI.ITA),'ヴロラの戦い','山から下りた農民が、イタリア軍を海岸の針金の内側へ追いこんだ。八月、最後の船が港を出る。','ALB',()=>{T('ALB').ws+=.1;T('ITA').st-=.03;eeRaise('ALB',1)},120,1);
 eeN('vid',[1921,6,28],()=>alive('SER')&&T('SER').name==='ユーゴスラヴィア','ヴィドヴダンの憲法','クロアチア農民党が席を立ったまま、中央集権の憲法が通った。','SER',()=>{spirit(TI.SER,'vidovdan',0);setC('SER',{lead:'国王 アレクサンダル1世'})},120,1);
-eeN('imr',[1919,11,27],()=>alive('BUL'),'ヌイイ条約','ブルガリアの農民宰相スタンボリースキが、ペンを折ってから署名したという。エーゲ海の岸が失われた。','BUL',()=>{rmI('BUL','sanstef');spirit(TI.BUL,'neuilly',0);spirit(TI.BUL,'stambol',0);if(!eeMe('BUL'))cede('西トラキア',['BUL'],'GRE');setC('BUL',{lead:'アレクサンダル・スタンボリースキ'});if(alive('FRA')&&!T('BUL').ideas.includes('armlim'))setArms(TI.BUL,TI.FRA,10)},400);
+eeN('imr',[1919,11,27],()=>alive('BUL')&&(G.fired.flv!==2||!!G.fired.wl_BUL),'ヌイイ条約','ブルガリアの農民宰相スタンボリースキが、ペンを折ってから署名したという。エーゲ海の岸が失われた。','BUL',()=>{rmI('BUL','sanstef');spirit(TI.BUL,'neuilly',0);spirit(TI.BUL,'stambol',0);if(!eeMe('BUL'))cede('西トラキア',['BUL'],'GRE');setC('BUL',{lead:'アレクサンダル・スタンボリースキ'});if(alive('FRA')&&!T('BUL').ideas.includes('armlim'))setArms(TI.BUL,TI.FRA,10)},400);
 eeAsk('bu23',[1923,6,9],'BUL',()=>T('BUL').ideas.includes('stambol'),'六月九日のクーデター','マケドニアの組織と将校の同盟が、農民の政府を倒す計画を進めている。首相は故郷の村で休暇を過ごしている。',[['将校たちが政権を握る',c=>{eePro(c,{ideo:'nat',lead:'アレクサンダル・ツァンコフ'},'stambol','zamach23');c.st-=.08},'将校の同盟が夜明けにソフィアを押さえた。スタンボリースキは捕らえられ、国境条約に署名した右手を切り落とされて殺された。'],['農民の「オレンジ衛兵」を動員する',c=>{c.st-=.12;c.man+=30000;eeRaise('BUL',3);c.pp-=50}]],90);
 eeN('sep',[1923,9,23],()=>alive('BUL')&&T('BUL').ideas.includes('zamach23')&&!eeMe('BUL')||eeMe('BUL')&&T('BUL').ideas.includes('zamach23'),'九月蜂起','モスクワの指示で、共産党と農民が北西の町に赤旗を立てた。準備はなく、鐘だけが鳴った。','BUL',()=>{const n=rise('SBR','北ブルガリア',{from:['BUL'],div:4,flip:.1,ideas:['partisan']});if(!n)return false;eeJoin(n,'sep','九月蜂起','A','BUL')},60);
 eeEnd('sep2',[1923,10,5],'sep',['BUL'],'九月蜂起の鎮圧','ドナウの岸で、教師と学生と農民が列に並べられた。','BUL',()=>{if(T('SBR').ex)absorb(TI.SBR,TI.BUL,{lose:1,keep:0});T('BUL').st-=.04});
@@ -8260,7 +8302,7 @@ N36('ducedead',[1943,9,1],'ITA',()=>down36('RSI')||T('RSI').ex&&inE('RSI','A')&&
 N36('bunker',[1942,1,1],'GER',()=>inE('GER','A')&&T('GER').ideo==='nat'&&!me36('GER')&&held36('ベルリン','D'),'総統地下壕','敵兵が五百メートル先まで来ていた。独裁者は拳銃で自らを撃ち、国会議事堂に旗が上がった。',()=>{T('GER').lead='カール・デーニッツ';fx36('GER','ws:-.5;stab:-.4')},{w:4000,wn:['flag','ベルリン陥落、ヒトラー死亡','','ベルリン']});
 N36('uncio',[1945,6,26],'USA',()=>alive('USA')&&!EUR()&&!!G.fired.ve36,'国際連合憲章','「我ら連合国の人民は、われらの一生のうちに二度まで言語に絶する悲哀を人類に与えた戦争の惨害から、将来の世代を救い」。五十か国が署名した。',()=>{G.ten=Math.max(0,G.ten-20)},{w:900,wn:['pact','サンフランシスコで国連憲章','']});
 E36('hiro',[1945,1,1],'USA',()=>inC('USA','D')&&inC('JAP','A')&&T('JAP').ex&&!T('JAP').cap&&!any36('JAP')&&T('USA').foc.done.xusa_d10,'一発の爆弾','テニアンの滑走路に、機長の母の名を書いた爆撃機が待っている。ポツダムの宣言に、日本は答えなかった。',[['投下を命じる',c=>{const s=SID('山陽');if(s&&G.so[s]===TI.JAP)dropAtom(T('USA'),s,'広島')},'八時十五分。閃光のあとに、街はなかった。その年の終わりまでに、およそ十四万人が死んだ。'],['使わない',c=>{fx36('USA','stab:.02;ws:-.05')}]],{w:3000,wn:['atom','広島に原子爆弾','']});
-N36('augst',[1945,8,9],'SOV',()=>inC('JAP','A')&&alive('SOV')&&!EUR()&&!inC('SOV')&&T('JAP').ex&&!T('JAP').cap,'ソ連の対日参戦','百五十万の兵が、三つの方向から満洲へ入った。取り残された開拓民の列が、線路の上を歩いている。',()=>{G.nap=G.nap.filter(n=>!(n.includes(TI.SOV)&&n.includes(TI.JAP)));jn36('chi','SOV','D')},{wn:['tank','ソ連、日本に宣戦','','新京']});
+N36('augst',[1945,8,9],'SOV',()=>inC('JAP','A')&&alive('SOV')&&!EUR()&&!!(G.fired.ve36||G.fired.gl36)&&!inC('SOV')&&T('JAP').ex&&!T('JAP').cap,'ソ連の対日参戦','百五十万の兵が、三つの方向から満洲へ入った。取り残された開拓民の列が、線路の上を歩いている。',()=>{G.nap=G.nap.filter(n=>!(n.includes(TI.SOV)&&n.includes(TI.JAP)));jn36('chi','SOV','D')},{wn:['tank','ソ連、日本に宣戦','','新京']});
 N36('naga',[1945,1,1],'USA',()=>inC('USA','D')&&inC('JAP','A')&&T('JAP').ex&&!T('JAP').cap&&!!G.abx&&!any36('JAP')&&G.h-Math.max(...Object.values(G.abx))>72&&Object.keys(G.abx).length===1,'長崎に二発目','小倉の空は煙に覆われていた。爆撃機は、次の目標へ向かった。その年の終わりまでに、およそ七万人が死んだ。',()=>{const s=SID('北九州');if(s&&G.so[s]===TI.JAP)dropAtom(T('USA'),s,'長崎')},{w:3000,wn:['atom','長崎に二発目の原子爆弾','','長崎']});
 N36('vjday',[1943,1,1],'JAP',()=>inC('JAP','A')&&T('JAP').ex&&!T('JAP').cap&&!any36('JAP')&&(!!G.abx&&(Object.keys(G.abx).length>1||inC('SOV','D'))||surrPr(T('JAP'))>.6),'聖断','御前会議の票は、三対三に割れた。首相が立ち上がり、天皇の考えを求めた。「堪へ難きを堪へ、忍ひ難きを忍ひ」。翌日、雑音の多いラジオの前で、人々は初めてその声を聞いた。',()=>{fall36('JAP','ポツダム宣言を受け入れ')},{w:4000,s:1});
 N36('postwar',[1945,10,24],'USA',()=>!EUR()&&!CHW()&&alive('USA')&&!!G.fired.ve36,'国際連合の発足','戦争で、六千万人を超える人が死んだ。その多くは、兵士ではなかった。新しい旗には、オリーブの枝に包まれた地球が描かれている。',()=>{G.ten=Math.max(5,G.ten-15)},{w:900,wn:['pact','国際連合、発足','']});
@@ -11388,7 +11430,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='c1e6c2d39a',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='6a053752de',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
