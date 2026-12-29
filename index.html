@@ -339,6 +339,8 @@ body.obs .obh{display:none}
 @media(max-width:1250px){#alerts .nfc{width:190px}.autos small{display:none}}@media(max-width:900px){.nfg{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 38%}#nfs{border-left:0;border-top:1px solid var(--br)}#fq{width:130px}.nfp .bar{display:none}}
 #nfd h3,#nfs h3{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}#nfd h3:before,#nfs h3:before{display:none!important}#nfd h3{color:#2c2417!important;text-shadow:none!important}#nfd .nfn button{color:#f7f1df}#nfd .nfn b{color:#fff7e2}
 body.peace #nfd,body.title #nfd{display:none}
+/* 軽量化モード */
+body.lite *,body.lite *:before,body.lite *:after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}body.lite .ic,body.lite .fem{filter:none!important}
 </style></head>
 <body class="title"><main id="stage"><canvas id="map" aria-label="世界地図"></canvas><canvas id="gl"></canvas><canvas id="mtop"></canvas><div id="top"></div><div id="alerts"></div><aside id="panel" hidden></aside><div id="news"></div><div id="bot"></div><div id="br"><canvas id="mini" width="580" height="278"></canvas><div id="modes"></div></div><div id="toasts" role="status"></div><div id="hint" hidden></div></main>
 <section id="wnews" role="status" hidden></section><div id="modal" role="dialog" hidden></div><div id="title"><div class="tload">読み込んでいます…</div></div><div id="tip" hidden></div>
@@ -5137,9 +5139,9 @@ function autoGrp(c){tidyGrp(c);c.grp=c.grp||[];const F=c.arms.filter(a=>a.k==='f
 // 地の並びを、広がりの長い向きの順に測る物差し
 function axisOf(P){let x=0,y=0,a=0,b=0,h=0;for(const p of P){x+=M.px[p];y+=M.py[p]}x/=P.length;y/=P.length;for(const p of P){const u=M.px[p]-x,v=M.py[p]-y;a+=u*u;b+=v*v;h+=u*v}const t=.5*Math.atan2(2*h,a-b),q=Math.cos(t),r=Math.sin(t);return p=>(M.px[p]-x)*q+(M.py[p]-y)*r}
 // 軍集団の受け持ちを、師団の数に応じて各軍へ割り振る
-function grpFront(c,q,en,near=[],sec){let F=frontOf(c,en);if(!F.length)return'接している前線がありません';if(sec)F=secSel(F,sec);else if(near.length>2){const N=F.filter(f=>near.some(x=>M.pd(x,f)<70));if(N.length)F=N}else if(near.length){const N=F.filter(f=>M.comp[f]===M.comp[near[0]]&&M.pd(f,near[0])<2200);if(N.length)F=N}
+function grpFront(c,q,en,near=[],sec,al=0){let F=al?allyFront(c,en).slice():frontOf(c,en);if(!F.length)return'接している前線がありません';if(sec)F=secSel(F,sec);else if(near.length>2){const N=F.filter(f=>near.some(x=>M.pd(x,f)<70));if(N.length)F=N}else if(near.length){const N=F.filter(f=>M.comp[f]===M.comp[near[0]]&&M.pd(f,near[0])<2200);if(N.length)F=N}
  const t=sec&&sec.length>1?p=>secPos(sec,p):axisOf(F);F=[...F].sort((a,b)=>t(a)-t(b));const L=grpArms(c,q).map(a=>({a,D:armDivs(c,a)})).filter(x=>x.D.length);if(!L.length)return'軍集団に師団がいません';for(const x of L)x.x=sum(x.D.map(d=>t(d.p)))/x.D.length;L.sort((u,v)=>u.x-v.x);const tn=sum(L.map(x=>x.D.length));let k=0;
- let en_=0,rest=L.length;for(const{a,D}of L){rest--;const i=Math.min(F.length-1,en_);k+=D.length;en_=Math.max(i+1,Math.min(F.length-rest,Math.floor(F.length*k/tn)));const S=F.slice(i,en_),s=Math.max(1,Math.ceil(S.length/14));a.k='front';a.rg=sec?secOf(F.slice(i,i+S.length+1)):0;a.e=en;a.ex=0;a.off=[];a.nx=[];a.sp=0;a.an=S.filter((_,j)=>j%s===0);a._f=null}
+ let en_=0,rest=L.length;for(const{a,D}of L){rest--;const i=Math.min(F.length-1,en_);k+=D.length;en_=Math.max(i+1,Math.min(F.length-rest,Math.floor(F.length*k/tn)));const S=F.slice(i,en_),s=Math.max(1,Math.ceil(S.length/14));a.k='front';a.al=al;a.rg=sec?secOf(F.slice(i,i+S.length+1)):0;a.e=en;a.ex=0;a.off=[];a.nx=[];a.sp=0;a.an=S.filter((_,j)=>j%s===0);a._f=null}
  for(const{a}of L)armyBrain(c,a);return''}
 // 軍集団の攻勢。目標を、並びの順に各軍へ分ける
 function grpOff(c,q,T,add){const L=grpArms(c,q).filter(a=>a.k==='front'&&a.an.length);if(!L.length)return'先に前線を割り当ててください';const t=axisOf(L.flatMap(a=>a.an)),m=a=>sum(a.an.map(t))/a.an.length;L.sort((a,b)=>m(a)-m(b));T=[...T].sort((a,b)=>t(a)-t(b));L.forEach((a,i)=>{const n=L.length,S=T.length>=n?T.slice(Math.floor(T.length*i/n),Math.floor(T.length*(i+1)/n)):[T[Math.floor(i*T.length/n)]];if(add&&a.off.length&&!a.sp){a.nx=[...(a.nx||[]),S].slice(0,2)}else{a.nx=[];a.sp=0;a.off=S}});return''}
@@ -5259,13 +5261,21 @@ function frontOf(c,e){
  if(!s.size)for(let f=1;f<NC;f++)if(f!==c.i&&friend(c.i,f))for(const x of es)for(const p of G._fr[f].get(x)||[])s.add(p);
  return[...s];
 }
+// 自国と味方の国の前線を合わせたもの。共同の前線を張るときに使う
+const AFC=new WeakMap();
+function allyFront(c,e){let m=AFC.get(G._fr);if(!m)AFC.set(G._fr,m=new Map());const k=c.i+'/'+e+'/'+G._dip;let r=m.get(k);if(r)return r;
+ const es=e?(hostile(c.i,e)?DIP.enemies[c.i].filter(x=>x===e||friend(x,e)):[e]):DIP.enemies[c.i],s=new Set();for(let f=1;f<NC;f++)if(friend(c.i,f)&&G._fr[f].size)for(const x of es)for(const p of G._fr[f].get(x)||[])s.add(p);r=[...s];m.set(k,r);return r}
+// 軍の前線。a.al は、味方の国の前線にも張った軍
+const aFront=(c,a)=>a.al&&isP(c.i)&&!autoP(c.i,'mil')?allyFront(c,a.e).slice():frontOf(c,a.e);
+// 受け持つ地を治める味方の国。多い順
+const coOf=(c,F)=>{const n={};for(const p of F){const o=G.pc[p];if(o!==c.i)n[o]=(n[o]||0)+1}return Object.keys(n).sort((x,y)=>n[y]-n[x]).map(Number)};
 function armyFront(c,a){
  // 史実AIの英連邦は、割り当てられた方面の前線だけを受け持つ
- const th=a.th&&(!isP(c.i)||autoP(c.i,'mil'))?empFront(c).filter(p=>theatre(c,p)===a.th):[];const uf=!isP(c.i)||autoP(c.i,'mil')?usaFront(c):null;let F=th.length?th:uf||a.th==='aus'&&(!isP(c.i)||autoP(c.i,'mil'))&&(ex=>ex.length?ex:null)(ausFront(c))||frontOf(c,a.e);const nz=noBel(c);if(nz)F=F.filter(p=>!inBel(p,nz,c.i));if(!F.length)return F;const live=new Set([a.id]);for(const d of divs(c.i))if(d.a)live.add(d.a);const F0=F.slice(),riv=c.arms.filter(x=>x.k==='front'&&x.an.length&&live.has(x.id)&&(!th.length||x.th===a.th)&&(x.e===a.e||!x.e||!a.e||hostile(c.i,x.e)&&hostile(c.i,a.e)));
+ const th=a.th&&(!isP(c.i)||autoP(c.i,'mil'))?empFront(c).filter(p=>theatre(c,p)===a.th):[];const uf=!isP(c.i)||autoP(c.i,'mil')?usaFront(c):null;let F=th.length?th:uf||a.th==='aus'&&(!isP(c.i)||autoP(c.i,'mil'))&&(ex=>ex.length?ex:null)(ausFront(c))||aFront(c,a);const nz=noBel(c);if(nz)F=F.filter(p=>!inBel(p,nz,c.i));if(!F.length)return F;const live=new Set([a.id]);for(const d of divs(c.i))if(d.a)live.add(d.a);const F0=F.slice(),riv=c.arms.filter(x=>x.k==='front'&&x.an.length&&live.has(x.id)&&(!th.length||x.th===a.th)&&(x.e===a.e||!x.e||!a.e||hostile(c.i,x.e)&&hostile(c.i,a.e)));
  if(!a.an.length){const d0=divs(c.i).find(d=>d.a===a.id&&!d.sea);let b=F[F.length>>1],m=1e9;if(d0)for(const p of F){const v=M.pd(p,d0.p)+(M.comp[p]===M.comp[d0.p]?0:3000);if(v<m){m=v;b=p}}a.an=[b]}
  {const nr=F.filter(p=>a.an.some(q=>M.comp[q]===M.comp[p]&&M.pd(p,q)<1100));if(nr.length)F.splice(0,F.length,...nr)}
  // 自分で相手国を指定した軍は、その国との国境とすぐ隣だけを受け持つ（同盟国が参戦しても、遠い別の戦線へ流れない）
- if(a.e&&isP(c.i)&&!autoP(c.i,'mil')){const D=G._fr[c.i].get(a.e)||[],K=D.length?F.filter(p=>D.some(q=>M.pd(p,q)<220)):[];if(K.length)F.splice(0,F.length,...K)}
+ if(a.e&&!a.al&&isP(c.i)&&!autoP(c.i,'mil')){const D=G._fr[c.i].get(a.e)||[],K=D.length?F.filter(p=>D.some(q=>M.pd(p,q)<220)):[];if(K.length)F.splice(0,F.length,...K)}
  const near=(x,p)=>{let b=1e9;for(const q of x.an){const dx=M.px[q]-M.px[p],dy=M.py[q]-M.py[p],d=dx*dx+dy*dy;if(d<b)b=d}return b};
  // 国境の一部をなぞって割り当てた軍が先に取り、残りをほかの軍で分ける
  const mn=isP(c.i)&&!autoP(c.i,'mil'),RS=mn?riv.filter(x=>x!==a&&x.rg):[];let r;
@@ -5311,7 +5321,7 @@ const goalField=(c,a)=>{const tg=a.off.filter(p=>!friend(c.i,G.pc[p]));return tg
 function spSet(a){if(!a.sp)return null;if(!a.sp.length){a.sp=0;return new Set()}const s=new Set(a.sp);for(const p of a.sp)for(let i=M.ao[p];i<M.ao[p+1];i++)s.add(M.at[i]);return s}
 // 前線から、なぞった点を順に通って最後の目標まで届く経路
 // 根元は、軍の主力が陸づたいに行ける前線から選ぶ
-function spPath(c,a,L){let F=armyFront(c,a);if(!F.length||!L.length)return[];{const n={};for(const d of armDivs(c,a))if(!d.sea)n[d.p]=(n[d.p]||0)+1;let best=null,bn=0;const K=Object.keys(n).map(Number),dn=new Set();for(const k of K){if(dn.has(k))continue;const D=field([k],p=>passOk(c.i,G.pc[p]));let m=0;for(const q of K)if(D[q]>=0){dn.add(q);m+=n[q]}if(m>bn){bn=m;best=D}}if(best){const all=frontOf(c,a.e),r=F.filter(f=>best[f]>=0),r2=r.length?r:all.filter(f=>best[f]>=0);if(r2.length)F=r2}}let s=0,bd=1e9;for(const f of F){const d=M.pd(f,L[0]);if(d<bd){bd=d;s=f}}const st=Math.max(1,Math.ceil(L.length/5)),W=L.filter((_,i)=>i%st===0);if(W[W.length-1]!==L[L.length-1])W.push(L[L.length-1]);const r=[s];let u=s;for(const t of W){const D=field([t],p=>canPass(c.i,G.pc[p]));if(D[u]<0)return[];while(D[u]>0){let v=0,b=1e9;for(let i=M.ao[u];i<M.ao[u+1];i++){const q=M.at[i];if(D[q]===D[u]-1&&M.pd(q,t)<b){b=M.pd(q,t);v=q}}if(!v)return[];u=v;if(!r.includes(u))r.push(u)}}return r}
+function spPath(c,a,L){let F=armyFront(c,a);if(!F.length||!L.length)return[];{const n={};for(const d of armDivs(c,a))if(!d.sea)n[d.p]=(n[d.p]||0)+1;let best=null,bn=0;const K=Object.keys(n).map(Number),dn=new Set();for(const k of K){if(dn.has(k))continue;const D=field([k],p=>passOk(c.i,G.pc[p]));let m=0;for(const q of K)if(D[q]>=0){dn.add(q);m+=n[q]}if(m>bn){bn=m;best=D}}if(best){const all=aFront(c,a),r=F.filter(f=>best[f]>=0),r2=r.length?r:all.filter(f=>best[f]>=0);if(r2.length)F=r2}}let s=0,bd=1e9;for(const f of F){const d=M.pd(f,L[0]);if(d<bd){bd=d;s=f}}const st=Math.max(1,Math.ceil(L.length/5)),W=L.filter((_,i)=>i%st===0);if(W[W.length-1]!==L[L.length-1])W.push(L[L.length-1]);const r=[s];let u=s;for(const t of W){const D=field([t],p=>canPass(c.i,G.pc[p]));if(D[u]<0)return[];while(D[u]>0){let v=0,b=1e9;for(let i=M.ao[u];i<M.ao[u+1];i++){const q=M.at[i];if(D[q]===D[u]-1&&M.pd(q,t)<b){b=M.pd(q,t);v=q}}if(!v)return[];u=v;if(!r.includes(u))r.push(u)}}return r}
 // 退却線まで下がり、そこを守る
 function fallBack(c,a){if(!a.fb||!a.fb.length)return'退却線が引かれていません';const L=a.fb.filter(p=>passOk(c.i,G.pc[p]));if(!L.length)return'退却線の地は、もう味方の土地ではありません';a.k='line';a.an=L;a.off=[];a.nx=[];a.sp=0;a.ex=0;a.plan=0;a._f=null;for(const d of armDivs(c,a))if(d.at){d.bt=0;stopDiv(d)}armyBrain(c,a);return''}
 function push(c,a,L,F,D){
@@ -5323,11 +5333,11 @@ function push(c,a,L,F,D){
  const used=new Set(),go=(d,q)=>{d.go=foePow(c.i,q)?q:0;d.path=[q];d.mp=0;used.add(d.id)};
  // その地を空けても危なくないか。攻める先のほかに敵が接していれば一個師団を残す
  const spare=(d,q)=>{const left=(G._at[d.p]||[]).filter(y=>friend(y.o,c.i)&&y.id!==d.id&&!used.has(y.id)&&!y.ret).length;if(left)return true;let t=0;for(let i=M.ao[d.p];i<M.ao[d.p+1];i++)if(M.at[i]!==q)t+=foePow(c.i,M.at[i]);return t<divPow(d)*(a.ag===2?2:1)};
- for(const x of cand.values()){x.r=x.f?odds(x.ds,x.q):9;x.s=Math.min(2.2,x.r)+Math.min(20,M.pv[x.q])*.025+(D&&D[x.q]>=0?-Math.min(8,D[x.q]-near)*.16:0)+(G._bat[x.q]?.4:0)}
+ for(const x of cand.values()){const b=x.f&&G._bat[x.q],on=b?b.a.map(divById).filter(y=>y&&y.o!==c.i&&friend(y.o,c.i)):[];x.od=T=>odds([...on,...T],x.q);x.r=x.f?x.od(x.ds):9;x.s=Math.min(2.2,x.r)+Math.min(20,M.pv[x.q])*.025+(D&&D[x.q]>=0?-Math.min(8,D[x.q]-near)*.16:0)+(G._bat[x.q]?.4:0)}
  for(const x of[...cand.values()].sort((u,v)=>v.s-u.s)){const ds=x.ds.filter(d=>!used.has(d.id)).sort((u,v)=>v.org*v.str-u.org*u.str);if(!ds.length)continue;
   if(!x.f){const d=ds.sort((u,v)=>dstat(v).sp-dstat(u).sp).find(d=>spare(d,x.q));if(d){go(d,x.q);act++}continue}
-  const T=[];for(const d of ds){if(!spare(d,x.q))continue;T.push(d);used.add(d.id);const w=TERRAIN[M.pt[x.q]][1];if(sum(T.map(y=>dstat(y).w))>w*1.8&&odds(T,x.q)>th*1.7)break}
-  const ok=T.length&&odds(T,x.q)>=th*(G._bat[x.q]?.85:1);for(const d of T)ok?go(d,x.q):used.delete(d.id);if(ok)act++}
+  const T=[];for(const d of ds){if(!spare(d,x.q))continue;T.push(d);used.add(d.id);const w=TERRAIN[M.pt[x.q]][1];if(sum(T.map(y=>dstat(y).w))>w*1.8&&x.od(T)>th*1.7)break}
+  const ok=T.length&&x.od(T)>=th*(G._bat[x.q]?.85:1);for(const d of T)ok?go(d,x.q):used.delete(d.id);if(ok)act++}
  a._act=act;if(act||seen.size)a.idle=0;else{a.idle=(a.idle||0)+1;if(a.idle===7)note(c.i,a.n+'は勝てる見込みのある相手がいないため、攻撃を控えて計画を練っています','army')}
 }
 // 包囲された敵のいる地と、それにつながる孤立した土地。六時間ごとに調べ直す
@@ -5349,6 +5359,11 @@ function mopUp(c,a,L){const PK=pkSet();if(!PK.size)return;const cand=new Map(),n
 }
 // AI の攻勢の重点。守りが薄く、開けた地形で、戦車が走れる所を選び、十日のあいだ動かさない
 function schwer(c,a,F,L,fs){if(a.sw&&a.swt>G.h&&fs.has(a.sw))return a.sw;if(!L.some(d=>dstat(d).tk))return 0;let b=0,bs=-1e9;for(const f of F){let s=0,n=0;for(let i=M.ao[f];i<M.ao[f+1];i++){const q=M.at[i];if(!hostile(c.i,G.pc[q]))continue;n++;s+=-foePow(c.i,q)/120-(G.fort[q]||0)*.8+M.pv[q]*.15+(TERMOD.tnk[M.pt[q]]?TERMOD.tnk[M.pt[q]][0]*4:0)}if(!n)continue;s=s/n+Math.min(n,3)*.2;if(s>bs){bs=s;b=f}}a.sw=b;a.swt=G.h+240;return b}
+// 人が動かす味方の国が、いまそこを攻めている兵力。AIはこれを合わせて、加勢するかを決める
+function helpPow(c,q){const b=G._bat[q];if(!b||G.obs)return 0;let s=0;for(const k of b.a){const y=divById(k);if(y&&y.o!==c.i&&isP(y.o)&&friend(y.o,c.i))s+=divPow(y)}return s}
+// 守りについているAIの軍も、隣で人の動かす味方が攻めていれば、持ち場に残ったまま支援攻撃で加わる
+function helpAtk(c,L){const nb=noBel(c),M_=new Map();for(const d of L){if(d.bt||d.at||d.cd>G.h||d.path.length||d.org<morg(d)*.6||d.su<.28||d.str<.45)continue;for(let i=M.ao[d.p];i<M.ao[d.p+1];i++){const q=M.at[i];if(!G._bat[q]||!hostile(c.i,G.pc[q])||nb&&inBel(q,nb,c.i)||h36()&&hist36()&&lim36(c.i,q)||!helpPow(c,q))continue;(M_.get(q)||M_.set(q,[]).get(q)).push(d);break}}
+ for(const[q,D]of M_){const on=G._bat[q].a.map(divById).filter(Boolean);let n=on.filter(y=>y.o===c.i).length;D.sort((x,y)=>y.org-x.org);for(const d of D){if(n>=3)break;if(odds([...on,d],q)<.9)break;if(supAttack(d,q)){d.go=q;on.push(d);n++}}}}
 function armyBrain(c,a){
  const L=armDivs(c,a).filter(d=>!d.sea&&!d.ret&&!d.inv&&!(d.mh>G.h));if(!L.length||!a.k)return;
  const dest=d=>d.sl?d.sl.t:d.path.length?d.path[d.path.length-1]:d.p;
@@ -5356,12 +5371,12 @@ function armyBrain(c,a){
  if(a.k==='line'){let P=a.an.filter(p=>passOk(c.i,G.pc[p]));const n=armDivs(c,a).length;if(isP(c.i)&&P.length>n)P=Array.from({length:n},(_,i)=>P[Math.floor((i+.5)*P.length/n)]);spread(c,a,L,P);return}
  if(a.k!=='front')return;
  // 前線が動いて突破の根元が失われたら、同じ目標への道を引き直す
- if(a.sp&&isP(c.i)&&a.off.length){const f0=new Set(frontOf(c,a.e)),SP=spSet(a);if(![...f0].some(p=>SP.has(p))){const P=spPath(c,{...a,sp:0},[a.off[a.off.length-1]]);a.sp=P.length>1?P:0}}
+ if(a.sp&&isP(c.i)&&a.off.length){const f0=new Set(aFront(c,a)),SP=spSet(a);if(![...f0].some(p=>SP.has(p))){const P=spPath(c,{...a,sp:0},[a.off[a.off.length-1]]);a.sp=P.length>1?P:0}}
  const F=armyFront(c,a);a._f=F;if(!F.length){if(!a.gone){a.gone=G.h}else if(G.h-a.gone>72&&a.e&&hostile(c.i,a.e)===false&&!isP(c.i))a.k=null;return}a.gone=0;
  const war=a.e?hostile(c.i,a.e):true;const fs=new Set(F);
  if(war){// 前線の移動に合わせて錨点を更新
   const st=Math.max(1,Math.floor(F.length/8));a.an=F.filter((_,i)=>i%st===0).slice(0,12)}
- const wt=new Map(),cnt=new Map();for(const f of F){let w=1+M.pv[f]*.06;for(let i=M.ao[f];i<M.ao[f+1];i++){const q=M.at[i];if(hostile(c.i,G.pc[q]))w+=.25+Math.min(4,foePow(c.i,q)/160)*.6}wt.set(f,w);cnt.set(f,0)}
+ const wt=new Map(),cnt=new Map();for(const f of F){let w=1+M.pv[f]*.06;for(let i=M.ao[f];i<M.ao[f+1];i++){const q=M.at[i];if(hostile(c.i,G.pc[q]))w+=.25+Math.min(4,foePow(c.i,q)/160)*.6}if(a.al)w/=1+.25*Math.min(8,(G._at[f]||[]).filter(d=>d.o!==c.i&&!d.ret&&friend(d.o,c.i)).length);wt.set(f,w);cnt.set(f,0)}
  const mop=war&&(!isP(c.i)||autoP(c.i,'mil'));
  // 包囲した敵に面した地へ兵を寄せる
  if(mop){const PK=pkSet();if(PK.size)for(const f of F)for(let i=M.ao[f];i<M.ao[f+1];i++){const q=M.at[i];if(PK.has(q)&&hostile(c.i,G.pc[q])&&foePow(c.i,q)){wt.set(f,wt.get(f)*1.6);break}}}
@@ -5378,6 +5393,7 @@ function armyBrain(c,a){
  const SPF=mine&&war&&a.sp?spSet(a):null,SW=!mine&&war&&modern()&&a.ex?schwer(c,a,F,L,fs):0;if(SW)for(const d of L)if(dstat(d).tk&&!pool.includes(d)&&!atk.includes(d)&&!d.bt&&!d.path.length&&M.pd(d.p,SW)>140&&(cnt.get(d.p)||0)>1){pool.push(d);cnt.set(d.p,cnt.get(d.p)-1)}for(const d of pool.slice(0,40)){let b=0,bs=1e9;for(const f of F){if(d._sp&&SPF&&!SPF.has(f))continue;const s=(cnt.get(f)+.5)/(wt.get(f)*per+.01)+M.pd(d.p,f)/350+(okComp(d.o,d.p,f)?0:4)+(SW&&dstat(d).tk?M.pd(f,SW)/70:0);if(s<bs){bs=s;b=f}}delete d._sp;if(b){cnt.set(b,cnt.get(b)+1);if(b!==dest(d)||d.path.length)orderMove(d,b,{ai:1});}}
  if(!war)return;
  if(mop)mopUp(c,a,L);
+ if(!a.ex&&!isP(c.i))helpAtk(c,L);
  if(!a.ex||!a.off.length&&isP(c.i))return;
  // 攻勢。目標への距離が縮まる敵地を選ぶ
  const own=mine&&!autoP(c.i,'mil'),lf=()=>a.off.filter(p=>own?hostile(c.i,G.pc[p]):!friend(c.i,G.pc[p]));let tg=lf();while(mine&&!tg.length&&a.nx&&a.nx.length){a.off=a.nx.shift();tg=lf();if(tg.length)note(c.i,a.n+'が攻勢線に到達し、次の段階へ進みます','win',tg[0])}let D=null;if(tg.length&&mine&&a.sp){const SP=spSet(a),E=field(tg,p=>SP.has(p)&&canPass(c.i,G.pc[p]));if(F.some(f=>E[f]>=0))D=E;else{a.sp=0;note(c.i,a.n+'の突破の通り道が途切れました。広い正面での攻勢に切り替えます','army')}}if(D);else if(tg.length&&(D=field(tg,p=>canPass(c.i,G.pc[p])),!own||F.some(f=>D[f]>=0)));else if(a.off.length&&isP(c.i)){a.ex=0;tg.length?note(c.i,a.n+'の攻勢線へ続く陸の道がなくなりました。攻勢を終えます','army',tg[0]):note(c.i,a.n+'が攻勢目標に到達しました','win',a.off[0]);a.off=[];a.nx=[];a.sp=0;a.plan=0;return}
@@ -5385,9 +5401,9 @@ function armyBrain(c,a){
  const cand=new Map(),nb=noBel(c),LP=h36()&&hist36();
  for(const d of L){if(d.bt||d.at||d.cd>G.h||d.path.length&&!d.at&&hostile(d.o,G.pc[d.path[0]])||!fs.has(d.p)||d.org<morg(d)*(a.ag===2?.45:.68)||d.su<.28||d.str<.45)continue;if(d.path.length)continue;
   for(let i=M.ao[d.p];i<M.ao[d.p+1];i++){const q=M.at[i];if(!hostile(c.i,G.pc[q])||nb&&inBel(q,nb,c.i)||LP&&lim36(c.i,q))continue;if(G.sc&&G._eet&&eeBar(c.i,G.pc[q],q)&&(!foePow(c.i,q)||(q*7+Math.floor(G.h/72))%3))continue;const cd=G.cd&&G.cd[q];if(cd&&cd[0]===c.i&&cd[1]>G.h+(a.ag===2?72:0))continue;if(D&&D[q]>=0&&D[d.p]>=0&&D[q]>D[d.p]+(foePow(c.i,q)?0:2))continue;let x=cand.get(q);if(!x)cand.set(q,x=[]);x.push(d)}}
- const lst=[...cand].map(([q,ds])=>{const f=foePow(c.i,q);const def=f&&holdPow(c.i,q);const mine=sum(ds.map(divPow));return{q,ds,f,r:def?mine/def:99,s:(def?Math.min(4,mine/def):5)+M.pv[q]*.12+(D&&D[q]>=0?-D[q]*.03:0)}}).sort((x,y)=>y.s-x.s);
+ const lst=[...cand].map(([q,ds])=>{const f=foePow(c.i,q);const def=f&&holdPow(c.i,q);const jp=helpPow(c,q),mine=sum(ds.map(divPow))+jp;return{q,ds,f,jp,r:def?mine/def:99,s:(jp?1:0)+(def?Math.min(4,mine/def):5)+M.pv[q]*.12+(D&&D[q]>=0?-D[q]*.03:0)}}).sort((x,y)=>y.s-x.s);
  const used=new Set();let act=0;const th=AGR[a.ag]*(1-(a.plan||0)*.6);
- for(const x of lst){const ds=x.ds.filter(d=>!used.has(d.id));if(!ds.length)continue;let mine=sum(ds.map(divPow));
+ for(const x of lst){const ds=x.ds.filter(d=>!used.has(d.id));if(!ds.length)continue;let mine=sum(ds.map(divPow))+x.jp;
   if(!x.f){const d=ds.sort((u,v)=>dstat(v).sp-dstat(u).sp)[0];const here=(G._at[d.p]||[]).filter(y=>y.o===d.o&&!used.has(y.id)).length;let th0=0;for(let i=M.ao[d.p];i<M.ao[d.p+1];i++)th0+=foePow(c.i,M.at[i]);if(here>1||th0<divPow(d)*1.2){d.path=[x.q];d.mp=0;used.add(d.id);act++}continue}
   const join=G._bat[x.q]?.8:1;if(mine/Math.max(1,holdPow(c.i,x.q))<th*join)continue;
   // 防御に最低限を残して攻撃
@@ -9408,7 +9424,7 @@ function vsTile(t){
 // 模様は地図に固定する。倍率が二倍になるごとに一段細かい模様へ替わるので、寄るほど広い土地に見える
 function vsPat(c,t,z,d,tx,ty){const o=2**-Math.floor(Math.log2(z))*.5,p=c.createPattern(vsTile(t),'repeat');p.setTransform(new DOMMatrix([o,0,0,o,0,0]));return p}
 function vsSea(c,z,x0,x1,y0,y1){
- if(z>.35){c.save();c.globalAlpha=clamp((z-.35)*2);c.fillStyle=vsPat(c,9,z);c.fillRect(x0,y0,x1-x0,y1-y0);c.restore()}
+ if(z>.35&&!CFG.lite){c.save();c.globalAlpha=clamp((z-.35)*2);c.fillStyle=vsPat(c,9,z);c.fillRect(x0,y0,x1-x0,y1-y0);c.restore()}
  const s=z<.3?15:z<.9?10:z<2.4?5:2;c.strokeStyle='rgba(190,220,232,.085)';c.lineWidth=1/z;c.beginPath();for(let l=-180;l<=180;l+=s){const x=M.gx(l);if(x<x0||x>x1)continue;c.moveTo(x,Math.max(0,y0));c.lineTo(x,Math.min(M.H,y1))}for(let a=-75;a<=80;a+=s){const y=M.gy(a);if(!(y>y0&&y<y1))continue;c.moveTo(Math.max(0,x0),y);c.lineTo(Math.min(M.W,x1),y)}c.stroke();vsOcean(c,z,x0,x1,y0,y1)}
 // 大洋と海の名前。字間を広くとり、地面の下に敷く
 const OCEAN=[['北大西洋',-42,36,5.4],['南大西洋',-14,-26,5],['北太平洋',-150,30,6],['南太平洋',-125,-28,6],['西太平洋',152,20,4.4],['インド洋',78,-18,5.4],['北極海',10,77.5,3.4],['地中海',18,35,1.5],['北海',3,56.4,1.3],['バルト海',19.6,57.6,.8],['黒海',34,43.2,1.2],['ノルウェー海',2,67,1.9],['ビスケー湾',-5.5,45.4,1.1],['カリブ海',-75,15,1.7],['メキシコ湾',-91,25,1.6],['アラビア海',64,14,2.2],['ベンガル湾',88,13,2],['南シナ海',114,14,1.9],['東シナ海',125,29.4,1.2],['日本海',134.6,40,1.4],['オホーツク海',149,54,1.9],['ベーリング海',-176,58,2.2],['珊瑚海',154,-16,2],['紅海',38,20.4,.7],['カスピ海',50.8,41.4,.8],['ハドソン湾',-86,59.5,1.9],['タスマン海',160,-38,2]];
@@ -9527,11 +9543,11 @@ function drawBase(rg){
  c.restore();if(!rg){V.dirty=false;V.pms=performance.now()-t0}if(G._chg&&!rg)G._chg.clear();
 }
 function baseTurn(c,z,d,x0,x1,y0,y1,tx,ty){
- const vis=b=>b[2]>=x0&&b[0]<=x1&&b[3]>=y0&&b[1]<=y1;const lo=z<.42,{P,Z,arcs}=M;
+ const vis=b=>b[2]>=x0&&b[0]<=x1&&b[3]>=y0&&b[1]<=y1;const lt=CFG.lite,lo=z<(lt?.9:.42),{P,Z,arcs}=M;
  for(let i=1;i<=Z;i++){const f=seaCol(i);if(f&&vis(GEO.pb[P+i])){c.fillStyle=f;c.fill(GEO.path(P+i,lo),'evenodd')}}
   vsSea(c,z,x0,x1,y0,y1);
  // 浅瀬の縁取り
- const coast=arcs.filter(a=>!a.sm&&vis(a.b)&&(a.l>P||a.l===-1)!==(a.r>P||a.r===-1)&&a.l!==0&&a.r!==0);c.lineJoin='round';for(const[w,a]of[[13,.05],[7,.07],[3.5,.1]]){c.strokeStyle='rgba(150,190,200,'+a+')';c.lineWidth=w/z;strokeArcs(c,coast,lo)}
+ const coast=arcs.filter(a=>!a.sm&&vis(a.b)&&(a.l>P||a.l===-1)!==(a.r>P||a.r===-1)&&a.l!==0&&a.r!==0);c.lineJoin='round';for(const[w,a]of lt?[[5,.12]]:[[13,.05],[7,.07],[3.5,.1]]){c.strokeStyle='rgba(150,190,200,'+a+')';c.lineWidth=w/z;strokeArcs(c,coast,lo)}
  // 地面。州が一様なら州ごと、分かれていれば地ごとに塗る
  const same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2],groups=new Map();const put=(col,path)=>{const k=rgb(col);(groups.get(k)||groups.set(k,[]).get(k)).push(path)};const occ=[];
  for(let s=1;s<=M.SN;s++){if(!vis(GEO.sb[s]))continue;const q=M.S_[s];let u=true,f=landCol(q.p[0]);for(const p of q.p)if(!same(landCol(p),f)){u=false;break}
@@ -9539,11 +9555,11 @@ function baseTurn(c,z,d,x0,x1,y0,y1,tx,ty){
   if(V.mode==='pol'||V.mode==='fac')for(const p of q.p)if(G.pc[p]!==G.so[s]&&G.so[s]&&vis(GEO.pb[p])&&(V.mode==='pol'||!same(landCol(p),facLand(G.so[s]))))occ.push([p,G.so[s]])}
  c.lineWidth=.9/z;for(const[k,L]of groups){c.fillStyle=c.strokeStyle=k;for(const p of L){c.fill(p,'evenodd');c.stroke(p)}}
  if(occ.length){c.globalAlpha=.5;const iv=new DOMMatrix([z*d,0,0,z*d,tx,ty]).inverse();const by=new Map();for(const[p,o]of occ)(by.get(o)||by.set(o,[]).get(o)).push(p);for(const[o,L]of by){const q=c.createPattern(hatch(o),'repeat');q.setTransform(iv);c.fillStyle=q;for(const p of L)c.fill(GEO.path(p,lo),'evenodd')}c.globalAlpha=1}
- vsLand(c,vis,z,lo);
- if(reliefOK){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=V.mode==='ter'?1:.92;const k=relief.width/M.W;c.imageSmoothingQuality='high';const a=Math.max(0,x0),b=Math.max(0,y0),e=Math.min(M.W,x1),f=Math.min(M.H,y1);if(e>a&&f>b){const s=z*d,l=a?a*s+tx:Math.round(tx),r=e<M.W?e*s+tx:Math.round(e*s+tx);c.setTransform(1,0,0,1,0,0);c.drawImage(relief,a*k,b*k,(e-a)*k,(f-b)*k,l,b*s+ty,r-l,(f-b)*s)}c.restore()}
+ if(!lt)vsLand(c,vis,z,lo);
+ if(reliefOK){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=V.mode==='ter'?1:.92;const k=relief.width/M.W;c.imageSmoothingQuality=lt?'low':'high';const a=Math.max(0,x0),b=Math.max(0,y0),e=Math.min(M.W,x1),f=Math.min(M.H,y1);if(e>a&&f>b){const s=z*d,l=a?a*s+tx:Math.round(tx),r=e<M.W?e*s+tx:Math.round(e*s+tx);c.setTransform(1,0,0,1,0,0);c.drawImage(relief,a*k,b*k,(e-a)*k,(f-b)*k,l,b*s+ty,r-l,(f-b)*s)}c.restore()}
  // 川
  c.strokeStyle='rgba(58,92,112,.75)';for(const r of M.rivers){if(!vis(r.b)||z<.16&&r.k>2||z<.35&&r.k>4)continue;c.lineWidth=Math.max(.5,(r.k<=3?2.1:r.k<=5?1.4:.9)*Math.min(1.5,.55+z*.5))/z;strokeArcs(c,[r],lo)}
- if(V.mode==='pol'&&z>.14)drawBand(c,vis,lo,z);if(facOn())facBand(c,vis,lo,z);
+ if(V.mode==='pol'&&z>.14&&!lt)drawBand(c,vis,lo,z);if(facOn())facBand(c,vis,lo,z);
  // 境界線
  const pv=[],st=[],ct=[];for(const a of arcs){if(a.l<1||a.r<1||a.l>P||a.r>P||!vis(a.b))continue;const s=M.ps[a.l],t=M.ps[a.r];const o=G.pc[a.l]!==G.pc[a.r],w=G.so[s]!==G.so[t];if(o||w)ct.push(a);else if(s!==t)st.push(a);else pv.push(a)}
  if(z>.42){c.strokeStyle=`rgba(20,22,20,${Math.min(.34,.1+z*.12)})`;c.lineWidth=.7/z;strokeArcs(c,pv)}
@@ -9703,7 +9719,7 @@ function drawFleets(c){
 const MS={box:null,down:null,pan:null,keys:{},x:0,y:0};
 function mapInit(){
  cv=document.getElementById('map');cx=cv.getContext('2d',{alpha:false});base=document.createElement('canvas');bx=base.getContext('2d',{alpha:false});relief=new Image();relief.onload=()=>{reliefOK=true;V.dirty=true};relief.src=document.getElementById('relief').src;G3.init();
- const fit=()=>{const r=cv.parentElement.getBoundingClientRect();V.w=Math.round(r.width);V.h=Math.round(r.height);V.dpr=Math.min(2,window.devicePixelRatio||1)*CFG.q;cv.width=Math.round(V.w*V.dpr);cv.height=Math.round(V.h*V.dpr);G3.fit();clampView();V.dirty=true};new ResizeObserver(fit).observe(cv.parentElement);V.q=CFG.q;V.fit=fit;fit();
+ const fit=()=>{const r=cv.parentElement.getBoundingClientRect();V.w=Math.round(r.width);V.h=Math.round(r.height);V.dpr=Math.min(CFG.lite?1:2,window.devicePixelRatio||1)*CFG.q;cv.width=Math.round(V.w*V.dpr);cv.height=Math.round(V.h*V.dpr);G3.fit();clampView();V.dirty=true};new ResizeObserver(fit).observe(cv.parentElement);V.q=CFG.q+'/'+CFG.lite;V.fit=fit;fit();
  cv.addEventListener('contextmenu',e=>e.preventDefault());const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  const touches=new Map();let pinch=null,lp=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);V.fly=V.sl=V.zg=null;if(e.pointerType==='touch'){touches.set(e.pointerId,[x,y]);if(touches.size===2){const[a,b]=[...touches.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V.z};MS.pan=MS.down=MS.box=null;clearTimeout(lp);return}if(endGrab(x,y)||LTOOL.has(SEL.tool)){MS.down={x,y,eg:SEL.tool==='ends'};return}MS.pan={x,y,vx:V.x,vy:V.y,b:0,touch:1};clearTimeout(lp);lp=setTimeout(()=>{if(MS.pan&&!MS.pan.mv){UI.mapOrder(x,y,e);MS.pan=null}},480);return}
@@ -9732,7 +9748,7 @@ function frame(t){
  const pan=Math.max(Math.abs(wd(V.x-V.bx)),Math.abs(V.y-V.by))*V.z,zr=V.z/V.bz;const idle=t-(V.zt||0)>130&&!V.fly;
  if(V.dirty&&(!V.bz||t-(V.lb||0)>Math.max(200,(V.pms||0)*5))||pan>PAD*.8||zr!==1&&idle||zr<.62||zr>2.2){drawBase();V.lb=t;V.over=true}
  else if(!V.dirty&&G._chg&&G._chg.size&&t-(V.lc||0)>150){const S=[...G._chg];G._chg.clear();drawChanged(S);V.lc=t;V.over=true}
- if(V.over||t-(V.lo||0)>250){drawOver();G3.draw(t);V.over=false;V.lo=t;UI.mini()}else G3.tick(t)
+ if(V.over||t-(V.lo||0)>(CFG.lite?500:250)){drawOver();G3.draw(t);V.over=false;V.lo=t;UI.mini()}else G3.tick(t)
 }
 
 // ==== front.js
@@ -9786,7 +9802,7 @@ const LTOOL=new Set(['ends','front','off','spear','fall','line','gar','del']);
 let LHIT=[];
 // 軍の受け持ちの地。まだ計算していなければ、その場で求める
 const FRC=new Map();
-function frOf(c,a){if(a._f&&a._f.length)return a._f;if(!a.an.length||a.id==='pv')return a.an;const k=G._cc+'/'+G._dip+'/'+a.e+'/'+a.an.length+'/'+a.an[0]+'/'+(a.rg||'')+'/'+c.arms.filter(x=>x.rg).map(x=>x.id+':'+x.rg).join();let e=FRC.get(a.id);if(!e||e.k!==k||e.g!==G){if(FRC.size>80)FRC.clear();e={k,g:G,F:armyFront(c,a)};FRC.set(a.id,e)}return e.F}
+function frOf(c,a){if(a._f&&a._f.length)return a._f;if(!a.an.length||a.id==='pv')return a.an;const k=G._cc+'/'+G._dip+'/'+a.e+'/'+a.an.length+'/'+a.an[0]+'/'+(a.al||0)+(a.rg||'')+'/'+c.arms.filter(x=>x.rg).map(x=>x.id+':'+x.rg).join();let e=FRC.get(a.id);if(!e||e.k!==k||e.g!==G){if(FRC.size>80)FRC.clear();e={k,g:G,F:armyFront(c,a)};FRC.set(a.id,e)}return e.F}
 // 角をならした曲線
 const soft=p=>{if(p.length>4)p=p.map((q,i)=>i&&i<p.length-1?[(p[i-1][0]+q[0]*2+p[i+1][0])/4,(p[i-1][1]+q[1]*2+p[i+1][1])/4]:q);return chaikin(p,2)};
 // 地の並びを、続いている所ごとに分ける。順がばらばらなら、広がりの向きに並べ直す
@@ -9837,7 +9853,7 @@ function drawPlans(c){
 // ---- 線を押す
 function hitLine(x,y,r=8){let b=null,m=r;for(const h of LHIT){const s=h.s;for(let i=1;i<s.length;i++){const ax=s[i-1][0],ay=s[i-1][1],dx=s[i][0]-ax,dy=s[i][1]-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)),d=Math.hypot(x-ax-dx*t,y-ay-dy*t);if(d<m-(b&&b.a.id===SEL.arm?2:0)){m=d;b=h}}}return b}
 const LNAME={front:'前線',off:'攻勢線',nx:'次の段階の攻勢線',fall:'退却線',line:'防衛線'};
-function lineTip(h){const a=h.a,c=me(),n=armDivs(c,a).length,left=h.k==='off'?a.off.filter(p=>!friend(G.me,G.pc[p])).length:0;return a.n+'の'+(h.k==='off'&&a.sp?'突破の矢印':LNAME[h.k])+'　'+n+'個師団'+(h.k==='front'?'\n相手 '+(a.e?nm(a.e):'交戦国すべて')+'　受け持ち '+frOf(c,a).length+' 地'+(a.rg?'（一部）':''):'')+(h.k==='off'?'\n'+(a.ex?'作戦中':'計画中')+(a.sp?'':'　残り '+left+' 地')+'　計画ボーナス +'+pct(a.plan||0):'')+(SEL.arm===a.id?'':'\nクリックでこの軍を選ぶ')}
+function lineTip(h){const a=h.a,c=me(),n=armDivs(c,a).length,left=h.k==='off'?a.off.filter(p=>!friend(G.me,G.pc[p])).length:0;return a.n+'の'+(h.k==='off'&&a.sp?'突破の矢印':LNAME[h.k])+'　'+n+'個師団'+(h.k==='front'?'\n相手 '+(a.e?nm(a.e):'交戦国すべて')+'　受け持ち '+frOf(c,a).length+' 地'+(a.rg&&!a.al?'（一部）':'')+(L=>L.length?'\n'+L.slice(0,3).map(nm).join('、')+'と共同で守る前線':'')(coOf(c,frOf(c,a))):'')+(h.k==='off'?'\n'+(a.ex?'作戦中':'計画中')+(a.sp?'':'　残り '+left+' 地')+'　計画ボーナス +'+pct(a.plan||0):'')+(SEL.arm===a.id?'':'\nクリックでこの軍を選ぶ')}
 // 線を一本消す
 function eraseLine(h){const c=me(),a=h.a;if(!c.arms.includes(a))return;if(h.k==='nx')a.nx.splice(h.i);else if(h.k==='fall')a.fb=0;else if(h.k==='off'){a.sp=0;a.off=(a.nx&&a.nx.shift())||[];if(!a.off.length){a.ex=0;a.nx=[]}}else{a.k=null;a.rg=0;a.an=[];a.off=[];a.nx=[];a.sp=0;a.ex=0;a.plan=0;a._f=null;for(const d of armDivs(c,a))if(!d.bt)stopDiv(d)}}
 function eraseAt(x,y,e){SEL.tmp=[];const h=hitLine(x,y,14);if(!h)return UI.toast('線の上を押してください','bad');const n=h.a.n+'の'+LNAME[h.k];eraseLine(h);UI.toast(n+'を消しました');if(!(e&&e.shiftKey))UI.setTool('');UI.bottom();V.over=true}
@@ -9848,12 +9864,16 @@ const mapD=(p,x,y)=>Math.hypot(wd(M.px[p]-x),M.py[p]-y);
 const nearF=(F,x,y)=>F.reduce((b,p)=>mapD(p,x,y)<mapD(b,x,y)?p:b);
 const ancOf=N=>{const t=axisOf(N),S=[...N].sort((x,y)=>t(x)-t(y)),n=Math.min(14,S.length);return Array.from({length:n},(_,i)=>S[Math.floor((i+.5)*S.length/n)])};
 function dragFoe(land){const n={};for(const p of land){const s=new Set([G.pc[p]]);for(let i=M.ao[p];i<M.ao[p+1];i++)s.add(G.pc[M.at[i]]);for(const o of s)if(o&&hostile(G.me,o))n[o]=(n[o]||0)+1}const k=Object.keys(n).sort((x,y)=>n[y]-n[x]);return k.length?+k[0]:foeAt(land)}
-function pickFront(c,a,land,drag){land=land.filter(p=>p&&p<=M.P);if(!land.length)return null;const en=drag?dragFoe(land):foeAt(land);if(!en)return null;const F=frontOf(c,en);if(!F.length)return{en,N:[],F:[],an:[]};let N,rg=0;
+function pickFront(c,a,land,drag){land=land.filter(p=>p&&p<=M.P);if(!land.length)return null;const en=drag?dragFoe(land):foeAt(land);if(!en)return null;const own=frontOf(c,en),U=allyFront(c,en);let F=own,N,rg=0,al=0;if(!U.length)return{en,N:[],F:[],an:[]};
+ // 同じ陣営の国の前線に近いときは、そこへ張る
+ {const mine=new Set(G._fr[c.i].size?own.filter(p=>G.pc[p]===c.i):[]),l=land[land.length>>1],b=nearF(U,M.px[l],M.py[l]);if(drag?land.some((l,i)=>i%Math.max(1,land.length>>4)===0&&!mine.has(nearF(U,M.px[l],M.py[l]))):!mine.has(b)){al=1;F=U}
+  if(al&&!drag){const o=G.pc[b],P=new Set(U.filter(p=>G.pc[p]===o&&M.comp[p]===M.comp[b])),q=[b];P.delete(b);for(let i=0;i<q.length;i++)for(const p of P)if(M.pd(p,q[i])<150){P.delete(p);q.push(p)}
+   const t=axisOf(q),u=q.reduce((x,p)=>t(p)<t(x)?p:x),v=q.reduce((x,p)=>t(p)>t(x)?p:x);rg=secOf(q.length>1?secPath(q,[u,v]):q);N=q}}
  if(drag){const lim=Math.max(45,100/V.z),st=Math.max(1,land.length/60),W=[];for(let i=0;i<land.length;i+=st){const l=land[Math.floor(i)],q=nearF(F,M.px[l],M.py[l]);if(mapD(q,M.px[l],M.py[l])<lim&&W[W.length-1]!==q)W.push(q)}if(!W.length)return{en,N:[],F:[],an:[],far:1};
   // 手ぶれで行き来した所を除き、始めと終わりを結ぶ
-  const s=Math.max(1,Math.ceil(W.length/9)),P=secPath(F,W.filter((_,i)=>i%s===0||i===W.length-1));rg=secOf(P);const S=new Set(secSel(F,rg,1));for(const p of P)S.add(p);N=F.filter(p=>S.has(p));if(N.length===F.length)rg=0}
- else{const cc=land[land.length>>1],b=nearF(F,M.px[cc],M.py[cc]);N=F.filter(f=>M.pd(f,cc)<2200&&M.comp[f]===M.comp[b]);if(!N.length)N=F}
- const an=ancOf(N);return{en,N,F:tryFront(c,a,{k:'front',e:en,an,sp:0,rg}),an,rg}}
+  const s=Math.max(1,Math.ceil(W.length/9)),P=secPath(F,W.filter((_,i)=>i%s===0||i===W.length-1));rg=secOf(P);const S=new Set(secSel(F,rg,1));for(const p of P)S.add(p);N=F.filter(p=>S.has(p));if(N.length===F.length&&!al)rg=0}
+ else if(!al){const cc=land[land.length>>1],b=nearF(F,M.px[cc],M.py[cc]);N=F.filter(f=>M.pd(f,cc)<2200&&M.comp[f]===M.comp[b]);if(!N.length)N=F}
+ const an=ancOf(N);return{en,N,F:tryFront(c,a,{k:'front',e:en,an,sp:0,rg,al}),an,rg,al}}
 // 仮の割り当てで、実際の受け持ちを調べる
 function tryFront(c,a,v){const o={};for(const k in v)o[k]=a[k];Object.assign(a,v);try{return armyFront(c,a)}finally{Object.assign(a,o)}}
 // ---- 前線の両端のつまみ。引いて、受け持つ区間を伸ばす・縮める
@@ -9864,18 +9884,20 @@ function drawEnds(c){EHIT=[];if(G.obs||SEL.tool||V.mode==='peace'||V.z<.3||selGr
 function endDot(c,x,y,col,on){c.beginPath();c.arc(x,y,on?11:9,0,7);c.fillStyle='#fff6da';c.fill();c.lineWidth=4;c.strokeStyle=col;c.stroke();c.beginPath();c.arc(x,y,on?13.5:11.5,0,7);c.lineWidth=1.8;c.strokeStyle='rgba(10,11,8,.9)';c.stroke();c.beginPath();c.arc(x,y,3,0,7);c.fillStyle='rgba(10,11,8,.9)';c.fill()}
 const endHit=(x,y)=>EHIT.find(e=>Math.hypot(e[0]-x,e[1]-y)<15);
 function endGrab(x,y){if(SEL.tool||UI.bk||G.obs)return false;const h=endHit(x,y);if(!h)return false;UI.tipHide();UI.setTool('ends');SEL.eg={a:h[4],fix:h[3],x,y};return true}
-function endSec(x,y){const g=SEL.eg,c=me(),a=g.a,all=frontOf(c,a.e),F=all.filter(p=>M.comp[p]===M.comp[g.fix]);if(!F.length)return null;const q=nearF(F,ix(x),iy(y)),P=secPath(F,[F.includes(g.fix)?g.fix:nearF(F,M.px[g.fix],M.py[g.fix]),q]);let rg=secOf(P);const S=new Set(secSel(F,rg,1));for(const p of P)S.add(p);const N=F.filter(p=>S.has(p));if(N.length===all.length)rg=0;const an=ancOf(N);return{N,rg,an,q,F:tryFront(c,a,{an,rg,sp:0})}}
-function endDrop(x,y){const g=SEL.eg;SEL.eg=null;if(g&&Math.hypot(x-g.x,y-g.y)>5){SEL.eg=g;const r=endSec(x,y);SEL.eg=null;if(r&&r.N.length){Object.assign(g.a,{rg:r.rg,an:r.an,_f:null});armyBrain(me(),g.a)}}UI.setTool('');UI.bottom();V.over=true}
+function endSec(x,y){const g=SEL.eg,c=me(),a=g.a,cp=L=>L.filter(p=>M.comp[p]===M.comp[g.fix]);let all=allyFront(c,a.e),F=cp(all);if(!F.length)return null;const q=nearF(F,ix(x),iy(y)),own=frontOf(c,a.e),al=a.al||!own.includes(q)?1:0;if(!al){all=own;F=cp(own)}const P=secPath(F,[F.includes(g.fix)?g.fix:nearF(F,M.px[g.fix],M.py[g.fix]),q]);let rg=secOf(P);const S=new Set(secSel(F,rg,1));for(const p of P)S.add(p);const N=F.filter(p=>S.has(p));if(N.length===all.length&&!al)rg=0;const an=ancOf(N);return{N,rg,an,q,al,F:tryFront(c,a,{an,rg,sp:0,al})}}
+function endDrop(x,y){const g=SEL.eg;SEL.eg=null;if(g&&Math.hypot(x-g.x,y-g.y)>5){SEL.eg=g;const r=endSec(x,y);SEL.eg=null;if(r&&r.N.length){Object.assign(g.a,{rg:r.rg,an:r.an,al:r.al,_f:null});armyBrain(me(),g.a)}}UI.setTool('');UI.bottom();V.over=true}
 // 攻勢線にできる地。交戦中なら敵地、開戦前なら相手国とその味方の地
 function offLand(c,a,L){const war=a.e?hostile(c.i,a.e):true,T=L.filter(p=>{const o=G.pc[p];return p<=M.P&&o&&(war?hostile(c.i,o):o===a.e||friend(o,a.e)&&!friend(c.i,o))}),n=Math.ceil(T.length/120);return n>1?T.filter((_,i)=>i%n===0):T}
-let TPV={k:''};
+let TPV={k:''},AHC={};
+// 同じ陣営の国が敵と向き合う前線。前線を選ぶあいだ、水色の破線で示す
+function allyHint(c,ct){const U=allyFront(ct,0);if(AHC.u!==U)AHC={u:U,F:U.filter(p=>G.pc[p]!==ct.i)};if(!AHC.F.length)return;c.setLineDash([12,7]);c.lineCap='butt';c.lineJoin='round';for(const g of frontLine(ct,{id:'ah',an:AHC.F,_f:AHC.F,e:0},V.z<1.5)){const s=scrP(g);if(!onScr(s))continue;poly(c,s);c.strokeStyle='rgba(8,14,20,.75)';c.lineWidth=8;c.stroke();c.strokeStyle='#86d3ff';c.lineWidth=4.5;c.stroke()}c.setLineDash([])}
 function drawTool(c){
  const t=SEL.tool;if(!LTOOL.has(t))return;const ct=me(),q=selGrp(),a=q?grpArms(ct,q)[0]:ct.arms.find(x=>x.id===SEL.arm),col=q?ACOL[q.col]:a?ACOL[a.col]:'#ffdc78',hp=MS.in?provAt(ix(MS.x),iy(MS.y)):0,D=SEL.tmp.length>0,L=D?SEL.tmp:hp&&hp<=M.P?[hp]:[];let msg='',bad=0;c.save();
  const pv=(k,f)=>{k=t+k+'/'+G._cc+'/'+G._dip+'/'+SEL.arm+'/'+SEL.gr+'/'+L.length+'/'+L[L.length-1];if(TPV.k!==k)TPV={k,v:f()};return TPV.v};
  if(t==='del'){const h=MS.in&&hitLine(MS.x,MS.y,14);if(h){poly(c,h.s);c.lineCap='round';c.strokeStyle='rgba(255,90,60,.85)';c.lineWidth=9;c.stroke();msg=h.a.n+'の'+LNAME[h.k]+'を消す'}else msg='消したい線の上へ'}
  else if(!a){}
  else if(t==='ends'&&SEL.eg){const r=endSec(MS.x,MS.y);if(r){const lo=V.z<1.5;for(const g of frontLine(ct,{id:'pv',an:r.F,_f:r.F,e:a.e},lo)){const s=scrP(g);if(onScr(s))band(c,s,col,8,1)}endDot(c,MS.x,MS.y,col,1);msg='受け持ち '+r.F.length+' 地を '+armDivs(ct,a).length+' 個師団で'}}
- else if(t==='front'&&L.length){const dg=D&&!!SEL.mv,r=pv(dg?'d':'',()=>{const v=pickFront(ct,q?{...a,id:-1}:a,L,dg);if(v&&q)v.F=v.N;return v});if(!r||!r.N.length){msg=r&&r.far?'国境の近くをなぞってください':'接している国境がありません';bad=1}else{const lo=V.z<1.5;c.globalAlpha=.45;for(const g of frontLine(ct,{id:'pn',an:r.N,_f:r.N,e:r.en},lo)){const s=scrP(g);if(onScr(s))band(c,s,'#fff2c0',4,0)}c.globalAlpha=1;for(const g of frontLine(ct,{id:'pv',an:r.F,_f:r.F,e:r.en},lo)){const s=scrP(g);if(onScr(s))band(c,s,col,8,1)}const nd=q?sum(grpArms(ct,q).map(x=>armDivs(ct,x).length)):armDivs(ct,a).length;msg=nm(r.en)+'との前線'+(dg?'の一部':'の全体')+'　'+r.F.length+' 地を '+nd+' 個師団で'+(D?'':'　｜　一部だけなら、国境をなぞる')}}
+ else if(t==='front'&&(allyHint(c,ct),L.length)){const dg=D&&!!SEL.mv,r=pv(dg?'d':'',()=>{const v=pickFront(ct,q?{...a,id:-1}:a,L,dg);if(v&&q)v.F=v.N;return v});if(!r||!r.N.length){msg=r&&r.far?'国境の近くをなぞってください':'接している国境がありません';bad=1}else{const lo=V.z<1.5;c.globalAlpha=.45;for(const g of frontLine(ct,{id:'pn',an:r.N,_f:r.N,e:r.en},lo)){const s=scrP(g);if(onScr(s))band(c,s,'#fff2c0',4,0)}c.globalAlpha=1;for(const g of frontLine(ct,{id:'pv',an:r.F,_f:r.F,e:r.en},lo)){const s=scrP(g);if(onScr(s))band(c,s,col,8,1)}const nd=q?sum(grpArms(ct,q).map(x=>armDivs(ct,x).length)):armDivs(ct,a).length;const co=coOf(ct,r.F);msg=(co.length?nm(co[0])+'と共同で、':'')+nm(r.en)+'との前線'+(dg?'の一部':co.length?'':'の全体')+'　'+r.F.length+' 地を '+nd+' 個師団で'+(D?'':'　｜　一部だけなら、国境をなぞる')}}
  else if(t==='off'){if(a.k!=='front'){msg='先に前線を割り当ててください';bad=1}else if(D){const T=offLand(ct,a,L),F=q?grpArms(ct,q).flatMap(x=>x.k==='front'?frOf(ct,x):[]):EVS.shift&&a.off.length?(a.nx&&a.nx.length?a.nx[a.nx.length-1]:a.off):frOf(ct,a);if(T.length){offLine(c,F,T,{col,on:1});msg='この線まで進む　'+T.length+' 地'}else{msg='相手国の土地に引いてください';bad=1}}else msg=EVS.shift&&a.off.length?'次の段階の線をドラッグで引く':'ドラッグで線を引く'}
  else if(t==='spear'){if(a.k!=='front'){msg='先に前線を割り当ててください';bad=1}else{const P=pv('',()=>{const n=L.filter(p=>hostile(G.me,G.pc[p]));return n.length?spPath(ct,{...a,sp:0},n):[]});if(P.length>1){const s=PL(P);bigArrow(c,s.length>9?s.filter((_,k)=>k%2===0||k===s.length-1):s,{col,w:24*clamp(.5+V.z*.5,.5,1.35),edge:'rgba(255,232,160,.95)'});msg='ここを突破する　'+P.length+' 地'}else msg='敵の土地を指してください'}}
  else if(t==='fall'||t==='line'){const T=L.filter(p=>passOk(G.me,G.pc[p]));if(T.length)for(const g of runsOf(T)){const s=stub(PL(g));if(t==='fall')fallLine(c,s,col,1);else band(c,s,col,7,1)}msg=!T.length?'味方の土地に引いてください':(t==='fall'?'下がって守る線':'守る線')+(D?'　'+T.length+' 地':'　ドラッグで引く');bad=!T.length}
@@ -10000,7 +10022,7 @@ ${it('xp',c.xp.map(x=>Math.floor(x)).join(' / '),'陸軍 / 海軍 / 航空 の�
   if(!a)return this.setTool('');
   if(t==='inv'){const l=[...SEL.d].map(divById).filter(d=>d&&d.o===G.me&&!d.sea);const ds=l.length?l:armDivs(c,a);let f=0,b=1e9;for(const k in G.port)if(friend(G.me,G.pc[k])&&M.comp[k]===M.comp[ds[0]?.p]){let v=1e9;for(const x of M.coast[k])for(const y of M.coast[p]||[])v=Math.min(v,M.seaD(x,y));v+=M.pd(+k,ds[0].p)*.8;if(v<b){b=v;f=+k}}if(!ds.length)return this.setTool('');const mx=4+mv(c,'invade')-sum(invs(G.me).map(v=>v.ds.length));const er=planInvade(c,ds.slice(0,Math.max(1,mx)),f,p);if(er)this.toast(er,'bad');else{this.toast(M.pn[p]+'への上陸作戦を準備します。海域の優勢を確保してください');this.setTool('')}return}
   if(t==='front'){const r=pickFront(c,a,land,!!SEL.mv);SEL.mv=0;if(r&&r.far)return this.toast('国境の近くをなぞってください','bad');if(!r)return this.toast('国境が見つかりません','bad');if(!r.N.length)return this.toast('接している前線がありません','bad');
-   Object.assign(a,{k:'front',e:r.en,ex:0,off:[],nx:[],sp:0,an:r.an,rg:r.rg,_f:null});armyBrain(c,a);this.setTool('')}
+   Object.assign(a,{k:'front',e:r.en,ex:0,off:[],nx:[],sp:0,an:r.an,rg:r.rg,al:r.al,_f:null});armyBrain(c,a);if(r.al)this.toast(a.n+'が'+nm(coOf(c,r.N)[0]||r.en)+'と共同で、'+nm(r.en)+'との前線を受け持ちます');this.setTool('')}
   else if(t==='off'){if(a.k!=='front')return this.toast('先に前線を割り当ててください','bad');const T=offLand(c,a,land);if(!T.length)return this.toast('相手国の土地に引いてください','bad');const nx=e&&e.shiftKey&&a.off.length&&!a.sp;a.sp=0;if(nx){a.nx=a.nx||[];if(a.nx.length>1)return this.toast('攻勢線は三段階までです','bad');a.nx.push(T)}else{a.off=T;a.nx=[]}if(!(e&&e.shiftKey))this.setTool('')}
   else if(t==='spear'){if(a.k!=='front')return this.toast('先に前線を割り当ててください','bad');const n=land.filter(q=>hostile(G.me,G.pc[q]));if(!n.length)return this.toast('交戦中の敵の土地まで引いてください','bad');const P=spPath(c,a,n);if(P.length<2)return this.toast('前線からそこへ届く道がありません','bad');a.off=[P[P.length-1]];a.nx=[];a.sp=P;this.setTool('');this.toast(a.n+'が突破を準備します。兵力を矢印の根元に集めます')}
   else if(t==='fall'){const n=land.filter(q=>passOk(G.me,G.pc[q]));if(!n.length)return this.toast('味方の土地に引いてください','bad');a.fb=n;this.setTool('')}
@@ -10183,10 +10205,12 @@ const trs=g=>g.tr.map(t=>`<em data-t="${esc(trTip(t))}">${ic('tr'+t)}${TRAITS[t]
 const TRT={plan:'計画の進みを助ける',atk:'攻撃の補正',def:'防御の補正',spd:'行軍を速める',reg:'指揮統制の回復を助ける',log:'補給の消費を抑える',brk:'突破力を高める',fort:'要塞の効果を減らす',mtn:'山岳と丘陵での戦闘を助ける'};
 const trTip=t=>TRAITS[t][0]+'\n'+(TRT[TRAITS[t][1]]||'');
 // 押した地や、なぞった地から、相手の国を割り出す
-function foeAt(land){let en=0;for(const q of land){const o=G.pc[q];if(o&&o!==G.me&&!friend(G.me,o))return o}for(const q of land)for(let i=M.ao[q];i<M.ao[q+1];i++){const o=G.pc[M.at[i]];if(o&&!friend(G.me,o))return o}for(const[e,l]of G._fr[G.me])if(!friend(G.me,e)&&l.some(q=>land.some(r=>M.pd(q,r)<150))){en=e;break}return en}
+function foeAt(land){let en=0;for(const q of land){const o=G.pc[q];if(o&&o!==G.me&&!friend(G.me,o))return o}for(const q of land)for(let i=M.ao[q];i<M.ao[q+1];i++){const o=G.pc[M.at[i]];if(o&&!friend(G.me,o)){if(hostile(G.me,o))return o;en=en||o}}if(en)return en;for(const[e,l]of G._fr[G.me])if(!friend(G.me,e)&&l.some(q=>land.some(r=>M.pd(q,r)<150))){en=e;break}if(en&&hostile(G.me,en))return en;
+ // 味方の国の奥を押したときは、その国が敵と向き合う前線
+ let m=700;const h=land[land.length>>1];for(const p of allyFront(me(),0)){const d=M.pd(p,h);if(d<m&&G.pc[p]!==G.me&&G.pc[p]===G.pc[h])for(let i=M.ao[p];i<M.ao[p+1];i++){const o=G.pc[M.at[i]];if(o&&hostile(G.me,o)){m=d;en=o;break}}}return en}
 function grpTool(q,t,land,e){
  const c=me();if(!land.length)return UI.toast('陸地をクリックしてください','bad');let er='';
- if(t==='front'){const r=pickFront(c,{id:-1,an:[]},land,!!SEL.mv),en=r?r.en:0;SEL.mv=0;er=r&&r.far?'国境の近くをなぞってください':en?grpFront(c,q,en,land,r.rg):'国境が見つかりません';if(!er)UI.toast(q.n+'を'+nm(en)+'との前線に配置します。受け持ちは師団の数で分けました')}
+ if(t==='front'){const r=pickFront(c,{id:-1,an:[]},land,!!SEL.mv),en=r?r.en:0;SEL.mv=0;er=r&&r.far?'国境の近くをなぞってください':en?grpFront(c,q,en,land,r.rg,r.al):'国境が見つかりません';if(!er)UI.toast(q.n+'を'+(r.al?nm(coOf(c,r.N)[0])+'と共同で、':'')+nm(en)+'との前線に配置します。受け持ちは師団の数で分けました')}
  else{const f=grpArms(c,q).find(a=>a.k==='front'),n=offLand(c,f||{e:0},land);er=n.length?grpOff(c,q,n,e&&e.shiftKey):f?'相手国の土地に引いてください':'先に前線を割り当ててください'}
  if(er)UI.toast(er,'bad');else if(!(t==='off'&&e&&e.shiftKey))UI.setTool('');UI.bottom();V.over=true}
 // 操作盤。命令には名前とキーを添え、ふだん使わないものは「管理」にたたむ
@@ -10195,16 +10219,16 @@ const barHead=(c,g,face,n,sub,l1,pl,ex,ready)=>`<div class="ah">${face}<div clas
 const aggSeg=on=>`<div class="agg" data-t="攻撃を仕掛ける基準">${['慎重','標準','強攻'].map((t,i)=>`<button data-a="agg:${i}" class="${on(i)?'on':''}">${ic('agg'+i)}${t}</button>`).join('')}</div>`;
 const mngB=()=>`<button class="mng ${UI.abx?'on':''}" data-a="abx" aria-expanded="${!!UI.abx}">${ic('cog')}管理 ${UI.abx?'▲':'▼'}</button>`;
 function armBar(c,a){
- const L=armDivs(c,a),g=genOf(c,a),q=grpOf(c,a),t=SEL.tool,w=a.k==='front'?(a.e?nm(a.e)+'との前線':'交戦国との前線'):a.k==='line'?'防衛線':a.k==='gar'?'守備':'命令なし',ln=a.k==='front'||a.k==='line'||a.fb&&a.fb.length,
+ const L=armDivs(c,a),g=genOf(c,a),q=grpOf(c,a),t=SEL.tool,co=a.k==='front'?coOf(c,frOf(c,a)):[],w=a.k==='front'?(co.length?nm(co[0])+(co.length>1?'など':'')+'と共同・':'')+(a.e?nm(a.e)+'との前線':'交戦国との前線'):a.k==='line'?'防衛線':a.k==='gar'?'守備':'命令なし',ln=a.k==='front'||a.k==='line'||a.fb&&a.fb.length,
  st=a.k!=='front'?'':!a.off.length?'攻勢線を引くと攻撃できます':a.e&&!hostile(G.me,a.e)?'開戦を待っています':a.ex?'攻撃中':'攻撃の準備中';
  return`<div class="abar" style="--c:${ACOL[a.col]}">${barHead(c,g,faceBtn(c,g,'gens','司令官を選ぶ'),a.n,q?`<small>${q.n}</small>`:'',`<span>${g?g.n+'　技量'+g.sk:'司令官なし'}</span><span>${L.length}個師団・${w}${st?'<em>'+st+'</em>':''}</span>`,a.plan||0,a.ex,a.k==='front'&&a.off.length)}
-<div class="ords">${ordB('tool:front','front','前線','Z','前線を割り当てる。\n国境をクリック：全体\n国境に沿ってドラッグ：その一部だけ',t==='front')}${ordB('tool:off','off','攻勢線','X','進ませたい線を敵地に引く。Shift で次の段階',t==='off')}${ordB('tool:spear','spear','突破','C','細い正面に兵力を集めて、敵の後ろへ抜ける矢印を引く',t==='spear'||!!a.sp)}${ordB('tool:line','line','防衛線','V','味方の土地に守る線を引く',t==='line')}${ordB('tool:fall','fall','退却線','B','先に決めておき、あとで一度に下がれる線を引く',t==='fall')}${a.fb&&a.fb.length?ordB('retr','retr','後退','','退却線まで下がって守る',false):''}${ordB('gar','gar','守備','','州を選んで守る。二度押しで全土',a.k==='gar'||t==='gar')}${ordB('tool:inv','inv','上陸','','上陸作戦を計画する',t==='inv')}${ln?ordB('tool:del','trash','線を消す','Delete','地図の線を一本ずつ消す',t==='del'):''}${a.k?ordB('halt','halt','全取消','','この軍の命令をすべて取り消す'):''}</div>
+<div class="ords">${ordB('tool:front','front','前線','Z','前線を割り当てる。\n国境をクリック：全体\n国境に沿ってドラッグ：その一部だけ\n同じ陣営の国の前線も選べます（水色の線）',t==='front')}${ordB('tool:off','off','攻勢線','X','進ませたい線を敵地に引く。Shift で次の段階',t==='off')}${ordB('tool:spear','spear','突破','C','細い正面に兵力を集めて、敵の後ろへ抜ける矢印を引く',t==='spear'||!!a.sp)}${ordB('tool:line','line','防衛線','V','味方の土地に守る線を引く',t==='line')}${ordB('tool:fall','fall','退却線','B','先に決めておき、あとで一度に下がれる線を引く',t==='fall')}${a.fb&&a.fb.length?ordB('retr','retr','後退','','退却線まで下がって守る',false):''}${ordB('gar','gar','守備','','州を選んで守る。二度押しで全土',a.k==='gar'||t==='gar')}${ordB('tool:inv','inv','上陸','','上陸作戦を計画する',t==='inv')}${ln?ordB('tool:del','trash','線を消す','Delete','地図の線を一本ずつ消す',t==='del'):''}${a.k?ordB('halt','halt','全取消','','この軍の命令をすべて取り消す'):''}</div>
 <div class="abr">${aggSeg(i=>a.ag===i)}<div class="agg">${Object.keys(ABIL).map(k=>{const on=a.ab&&a.ab.k===k&&a.ab.t>G.h;return B(ic('ab_'+k)+ABIL[k][0]+(on?' '+Math.ceil((a.ab.t-G.h)/24)+'日':''),'abil:'+k,{c:on?'on':'',t:ABIL[k][0]+'命令　政治力 '+ABIL[k][1]+'、五日間\n'+ABIL[k][2]})}).join('')}</div>${mngB()}</div>
 ${UI.abx?`<div class="agg mg">${B(ic('gen')+'司令官','gens',{t:'司令官を任命する'})}${B(ic('b_grp')+'軍集団','grps',{t:'元帥が率いる軍集団に加える・外す'})}${B(ic('army')+'所属を移す','mvto',{t:'この軍の師団をまとめて別の軍へ移す'})}${B(ic('rec')+'型を変える','chtpl',{t:'この軍の師団の型を変える'})}${B(ic('b_ex')+'演習','exer',{c:L.some(d=>d.ex)?'on':'',t:'経験を積むが装備が少しずつ損耗する'})}${B(ic('b_add')+'増援','addrec',{t:'この軍に加わる師団を訓練する'})}${B(ic('b_dis')+'解散','disband',{t:'軍を解く。師団は残る'})}</div>`:''}</div>`}
 function grpBar(c,q){
  const L=grpArms(c,q),g=c.gen.find(x=>x.id===q.g),n=sum(L.map(a=>armDivs(c,a).length)),ex=L.some(a=>a.ex),pl=L.length?sum(L.map(a=>a.plan||0))/L.length:0,t=SEL.tool,any=L.some(a=>a.k);
  return`<div class="abar gb" style="--c:${ACOL[q.col]}">${barHead(c,g,faceBtn(c,g,'mars:'+q.id,'元帥を選ぶ'),q.n,'',`<span>${g?'元帥 '+g.n+'　技量'+g.sk:'元帥なし'}</span><span>${L.length}個軍・${n}個師団</span>`,pl,ex,L.some(a=>a.k==='front'&&a.off.length))}
-<div class="ords">${ordB('tool:front','front','前線','Z','各軍が師団の数に応じて分担します。\n国境をクリック：全体\n国境に沿ってドラッグ：その一部だけ',t==='front')}${ordB('tool:off','off','攻勢線','X','進ませたい線を引く。並び順に各軍へ分けます。Shift で次の段階',t==='off')}${any?ordB('tool:del','trash','線を消す','Delete','地図の線を一本ずつ消す',t==='del')+ordB('halt','halt','全取消','','全軍の命令を取り消す'):''}</div>
+<div class="ords">${ordB('tool:front','front','前線','Z','各軍が師団の数に応じて分担します。\n国境をクリック：全体\n国境に沿ってドラッグ：その一部だけ\n同じ陣営の国の前線も選べます（水色の線）',t==='front')}${ordB('tool:off','off','攻勢線','X','進ませたい線を引く。並び順に各軍へ分けます。Shift で次の段階',t==='off')}${any?ordB('tool:del','trash','線を消す','Delete','地図の線を一本ずつ消す',t==='del')+ordB('halt','halt','全取消','','全軍の命令を取り消す'):''}</div>
 <div class="abr">${aggSeg(i=>L.length&&L.every(a=>a.ag===i))}${mngB()}</div>
 ${UI.abx?`<div class="agg mg">${B(ic('mar')+'元帥','mars:'+q.id,{t:'軍集団を率いる元帥を選ぶ。技量と特性が、指揮下の全軍に半分の強さで効きます'})}${B(ic('b_grp')+'編成','grps',{t:'軍を加える・外す'})}${B(ic('rec')+'型を変える','chtpl',{t:'全軍の師団の型を変える'})}${B(ic('b_dis')+'解散','gdis:'+q.id,{t:'軍集団を解く。軍と師団は残る'})}</div>`:''}</div>`}
 function armCards(c){
@@ -10923,7 +10947,7 @@ const m3Cred=()=>`<h3>立体の模型</h3><p><a href="https://poly.pizza/" targe
 
 // ==== cfg.js
 // 設定。保存データとは別に、この端末のブラウザに残す
-const CFGD={spd:1,resume:1,pwar:1,ppock:0,pfoc:0,pres:0,callq:'ask',save:30,news:'all',nsec:10,nmax:3,toast:'all',tsec:6,uz:100,tz:14,names:1,udist:'mid',usz:'m',cloud:1,glide:1,q:1,fps:0,edge:0,epan:100,wheel:100,winv:0,tip:0,keys:'std'};
+const CFGD={spd:1,resume:1,pwar:1,ppock:0,pfoc:0,pres:0,callq:'ask',save:30,news:'all',nsec:10,nmax:3,toast:'all',tsec:6,uz:100,tz:14,names:1,udist:'mid',usz:'m',cloud:1,glide:1,q:1,fps:0,edge:0,epan:100,wheel:100,winv:0,tip:0,keys:'std',lite:0,liteb:''};
 const CFG={...CFGD};
 // [鍵, 名, 説明, 種類, 選択肢または [下限, 上限, 刻み, 単位]]
 const CFGL={
@@ -10937,6 +10961,7 @@ const CFGL={
   ['callq','参戦要請の送り方','我が国が戦争に入ったとき、陣営の仲間や保証国をどう呼ぶか','seg',[['ask','毎回選ぶ'],['all','全員に送る'],['none','送らない']]],
    ['save','自動保存','ゲーム内の日数ごと','seg',[[30,'30日'],[90,'90日'],[180,'180日'],[360,'1年'],[0,'しない']]]]],
  view:['画面','eye',[
+  ['lite','軽量化モード','動きが重いときに。立体の部隊、雲、地面の模様、細かい飾りを省き、描画を毎秒30回までにします。切ると元の設定に戻ります','sw'],
   ['uz','文字と画面の大きさ','左の画面、窓、知らせに効きます','rg',[80,140,5,'%']],
   ['tz','説明の吹き出しの文字','','rg',[12,20,1,'px']],
   ['names','地図の国名','','sw'],
@@ -10965,7 +10990,9 @@ function cfgLoad(){try{const s=JSON.parse(localStorage.getItem('tetsu_cfg')||'nu
 // 選択肢にない値や範囲の外の値は、標準に戻す
 function cfgFix(){for(const g in CFGL)for(const[k,,,t,o]of CFGL[g][2]||[]){if(t==='seg'&&!o.some(x=>x[0]===CFG[k]))CFG[k]=CFGD[k];if(t==='rg'&&!(CFG[k]>=o[0]&&CFG[k]<=o[1]))CFG[k]=CFGD[k];if(t==='sw')CFG[k]=CFG[k]?1:0}}
 function cfgStore(){try{localStorage.setItem('tetsu_cfg',JSON.stringify(CFG))}catch(e){}cfgApply()}
-function cfgApply(){const r=document.documentElement.style;r.setProperty('--uz',CFG.uz/100);r.setProperty('--tz',CFG.tz+'px');UZ={near:.8,mid:.48,far:.2}[CFG.udist];if(V.fit&&V.q!==CFG.q){V.q=CFG.q;V.fit()}V.over=true}
+function cfgApply(){const r=document.documentElement.style;r.setProperty('--uz',CFG.uz/100);r.setProperty('--tz',CFG.tz+'px');UZ={near:.8,mid:.48,far:.2}[CFG.udist];document.body.classList.toggle('lite',!!CFG.lite);if(V.fit&&V.q!==CFG.q+'/'+CFG.lite){V.q=CFG.q+'/'+CFG.lite;V.fit()}V.over=true}
+// 軽量化。入れる前の設定を控えておき、切ったときに戻す
+function cfgLite(v){const K=['q','cloud','glide','fps','udist'],T=['on','bld','anim'];if(v){CFG.liteb=JSON.stringify([K.map(k=>CFG[k]),T.map(k=>G3[k])]);Object.assign(CFG,{q:.85,cloud:0,glide:0,fps:30,udist:'near'});for(const k of T)G3[k]=0}else{let b=[[],[]];try{b=JSON.parse(CFG.liteb)||b}catch(e){}K.forEach((k,i)=>CFG[k]=b[0][i]===undefined?CFGD[k]:b[0][i]);T.forEach((k,i)=>G3[k]=b[1][i]===undefined?1:b[1][i]?1:0);CFG.liteb='';cfgFix()}CFG.lite=v?1:0;G3.store();V.over=true}
 let cfgT='game';
 const cfgRow=([k,n,d,t,o])=>{const v=CFG[k],h=`<div><b>${n}</b>${d?`<small>${d}</small>`:''}</div>`;
  if(t==='sw')return`<div class="cfr">${h}<button class="asw ${v?'on':''}" role="switch" aria-checked="${!!v}" aria-label="${n}" data-a="cset:${k}:${v?0:1}"><i></i><b>${v?'オン':'オフ'}</b></button></div>`;
@@ -10975,7 +11002,7 @@ function cfgKeys(){const hoi=CFG.keys==='hoi',K=(a,b)=>`<tr><td>${a.split(' ').m
 function cfgView(){const g=CFGL[cfgT];return`<div class="cfg"><nav>${Object.keys(CFGL).map(k=>`<button data-a="ctab:${k}" class="${k===cfgT?'on':''}">${ic(CFGL[k][1])}${CFGL[k][0]}</button>`).join('')}<button data-a="creset" class="crs">${ic('back')}標準に戻す</button></nav><div class="scroll">${cfgT==='snd'?SND.menu0()+'':cfgT==='m3'?G3.menu():g[2].map(cfgRow).join('')+(cfgT==='ctl'?'<h4>キーの一覧</h4>'+cfgKeys():'')}</div></div>`}
 UI.cfg=function(){if(document.body.classList.contains('title'))return title('cfg');this.big='cfg';this.run=false;this.show(this.head('設定')+cfgView(),'cfgm',1)};
 const cfgOpen=()=>document.body.classList.contains('title')?$('title').className==='cfg':UI.big==='cfg';
-Object.assign(ACT,{cfg(){UI.cfg()},ctab(k){cfgT=k;UI.cfg()},creset(){Object.assign(CFG,CFGD);cfgStore();UI.cfg()},cset(k,j){let q=null;for(const g in CFGL)for(const r of CFGL[g][2]||[])if(r[0]===k)q=r;if(!q)return;CFG[k]=q[3]==='seg'?q[4][+j][0]:+j;cfgStore();UI.cfg();if(!document.body.classList.contains('title'))UI.top()}});
+Object.assign(ACT,{cfg(){UI.cfg()},ctab(k){cfgT=k;UI.cfg()},creset(){if(CFG.lite)cfgLite(0);Object.assign(CFG,CFGD);cfgStore();UI.cfg()},cset(k,j){let q=null;for(const g in CFGL)for(const r of CFGL[g][2]||[])if(r[0]===k)q=r;if(!q)return;if(k==='lite')cfgLite(+j);else CFG[k]=q[3]==='seg'?q[4][+j][0]:+j;cfgStore();UI.cfg();if(!document.body.classList.contains('title'))UI.top()}});
 // 音や立体のボタンは、設定画面から押したときは設定画面を描き直す
 for(const k of['snd','mus','musn','g3']){const f=ACT[k];if(f)ACT[k]=(...a)=>{if(!cfgOpen())return f(...a);const u=UI.menu,t=title;UI.menu=()=>{};try{if(document.body.classList.contains('title')&&k==='mus'){SND.mon=SND.mon?0:1;SND.store()}else f(...a)}finally{UI.menu=u}UI.cfg()}}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cfg;if(!k)return;CFG[k]=+e.target.value;const u=Object.values(CFGL).flatMap(g=>g[2]||[]).find(r=>r[0]===k)[4][3];e.target.parentNode.querySelector('output').textContent=CFG[k]+u;if(k!=='uz')cfgApply()});
@@ -11168,6 +11195,8 @@ Object.assign(ACT,{focus(){nfClose();UI.fv=0;UI.focus()},focof(i){UI.fv=+i===G.m
 document.addEventListener('mouseover',e=>{if(UI.big!=='focus')return;const n=e.target.closest&&e.target.closest('.node[data-f]');if(n)UI.fside(n.dataset.f)});
 document.addEventListener('focusin',e=>{if(UI.big!=='focus')return;const n=e.target.closest&&e.target.closest('.node[data-f]');if(n)UI.fside(n.dataset.f)});
 document.addEventListener('input',e=>{if(e.target.id!=='fq')return;const v=e.target.value.trim(),c=C(UI.fv||G.me);let hit='';for(const n of $('modal').querySelectorAll('.node[data-f]')){const f=FOC[n.dataset.f],ok=!v||(f[1]+f[8]+fxText(f[7])).includes(v);n.classList.toggle('dim',!ok);if(v&&ok&&!hit)hit=f[0]}if(hit){UI.fside(hit);fShow(hit)}});
+// 地図への命令を選んだら、知らせが地図をふさがないよう引っ込める
+{const f=UI.setTool;UI.setTool=function(t,...a){if(t)nfClose();return f.call(this,t,...a)}}
 
 // ==== wnews.js
 // 世界ニュースの新聞。地図の一片と影絵で、大きな出来事を伝える
@@ -11326,7 +11355,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='932cf01916',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3;
+const MPVER='d30e9ec352',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
