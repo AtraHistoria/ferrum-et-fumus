@@ -342,7 +342,7 @@ body.peace #nfd,body.title #nfd{display:none}
 /* 軽量化モード */
 body.lite *,body.lite *:before,body.lite *:after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}body.lite .ic,body.lite .fem{filter:none!important}
 
-.cq{width:100%;box-sizing:border-box;margin:0 0 7px;padding:7px 9px;font-size:14px;background:#0f1416;color:var(--tx);border:1px solid var(--br)}.cgh{margin:12px 0 4px;padding-top:9px;border-top:1px solid var(--br);color:#ffe3a0;font-size:15px}.cg h5{margin:9px 0 4px;color:var(--gold);font-size:13px;font-weight:600}.cg[hidden],.cg button[hidden],.cno[hidden]{display:none!important}.mpk .cg h5{grid-column:1/-1;margin:6px 0 0}
+.cq{width:100%;box-sizing:border-box;margin:0 0 7px;padding:7px 9px;font-size:14px;background:#0f1416;color:var(--tx);border:1px solid var(--br)}.cg button[hidden],.cno[hidden]{display:none!important}
 </style></head>
 <body class="title"><main id="stage"><canvas id="map" aria-label="世界地図"></canvas><canvas id="gl"></canvas><canvas id="mtop"></canvas><div id="top"></div><div id="alerts"></div><aside id="panel" hidden></aside><div id="news"></div><div id="bot"></div><div id="br"><canvas id="mini" width="580" height="278"></canvas><div id="modes"></div></div><div id="toasts" role="status"></div><div id="hint" hidden></div></main>
 <section id="wnews" role="status" hidden></section><div id="modal" role="dialog" hidden></div><div id="title"><div class="tload">読み込んでいます…</div></div><div id="tip" hidden></div>
@@ -4579,27 +4579,8 @@ function mkCountry(t,i,cap){const a=COUNTRY[t];const party={dem:.13,mon:.13,soc:
   for(const e in EQ){c.eq[e]=0;c.lv[e]=0;c.fl[e]=0}
   for(const x of[...START_TECH.base,...(START_TECH[t]||[])])if(!(t==='ETH'||t==='TIB'||t==='MON'||t==='NEJ')||x==='inf1')giveTech(c,x);
   return c}
-// 開始時に地図に無い国を、建国した状態で始める
-// 中核も候補地も持たない勢力の土地。左が1910年、右が1936年（同じなら一つ）
-const BORNL={SOV:'モスクワ トヴェリ ヤロスラヴリ コストロマ イヴァノヴォ ヴラジーミル ニジニ・ノヴゴロド トゥーラ カルーガ リャザン スモレンスク',RUS:'沿海州 ハバロフスク アムール ザバイカリエ ブリヤート イルクーツク',
- CRV:'湖北',HNN:'湖南',SHX:'陝西|成都 西康',SXI:'山西',YUN:'昆明 大理',GZH:'貴州',JSU:'江蘇南部 蘇北|蘇北',ZHJ:'浙江',GXC:'広西',ANH:'安徽',FUJ:'福建',GDG:'広州 潮州 雷州・海南',JXI:'江西',SIC:'成都 重慶 西康',FNG:'奉天 吉林 ハルビン チチハル 黒河 錦州',ZHL:'保定 天津 河南',XIN:'ウルムチ ハミ カシュガル ホータン',GMJ:'蘭州 綏遠 チャハル|蘭州 チャハル',SUN:'江蘇南部 浙江 安徽 江西 福建|浙江 安徽 江西 福建',CCP:'陝西 江西',XSM:'西寧 玉樹 粛州',WJW:'江蘇南部 安徽|安徽 浙江 蘇北',
- DON:'ドン クバーニ スタヴロポリ',NRU:'アルハンゲリスク ムルマンスク ネネツ',KOM:'サマラ カザン シンビルスク ウファ|クイビシェフ カザン シンビルスク ウファ',TRB:'ザバイカリエ ブリヤート',NWA:'プスコフ ノヴゴロド',MAK:'エカチェリノスラフ ヘルソン|ドニプロペトロウシク ヘルソン',GRN:'タンボフ ペンザ サラトフ',EXP:'沿海州',UNG:'庫倫 ドルノド',
- WUK:'レンベルク スタニスラウ タルノポリ',SVS:'東スロヴァキア',CLT:'ヴィリニュス',WRV:'クールラント',SIL:'オーバーシュレージエン',CRN:'イストリア',FRD:'ウーシマー トゥルク',SBR:'北ブルガリア',MNT:'モンテネグロ',CRE:'クレタ',HEJ:'メッカ メディナ タブーク',
- VIC:'オーヴェルニュ リムーザン ラングドック プロヴァンス ローヌ',SPN:'ガリシア レオン 旧カスティーリャ カナリア諸島',RSI:'ロンバルディア ピエモンテ ヴェネト エミリア＝ロマーニャ リグーリア',DDR:'メクレンブルク ブランデンブルク プロイセン領ザクセン ライプツィヒ ドレスデン テューリンゲン',PRK:'咸鏡道 平安道 黄海道',ISR:'パレスチナ',JOR:'アンマン マアーン',LEB:'レバノン',SVN:'コーチシナ 安南南部',LAO:'ルアンパバーン チャンパーサック',KHM:'プノンペン'};
-// 建国の土地。首都の州は、ほかに州があれば元の国に残す
-function birthL(t){const i=TI[t];if(!i||C(i).ex)return[];let L=[];if(BORNL[t]){const a=BORNL[t].split('|');for(const n of(h36()&&a[1]||a[0]).split(' ')){const s=SID(n);if(s&&G.so[s]&&!L.includes(s))L.push(s)}}else for(let s=1;s<=M.SN;s++)if(G.so[s]&&(G.core[s].includes(i)||pupOf(s).includes(i)))L.push(s);
- const K=L.filter(s=>s!==M.ps[C(G.so[s]).capp]);return K.length?K:L}
-// 建国する国の規模。人口に応じて工場と師団を持つ
-function bornDef(t,L){const a=cdef(t).slice(),P=sum(L.map(s=>G.pop[s]))/1e6;a[4]=Math.max(a[4],clamp(Math.round(1.5+P*.5),2,12));a[5]=Math.max(a[5],clamp(Math.round(.6+P*.25),1,6));a[6]=Math.max(a[6],L.some(s=>M.S_[s].coast)?1:0);a[7]=Math.max(a[7],clamp(Math.round(2+P*.6),3,14));a[14]=Math.max(a[14],2);return a}
 // 工場や師団を持たない小国も、人が選んだら最低限を持って始まる
 const minDef=t=>{const a=cdef(t);if(a[4]>0&&a[7]>0)return a;const b=a.slice();b[4]=Math.max(2,a[4]);b[5]=Math.max(1,a[5]);b[7]=Math.max(2,a[7]);return b};
-const startDef=t=>C(TI[t]).ex?minDef(t):bornDef(t,birthL(t));
-const canStart=t=>!!TI[t]&&(!!C(TI[t]).ex||birthL(t).length>0);
-function bornAt(t){const L=birthL(t);if(!L.length)return;const i=TI[t],c=C(i),O=[...new Set(L.map(s=>G.so[s]))],best=o=>{let b=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===o&&(!b||M.S_[s].vp+(isCore(s,o)?50:0)>M.S_[b].vp+(isCore(b,o)?50:0)))b=s;return b?M.S_[b].main:0};
- c.bd=bornDef(t,L);c.born=1;c.ex=1;c.slots=c.bd[14];const n={};for(const s of L)n[G.so[s]]=(n[G.so[s]]||0)+1;const src=C(+Object.keys(n).sort((a,b)=>n[b]-n[a])[0]);for(const k of['tech','lv','fl'])c[k]=JSON.parse(JSON.stringify(src[k]));
- for(const s of L){G.so[s]=i;for(const p of M.S_[s].p)G.pc[p]=i;if(!G.core[s].includes(i))G.core[s].push(i)}
- if(!c.capp||G.so[M.ps[c.capp]]!==i)c.capp=best(i);
- for(const o of O){const q=C(o);if(!G.so.includes(o)){q.ex=0;continue}if(G.so[M.ps[q.capp]]!==o)q.capp=best(o);G.nap.push([i,o,G.h+24*1095])}}
 function newGame(tag,opt={}){
  const S=M.SN,P=M.P;
  G={v:3,sc:opt.sc===1936?1936:0,h:opt.sc===1936?hOf(1936,1,1):0,seed:(opt.seed||Date.now())|0,me:TI[tag]||0,hist:opt.hist!==false,diff:opt.diff||0,str:opt.str||{},wx:opt.wx===0?0:1,ten:4,id:1,
@@ -4613,7 +4594,7 @@ function newGame(tag,opt={}){
  TL.forEach((t,k)=>G.c.push(mkCountry(t,k+1,cap0(t))));if(h36())make36();
  for(let s=1;s<=S;s++)if(G.so[s])C(G.so[s]).ex=1;
  for(let i=1;i<NC;i++)if(!C(i).capp&&C(i).ex)C(i).capp=M.S_[G.so.indexOf(i)].main;
- for(const t of new Set([tag,...(opt.born||[])]))if(TI[t]){const c=C(TI[t]);if(!c.ex)bornAt(t);else if(minDef(t)!==cdef(t))c.bd=minDef(t)}
+ for(const t of new Set([tag,...(opt.pl||[])]))if(TI[t]&&C(TI[t]).ex&&minDef(t)!==cdef(t))C(TI[t]).bd=minDef(t);
  if(h36())start36();else{for(const t in SUBJECTS)G.sub[TI[t]]=[TI[SUBJECTS[t][0]],SUBJECTS[t][1]];
  for(const f of START_FACTIONS)G.fac.push({n:f[0],l:TI[f[1]],m:[TI[f[1]],...f[2].map(t=>TI[t])]});
  for(const g of GUARANTEES)G.guar.push([TI[g[0]],TI[g[1]]]);
@@ -6452,7 +6433,7 @@ function rise(tag,names,o={}){
 function rvJoin(n,hk,name,sd,foe){if(!n)return null;const w=hkW(hk);if(w)joinWar(w,n.i,sd);else if(sd==='A')declareWar(n.i,TI[foe],name,{sm:1,hk});else declareWar(TI[foe],n.i,name,{sm:1,hk});refresh();return n}
 // 勢力 v を t に吸収する。lose は敗北、keep は軍に残る師団の割合、core は中核も与える
 function absorb(v,t,o={}){
- const n=C(v),c=C(t);if(!n.ex||v===t||!c.ex||n.born&&isP(v)&&!o.lose)return;if(isP(v)&&!o.lose&&!(G.mp&&isP(t))){asP(v,()=>takeOver(c));note(t,n.name+'は'+c.name+'に加わりました。これからは'+c.name+'を操作します','pol')}
+ const n=C(v),c=C(t);if(!n.ex||v===t||!c.ex)return;if(isP(v)&&!o.lose&&!(G.mp&&isP(t))){asP(v,()=>takeOver(c));note(t,n.name+'は'+c.name+'に加わりました。これからは'+c.name+'を操作します','pol')}
  for(const b of[...G.b])if(b.ao===v||b.do===v||b.a.some(id=>divById(id)?.o===v))endBattle(b,false,[],[]);volHome(v);
  for(let s=1;s<=M.SN;s++){if(G.so[s]===v){G.so[s]=t;if(o.core&&!isCore(s,t))G.core[s].push(t);if(G.claim[s])G.claim[s]=G.claim[s].filter(x=>x!==t);delete G.occ[s]}if(RVT.has(n.tag)&&G.core[s].includes(v))G.core[s]=G.core[s].filter(x=>x!==v)}
  for(let p=1;p<=M.P;p++)if(G.pc[p]===v){const w=G.so[M.ps[p]];setCtl(p,!w||w===t||hostile(t,w)?t:w)}
@@ -10259,7 +10240,7 @@ function startLoaded(s){loadStr(s);MPL.loaded();enter()}
 
 // ---------------------------------------------------------------- 開始
 const NG={tag:'GER',hist:true,diff:0,auto:{}};
-function begin(){const e=$('title');e.innerHTML='<div class="tload">世界を準備しています…</div>';const ob=NG.obs;NG.obs=0;setTimeout(()=>{newGame(ob?'-':NG.tag,{born:[NG.tag],...(NG.sc?{sc:NG.sc}:{}),hist:NG.hist,diff:ob?0:NG.diff,str:Object.fromEntries(Object.entries(NG.str||{}).filter(x=>x[1]&&(ob||x[0]!==NG.tag))),wx:NG.wx===0?0:1});G.id0=Date.now();if(ob){G.obs=1;G.me=G.eye=TI[NG.tag];G.auto=OBAUTO();enter();UI.toast('Space で時間が進みます。左上の国旗か、地図の部隊を押すと、映す国を変えられます');return}G.auto={...NG.auto};enter();for(const k in G.auto)if(G.auto[k])AUTO[k][3](me());UI.toast('Space で時間が進みます。左上の警告から準備を始めましょう。その左の「自動化」で任せることもできます')},30)}
+function begin(){const e=$('title');e.innerHTML='<div class="tload">世界を準備しています…</div>';const ob=NG.obs;NG.obs=0;setTimeout(()=>{newGame(ob?'-':NG.tag,{...(NG.sc?{sc:NG.sc}:{}),hist:NG.hist,diff:ob?0:NG.diff,str:Object.fromEntries(Object.entries(NG.str||{}).filter(x=>x[1]&&(ob||x[0]!==NG.tag))),wx:NG.wx===0?0:1});G.id0=Date.now();if(ob){G.obs=1;G.me=G.eye=TI[NG.tag];G.auto=OBAUTO();enter();UI.toast('Space で時間が進みます。左上の国旗か、地図の部隊を押すと、映す国を変えられます');return}G.auto={...NG.auto};enter();for(const k in G.auto)if(G.auto[k])AUTO[k][3](me());UI.toast('Space で時間が進みます。左上の警告から準備を始めましょう。その左の「自動化」で任せることもできます')},30)}
 function enter(){if(T('SOV').flag==='h:#b3201f,#b3201f')T('SOV').flag=COUNTRY.SOV[9];document.body.classList.remove('title');$('title').hidden=true;$('modal').hidden=true;Object.assign(UI,{big:null,panel:'',run:false,hp:'',hb:'',ht:'',ha:'',bk:'',dep:0,wings:[],sv:undefined,mc:null});SEL.d.clear();SEL.arm=SEL.p=SEL.s=SEL.f=0;SEL.gr=0;UI.setTool('');CC.length=0;for(let i=0;i<NC;i++)CC[i]=i?hex(C(i).col):null;for(const k in pats)delete pats[k];obsView();GEO.rail=GEO.lab=null;V.kc='';V.cc=-1;V.mode='pol';$('news').innerHTML=$('toasts').innerHTML='';if(G._news)G._news=[];
  const c=me();if(G.obs)eyeSup();else calcSupply(G.me);buildExports();calcClaims();for(let i=1;i<NC;i++)if(C(i).ex)C(i)._bal=resBalance(C(i));if(!G.obs&&!MPL.cl)supplyDay(c);const p=homeProv(c)||c.capp||1;V.x=M.px[p];V.y=M.py[p];V.z=isMajor(c.i)?.85:1.4;clampView();V.dirty=true;UI.modes();UI.top();UI.draw();UI.bottom()}
 function boot(){
@@ -10366,11 +10347,9 @@ Object.assign(ACT,{
 const flagH=F=>{const c=C(TI.GER),o=c.flag;c.flag=F;try{return flag(TI.GER,'big')}finally{c.flag=o}};
 const mBtn=(a,i,t,s,o={})=>`<button class="mi ${o.c||''}" data-a="${a}" ${o.d?'disabled':''} ${o.id?`id="${o.id}"`:''}>${ic(i)}<span><b>${t}</b><small>${s}</small></span></button>`;
 const mSub=(t,i,h,w='')=>`<div class="msub ${w}"><header><button class="mback" data-a="tback" aria-label="戻る">${ic('back')}<span>戻る</span></button>${ic(i)}<h2>${t}</h2></header>${h}<p id="tmsg"></p></div>`;
-// まだ独立していない国を、いまの支配国ごとに並べる
-let BG={};const bornBy=()=>{if(BG.g===G)return BG.r;const R={};for(const t of TL){if(T(t).ex)continue;const L=birthL(t);if(!L.length)continue;const n={};for(const s of L)n[G.so[s]]=(n[G.so[s]]||0)+1;const o=+Object.keys(n).sort((a,b)=>n[b]-n[a])[0];(R[o]=R[o]||[]).push(t)}BG={g:G,r:Object.entries(R).map(([o,l])=>[+o,l]).sort((a,b)=>b[1].length-a[1].length)};return BG.r};
-// 名前で絞り込む
+// 国名で絞り込む
 const cqBox=id=>`<input id="${id}" class="cq" type="search" placeholder="国名で探す" aria-label="国名で探す" autocomplete="off" value="${esc(NG.q||'')}">`;
-function cqRun(){const q=(NG.q||'').trim();for(const g of document.querySelectorAll('#title .cg')){const all=q&&g.dataset.n&&g.dataset.n.includes(q);let k=0;for(const b of g.querySelectorAll('button')){const h=!!q&&!all&&!b.textContent.includes(q);b.hidden=h;if(!h)k++}g.hidden=!k}const e=document.querySelector('#title .cno');if(e)e.hidden=!q||[...document.querySelectorAll('#title .cg')].some(g=>!g.hidden)}
+function cqRun(){const q=(NG.q||'').trim();let k=0;for(const b of document.querySelectorAll('#title .cg button')){b.hidden=!!q&&!b.textContent.includes(q);if(!b.hidden)k++}const e=document.querySelector('#title .cno');if(e)e.hidden=k>0}
 document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('cq')){NG.q=e.target.value;cqRun()}});
 function title(v){document.body.classList.add('title');document.body.classList.remove('peace');UI.run=false;$('modal').hidden=true;UI.big=null;const e=$('title');e.hidden=false;e.className=v||'main';
  if(v==='load'){e.innerHTML=mSub('戦役を読み込む','load',`<div id="tl" class="scroll">…</div><div class="tb2">${B(ic('import')+'ファイルから読み込む','imp')}</div>`);saveList(1).then(h=>{if($('tl'))$('tl').innerHTML=h});return}
@@ -10382,24 +10361,24 @@ function title(v){document.body.classList.add('title');document.body.classList.r
   // いちばん新しい保存から続ける
   (async()=>{let b=null;for(const k of['auto','obs','mpc','s1','s2','s3']){let x=null;try{x=await dbq('readonly',s=>s.get(k))}catch(e){break}if(x&&(!b||(x.at||0)>(b.v.at||0)))b={k,v:x}}const q=$('mcont');if(!q)return;UI.lk=b?b.k:'';q.disabled=!b;q.classList.toggle('pri',!!b);q.querySelector('small').textContent=b?b.v.n+'　'+dstr(b.v.h)+'（'+SLN[b.k]+'）':'保存した戦役はまだありません';if(!b){const n=document.querySelector('#title [data-a=tnew]');if(n)n.classList.add('pri')}})();return}
  // 国の選択
- const MJ=h36()?[...majL(),'CHI']:majL(),t=NG.tag,un=!T(t).ex,c=startDef(t),i=TI[t],pb=(k,x='')=>`<button data-a="pickc:${k}" class="${k===t?'on':''}">${flag(TI[k])}${T(k).name}</button>`,st=$('others')?$('others').scrollTop:0,mx=k=>Math.max(1,...MJ.map(m=>cdef(m)[k])),mt=(k,n,l)=>`<div class="mt">${ic(n)}<span>${l}</span>${bar(c[k]/mx(k))}<b>${c[k]}</b></div>`;
+ const MJ=h36()?[...majL(),'CHI']:majL(),t=NG.tag,c=NG.ob?cdef(t):minDef(t),i=TI[t],st=$('others')?$('others').scrollTop:0,mx=k=>Math.max(1,...MJ.map(m=>cdef(m)[k])),mt=(k,n,l)=>`<div class="mt">${ic(n)}<span>${l}</span>${bar(c[k]/mx(k))}<b>${c[k]}</b></div>`;
  e.innerHTML=`<div class="tmain"><header class="tsh"><button class="mback" data-a="tback">${ic('back')}<span>戻る</span></button><h2>${NG.ob?'AI観戦　初めに映す国を選ぶ':'国を選ぶ'}</h2><span>${dstr(G.h)}</span></header>
 <div class="maj">${MJ.map(k=>`<button data-a="pickc:${k}" class="${k===t?'on':''}">${flag(TI[k],'huge')}<b>${T(k).name}</b></button>`).join('')}</div>
 <div class="tinfo"><div class="tmap"><canvas id="tmap" width="1040" height="560"></canvas>${flag(i,'huge')}<div class="tld">${face(C(i),c[8])}<div><b>${c[0]}</b><span>${c[8]}</span><span><i class="idc" style="background:${IDEO[c[3]][1]}"></i>${IDEO[c[3]][0]}</span>${trCard(c[8],c[3])}</div></div></div>
-<p>${(h36()?DESC36:DESC)[t]||(un?`いまは${[...new Set(birthL(t).map(s=>G.so[s]))].slice(0,3).map(o=>C(o).name).join('、')}の下にある土地です。独立を果たしたところから始まり、もとの支配国とは三年のあいだ不可侵です。`:'小国の舵取りは難しい。列強の間を縫い、生き残りと飛躍の道を探せ。')}</p><div class="tst">${mt(4,'civ','民需工場')}${mt(5,'mil','軍需工場')}${mt(6,'dock','造船所')}${mt(7,'army','師団')}<div class="mt">${ic('stab')}<span>安定度</span>${bar(c[10])}<b>${pct(c[10])}</b></div><div class="mt">${ic('ws')}<span>戦争協力度</span>${bar(c[11],'or')}<b>${pct(c[11])}</b></div></div>
+<p>${(h36()?DESC36:DESC)[t]||'小国の舵取りは難しい。列強の間を縫い、生き残りと飛躍の道を探せ。'}</p><div class="tst">${mt(4,'civ','民需工場')}${mt(5,'mil','軍需工場')}${mt(6,'dock','造船所')}${mt(7,'army','師団')}<div class="mt">${ic('stab')}<span>安定度</span>${bar(c[10])}<b>${pct(c[10])}</b></div><div class="mt">${ic('ws')}<span>戦争協力度</span>${bar(c[11],'or')}<b>${pct(c[11])}</b></div></div>
 <div class="ideas">${sIdeas(t).map(k=>`<span data-t="${esc(IDEAS[k][0]+'\n'+(IDEAS[k][2]||'')+'\n'+fxText(IDEAS[k][1],'\n'))}">${ic(iIcon(k))}${IDEAS[k][0]}</span>`).join('')}</div></div>
-<div class="oth"><h3>${ic('world')}その他の国</h3>${cqBox('cq')}<div id="others"><div class="cg">${TL.filter(k=>T(k).ex&&!MJ.includes(k)).map(k=>pb(k)).join('')}</div><h4 class="cgh">独立して始める国</h4>${bornBy().map(([o,l])=>`<div class="cg" data-n="${esc(C(o).name)}"><h5>${esc(C(o).name)}から</h5>${l.map(k=>pb(k)).join('')}</div>`).join('')}<p class="cno mut" hidden>見つかりません</p></div></div>
+<div class="oth"><h3>${ic('world')}その他の国</h3>${cqBox('cq')}<div id="others" class="cg">${TL.filter(k=>T(k).ex&&!MJ.includes(k)).map(k=>`<button data-a="pickc:${k}" class="${k===t?'on':''}">${flag(TI[k])}${T(k).name}</button>`).join('')}<p class="cno mut" hidden>見つかりません</p></div></div>
 <footer class="tset"><div class="opt"><small>AIの動き</small><button data-a="ngh" class="${NG.hist?'on':''}" data-t="オンにすると、各国のAIが史実の時期に沿って動きます。オフでは同盟も戦争も自由に変わります">${ic('hist')}史実に沿ったAI</button></div>${NG.ob?'':`<div class="opt seg"><small>難しさ</small>${['やさしい','標準','難しい','最難'].map((n,j)=>`<button data-a="ngd:${j-1}" class="${NG.diff===j-1?'on':''}">${n}</button>`).join('')}</div><div class="opt"><small>自動化して始める</small>${['res','foc','con'].map(k=>`<button data-a="nga:${k}" class="${NG.auto[k]?'on':''}" data-t="${esc(AUTO[k][2]+'\nゲーム中いつでも切り替えられます')}">${ic({res:'res',foc:'focus',con:'con'}[k])}${AUTO[k][0]}</button>`).join('')}</div>`}<div class="opt">${B(ic('cog')+(NG.more?'詳しい設定を閉じる':'詳しい設定'),'ngo',{c:NG.more?'on':'',t:'天候と、列強ごとの強さ'})}</div>${NG.more?`<div class="opt"><small>天候</small><button data-a="ngw" class="${NG.wx===0?'':'on'}" data-t="雨・泥濘・雪が攻撃と移動に響きます">${ic('x_Snowflake')}${NG.wx===0?'なし':'あり'}</button></div>${strRow()}`:''}<div class="tgo">${B(ic('eye')+(NG.ob?'観戦を始める':'観戦する'),'obs',{c:NG.ob?'pri':'',t:'どの国も操作せず、AI同士の歴史を眺めます。選んだ国から映し始め、途中で自由に切り替えられます'})}${NG.ob?'':B(ic('exec')+'この国で始める','start',{c:'pri'})}</div><p id="tmsg"></p></footer></div>`;$('others').scrollTop=st;cqRun();titleMap(i)}
 // 選んだ国の領土を示す小さな地図
 let TMB=null;
 function titleMap(i){
- const q=$('tmap');if(!q)return;const w=q.width,h=q.height,x=q.getContext('2d'),S=[],bs=C(i).ex?null:new Set(birthL(C(i).tag)),so=s=>bs&&bs.has(s)?i:G.so[s];for(let s=1;s<=M.SN;s++)if(so(s)===i)S.push(s);let H=S.filter(s=>isCore(s,i));if(!H.length)H=S;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const s of H){const g=GEO.sb[s];a=Math.min(a,g[0]);b=Math.min(b,g[1]);c=Math.max(c,g[2]);d=Math.max(d,g[3])}
+ const q=$('tmap');if(!q)return;const w=q.width,h=q.height,x=q.getContext('2d'),S=[];for(let s=1;s<=M.SN;s++)if(G.so[s]===i)S.push(s);let H=S.filter(s=>isCore(s,i));if(!H.length)H=S;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const s of H){const g=GEO.sb[s];a=Math.min(a,g[0]);b=Math.min(b,g[1]);c=Math.max(c,g[2]);d=Math.max(d,g[3])}
  const k=clamp(Math.min(w*.5/(c-a),h*.72/(d-b)),w/M.W,1.6),cx0=clamp((a+c)/2+w*.16/k,w/2/k,M.W-w/2/k),cy0=clamp((b+d)/2,h/2/k,M.H-h/2/k);x.setTransform(1,0,0,1,0,0);x.fillStyle='#1b2b35';x.fillRect(0,0,w,h);x.setTransform(k,0,0,k,w/2-cx0*k,h/2-cy0*k);
  const X0=cx0-w/2/k,X1=cx0+w/2/k,Y0=cy0-h/2/k,Y1=cy0+h/2/k,vis=g=>g[2]>=X0&&g[0]<=X1&&g[3]>=Y0&&g[1]<=Y1,f=hex(C(i).col);x.lineJoin='round';
- for(let s=1;s<=M.SN;s++){if(!vis(GEO.sb[s]))continue;const o=so(s),m=o===i,p=GEO.spath(s,1);x.fillStyle=x.strokeStyle=m?rgb(mix(f,[255,240,200],.12)):o&&lordOf(o)===i?rgb(mix(f,[70,74,68],.45)):o?rgb(mix(hex(C(o).col),[62,66,60],.78)):'#4a4d48';x.lineWidth=.7/k;x.fill(p,'evenodd');x.stroke(p)}
+ for(let s=1;s<=M.SN;s++){if(!vis(GEO.sb[s]))continue;const o=G.so[s],m=o===i,p=GEO.spath(s,1);x.fillStyle=x.strokeStyle=m?rgb(mix(f,[255,240,200],.12)):o&&lordOf(o)===i?rgb(mix(f,[70,74,68],.45)):o?rgb(mix(hex(C(o).col),[62,66,60],.78)):'#4a4d48';x.lineWidth=.7/k;x.fill(p,'evenodd');x.stroke(p)}
  if(reliefOK){x.save();x.globalCompositeOperation='multiply';x.globalAlpha=.6;const r=relief.width/M.W;x.drawImage(relief,X0*r,Y0*r,(X1-X0)*r,(Y1-Y0)*r,X0,Y0,X1-X0,Y1-Y0);x.restore()}
- const E=[],N=[];for(const z of M.arcs){if(z.l<1||z.r<1||z.l>M.P||z.r>M.P||!vis(z.b))continue;const u=so(M.ps[z.l]),v=so(M.ps[z.r]);if(u===v)continue;(u===i||v===i?E:N).push(z)}x.strokeStyle='rgba(10,12,10,.6)';x.lineWidth=1/k;strokeArcs(x,N,1);x.strokeStyle='rgba(255,226,150,.28)';x.lineWidth=7/k;strokeArcs(x,E,1);x.strokeStyle='#ffe3a0';x.lineWidth=1.8/k;strokeArcs(x,E,1);
- const p=bs?S.length&&M.S_[S.reduce((a,b)=>M.S_[b].vp>M.S_[a].vp?b:a)].main:C(i).capp;if(p){x.setTransform(1,0,0,1,0,0);const u=(M.px[p]-cx0)*k+w/2,v=(M.py[p]-cy0)*k+h/2;drawIc(x,'star',u,v,22,'#fff0b8','rgba(0,0,0,.7)')}}
+ const E=[],N=[];for(const z of M.arcs){if(z.l<1||z.r<1||z.l>M.P||z.r>M.P||!vis(z.b))continue;const u=G.so[M.ps[z.l]],v=G.so[M.ps[z.r]];if(u===v)continue;(u===i||v===i?E:N).push(z)}x.strokeStyle='rgba(10,12,10,.6)';x.lineWidth=1/k;strokeArcs(x,N,1);x.strokeStyle='rgba(255,226,150,.28)';x.lineWidth=7/k;strokeArcs(x,E,1);x.strokeStyle='#ffe3a0';x.lineWidth=1.8/k;strokeArcs(x,E,1);
+ const p=C(i).capp;if(p){x.setTransform(1,0,0,1,0,0);const u=(M.px[p]-cx0)*k+w/2,v=(M.py[p]-cy0)*k+h/2;drawIc(x,'star',u,v,22,'#fff0b8','rgba(0,0,0,.7)')}}
 // ---- ゲーム中のメニュー
 UI.menu=function(){this.big='menu';this.run=false;const c=me();
  this.show(`<div class="gm"><aside><div class="gmn">${flag(c.i,'huge')}<b>${c.name}</b><span>${dstr(G.h)}</span></div>${mBtn('hide','exec','続ける','ゲームに戻ります',{c:'pri'})}${mBtn('cfg','cog','設定','速さ、画面、知らせ、キー、音')}${G.obs?'':MPL.on?mBtn('mproom','x_Handshake','部屋','招待URL、参加者、部屋を出る'):mBtn('mpinv','x_Handshake','友だちを招く','この戦役を部屋にして、招待URLを作ります')}${mBtn('help','help','遊び方','操作と仕組みの説明')}${mBtn('logs','hist','出来事の記録','これまでに起きたこと')}${mBtn('credits','info','制作情報','素材とライセンス')}${mBtn('title','exit','タイトルへ戻る','保存していない進みは失われます')}</aside><div class="menu"><button data-a="hide" class="x" aria-label="閉じる">${ic('close')}</button>
@@ -11460,7 +11439,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='8afc91f0c0',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='ea48116e78',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
@@ -11529,7 +11508,7 @@ Object.assign(MPL,{
  // 名前とアイコンを変える
  prof(p,n,c){n=mpClean(n)||p.n;c=mpIc(c);if(n===p.n&&c===p.ic)return;const o=p.n;p.n=n;p.ic=c;if(this.on&&p.i&&G.mp[p.i]){G.mp[p.i].n=n;G.mp[p.i].ic=c}this.keep();if(o!==n)this.say(o+'が名前を'+n+'に変えました');this.meta()},
  // ------------------------------------------------ 席
- pick(p,g){if(g&&(!canStart(g)||this.P.some(q=>q!==p&&q.tag===g)))return this.meta();p.tag=g;this.meta()},
+ pick(p,g){if(g&&(!TI[g]||!T(g).ex||this.P.some(q=>q!==p&&q.tag===g)))return this.meta();p.tag=g;this.meta()},
  // 国を人の操作に切り替える
  seat(i,p){const c=C(i);G.mp[i]={n:p.n,ic:p.ic,ev:[],off:[],auto:{}};c.arms=[];for(const d of divs(i))d.a=0;playerSetup(c);p.i=i;p.tag=c.tag;nstamp(i)},
  free(i){return C(i)&&C(i).ex&&!C(i).cap&&i!==G.me&&!(G.mp&&G.mp[i])},
@@ -11538,7 +11517,7 @@ Object.assign(MPL,{
   this.keep();this.say(p.n+'が'+nm(i)+'を受け持ちます');this.meta();if(p.s)this.world(p.s)},
  kick(s){const p=mpP(s);if(!p||!s)return;this.ban.add(this.K[s]);this.to(s,{t:'no',m:'部屋主により退室しました'});const l=this.L.get(s);if(l){l.old=1;setTimeout(()=>l.close(),900)}this.L.delete(s);this.fx.delete(s);if(p.i&&this.on)this.unseat(p.i);this.P.splice(this.P.indexOf(p),1);delete this.K[s];this.keep();this.say(p.n+'を退室させました');this.meta()},
  unseat(i){if(!G.mp||!G.mp[i])return;delete G.mp[i];const c=C(i);if(!c.ex)return;c.arms=[];for(const d of divs(i))d.a=0;aiSetup(c)},
- async start(){const o=this.cfg,t=this.P[0].tag;if(!t)return;const e=$('title');e.innerHTML='<div class="tload">世界を準備しています…</div>';await new Promise(r=>setTimeout(r,40));newGame(t,{born:this.P.map(p=>p.tag).filter(Boolean),...(o.sc?{sc:o.sc}:{}),hist:!!o.hist,diff:o.diff,wx:o.wx});G.id0=Date.now();G.auto={};G.mp={};G.mpm={n:this.P[0].n,ic:this.P[0].ic};this.on=1;this.st='play';this.run=0;this.P[0].i=G.me;for(const p of this.P)if(p.s){const i=TI[p.tag];if(p.tag&&C(i).ex&&!G.mp[i]&&i!==G.me)this.seat(i,p);else{p.i=0;p.tag=''}if(p.i&&!p.on)G.mp[p.i].ai=1}
+ async start(){const o=this.cfg,t=this.P[0].tag;if(!t)return;const e=$('title');e.innerHTML='<div class="tload">世界を準備しています…</div>';await new Promise(r=>setTimeout(r,40));newGame(t,{pl:this.P.map(p=>p.tag).filter(Boolean),...(o.sc?{sc:o.sc}:{}),hist:!!o.hist,diff:o.diff,wx:o.wx});G.id0=Date.now();G.auto={};G.mp={};G.mpm={n:this.P[0].n,ic:this.P[0].ic};this.on=1;this.st='play';this.run=0;this.P[0].i=G.me;for(const p of this.P)if(p.s){const i=TI[p.tag];if(p.tag&&C(i).ex&&!G.mp[i]&&i!==G.me)this.seat(i,p);else{p.i=0;p.tag=''}if(p.i&&!p.on)G.mp[p.i].ai=1}
   this.keep();enter();this.base();for(const p of this.P)if(p.s&&p.on&&p.i)this.world(p.s);this.say('戦役が始まりました。Space で時間が進みます');this.meta()},
 
  // ------------------------------------------------ 部屋主：世界を進め、差分を配る
@@ -11661,11 +11640,11 @@ addEventListener('beforeunload',e=>{if(MPL.on&&(MPL.cl||MPL.L.size)){e.preventDe
 
 // ---------------------------------------------------------------- 画面
 function mpPre(){newGame('GER',{seed:1,...(MPL.cfg.sc?{sc:MPL.cfg.sc}:{})});GEO.lab=null}
-const mpAvail=()=>{const R=[];for(let i=1;i<NC;i++){const c=C(i);if(c.ex&&!c.cap&&!(MPL.on&&!MPL.free(i)))R.push([i,c.tag,c.name,c.flag||COUNTRY[c.tag][9],isMajor(i)?1:0])}R.sort((a,b)=>b[4]-a[4]);if(!MPL.on)for(const[o,l]of bornBy())for(const t of l)R.push([TI[t],t,T(t).name,T(t).flag||COUNTRY[t][9],0,C(o).name]);return R};
+const mpAvail=()=>{const R=[];for(let i=1;i<NC;i++){const c=C(i);if(c.ex&&!c.cap&&!(MPL.on&&!MPL.free(i)))R.push([i,c.tag,c.name,c.flag||COUNTRY[c.tag][9],isMajor(i)?1:0])}return R.sort((a,b)=>b[4]-a[4])};
 const mpFlag=F=>G?flagH(F):'';
 const mpShare=()=>{const u=MPL.url(),w=/^https?:/.test(u);return`<div class="mpurl"><h3>${w?'招待URL':'招待コード'}</h3><div><input id="mpu" readonly value="${esc(u)}" aria-label="招待URL">${B('コピー','mpcopy',{c:'pri'})}</div><small>${w?'このURLを開いた人だけが入れます。部屋の一覧には載りません。':'ファイルで開いているため、URLの代わりにこのコードを渡します。相手も同じゲームを開き、「マルチ」の画面に貼り付けます。'}人前に出さないでください。</small>${MPL.sigok===1?'<small class="ok">招待を受け付けています</small>':MPL.sigok===-1?'<small class="bad">同じ招待URLの部屋が、ほかの画面で開いています</small>':'<small class="bad">招待の受付につないでいます…</small>'}</div>`};
 const mpRow=p=>`<li class="${p.on?'':'off'}">${mpAv(p.ic)}${p.i&&MPL.on?flag(p.i):p.tag&&G&&T(p.tag)?flag(TI[p.tag]):'<i class="nofl"></i>'}<span><b>${esc(p.n)}</b><small>${p.i&&MPL.on?nm(p.i):p.tag&&G&&T(p.tag)?T(p.tag).name:'国を選んでいます'}${p.h?'　部屋主':''}</small></span><em>${p.h?'':p.on?p.ms+' ms':'切断'}</em>${p.s===MPL.s?B('変更','mpprof',{t:'名前とアイコンを変える'}):''}${MPL.host&&p.s?B('退室','mpkick:'+p.s):''}</li>`;
-const mpPick=(L,mine)=>{const tk=Object.fromEntries(MPL.P.filter(p=>p.tag).map(p=>[p.tag,p.n]));const b=x=>{const t=tk[x[1]],m=mine===x[1];return`<button data-a="mppick:${x[1]}:${x[0]}" class="${m?'on':''}" ${t&&!m?'disabled':''}>${mpFlag(x[3])}<span>${esc(x[2])}${t&&!m?`<small>${esc(t)}</small>`:''}</span></button>`};const N=L.filter(x=>x[5]),O=[...new Set(N.map(x=>x[5]))];return`${N.length?cqBox('mpq'):''}<div class="mpk"><div class="mj cg">${L.filter(x=>x[4]).map(b).join('')}</div><div class="ot cg">${L.filter(x=>!x[4]&&!x[5]).map(b).join('')}</div>${N.length?`<h4 class="cgh">独立して始める国</h4>${O.map(o=>`<div class="ot cg" data-n="${esc(o)}"><h5>${esc(o)}から</h5>${N.filter(x=>x[5]===o).map(b).join('')}</div>`).join('')}<p class="cno mut" hidden>見つかりません</p>`:''}</div>`};
+const mpPick=(L,mine)=>{const tk=Object.fromEntries(MPL.P.filter(p=>p.tag).map(p=>[p.tag,p.n]));const b=x=>{const t=tk[x[1]],m=mine===x[1];return`<button data-a="mppick:${x[1]}:${x[0]}" class="${m?'on':''}" ${t&&!m?'disabled':''}>${mpFlag(x[3])}<span>${esc(x[2])}${t&&!m?`<small>${esc(t)}</small>`:''}</span></button>`};return`${MPL.on?'':cqBox('mpq')}<div class="mpk"><div class="mj cg">${L.filter(x=>x[4]).map(b).join('')}</div><div class="ot cg">${L.filter(x=>!x[4]).map(b).join('')}</div><p class="cno mut" hidden>見つかりません</p></div>`};
 MPL.view=function(){document.body.classList.add('title');document.body.classList.remove('peace');$('modal').hidden=true;UI.big=null;const e=$('title');e.hidden=false;e.className='mp';if(!G)newGame('GER',{seed:1});let h='';const er=this.err?`<p class="mper">${esc(this.err)}</p>`:'';
  const nmf=mpProf();
  if(this.busy)h=`<div class="mpw"><i class="mpsp"></i><p>${esc(this.busy)}</p>${B('やめる','mpquit')}</div>`;
