@@ -5636,8 +5636,8 @@ function armyBrain(c,a){
  if(mine&&war&&a.sp){const SP=spSet(a),In=F.filter(f=>SP.has(f));if(In.length){// 根元へ陸で行けない師団は数えない
  const RD=field(In,p=>passOk(c.i,G.pc[p]));let need=Math.round(Math.min(L.length*.7,Math.max(3,In.length*3)))-sum(In.map(f=>cnt.get(f)))-pool.length;const q=L.filter(d=>!pool.includes(d)&&!atk.includes(d)&&!d.bt&&!d.path.length&&!SP.has(dest(d))&&RD[d.p]>=0).sort((x,y)=>Math.min(...In.map(f=>M.pd(x.p,f)))-Math.min(...In.map(f=>M.pd(y.p,f))));for(const d of q){if(need--<=0)break;const t=dest(d);cnt.set(t,Math.max(0,(cnt.get(t)||0)-1));d._sp=1;pool.push(d)}}}
  for(const d of L){if(pool.includes(d)||atk.includes(d)||d.bt)continue;const t=dest(d),n=cnt.get(t);if(n>1&&n>Math.ceil(wt.get(t)*per)+1){pool.push(d);cnt.set(t,n-1)}}
- // 人の軍は、込み合う地から一つずつ、誰も守っていない地へ回す。重なった前線ではすべての地へ、そうでなければ敵が目の前にいる地へ
- const gap=new Set();const foeAt=f=>{for(let i=M.ao[f];i<M.ao[f+1];i++)if(hostile(c.i,G.pc[M.at[i]])&&foePow(c.i,M.at[i]))return true;return false};if((OT.size||mine&&war)&&!a.sp&&!GF){const tot=f=>cnt.get(f)+(OT.get(f)||0);for(const f of F)if(!tot(f)&&(OT.size||foeAt(f)))gap.add(f);let k=gap.size-pool.length;const q=L.filter(d=>!pool.includes(d)&&!atk.includes(d)&&!d.bt&&!d.path.length&&fs.has(d.p));while(k-->0){let b=null,m=1;for(const d of q){const n=tot(d.p);if(n>m){m=n;b=d}}if(!b)break;q.splice(q.indexOf(b),1);cnt.set(b.p,cnt.get(b.p)-1);pool.push(b)}}
+ // 人の軍と、1910年の開始のAIの軍は、込み合う地から一つずつ、誰も守っていない地へ回す。重なった前線ではすべての地へ、そうでなければ敵が目の前にいる地へ
+ const gap=new Set();const foeAt=f=>{for(let i=M.ao[f];i<M.ao[f+1];i++)if(hostile(c.i,G.pc[M.at[i]])&&(mine||!isP(G.pc[M.at[i]]))&&foePow(c.i,M.at[i]))return true;return false};if((OT.size||war&&(mine||!G.sc))&&!a.sp&&!GF){const tot=f=>cnt.get(f)+(OT.get(f)||0);for(const f of F)if(!tot(f)&&(OT.size||foeAt(f)))gap.add(f);let k=gap.size-pool.length;const q=L.filter(d=>!pool.includes(d)&&!atk.includes(d)&&!d.bt&&!d.path.length&&fs.has(d.p));while(k-->0){let b=null,m=1;for(const d of q){const n=tot(d.p);if(n>m){m=n;b=d}}if(!b)break;q.splice(q.indexOf(b),1);cnt.set(b.p,cnt.get(b.p)-1);pool.push(b)}}
  const SPF=mine&&war&&a.sp?spSet(a):null,SW=!mine&&war&&modern()&&a.ex?schwer(c,a,F,L,fs):0;if(SW)for(const d of L)if(dstat(d).tk&&!pool.includes(d)&&!atk.includes(d)&&!d.bt&&!d.path.length&&M.pd(d.p,SW)>140&&(cnt.get(d.p)||0)>1){pool.push(d);cnt.set(d.p,cnt.get(d.p)-1)}for(const d of pool.slice(0,40)){let b=0,bs=1e9;for(const f of F){if(d._sp&&SPF&&!SPF.has(f))continue;const s=(cnt.get(f)+.5)/(wt.get(f)*per+.01)+M.pd(d.p,f)/350+(okComp(d.o,d.p,f)?0:4)+(SW&&dstat(d).tk?M.pd(f,SW)/70:0)+(gap.size&&!gap.has(f)?6:0);if(s<bs){bs=s;b=f}}delete d._sp;if(b){gap.delete(b);cnt.set(b,cnt.get(b)+1);if(b!==dest(d)||d.path.length)orderMove(d,b,{ai:1});}}
  if(!war)return;
  if(mop)mopUp(c,a,L);
@@ -12146,7 +12146,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='a42bd87107',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='b0fed42747',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
