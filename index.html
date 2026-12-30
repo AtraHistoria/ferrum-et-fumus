@@ -354,7 +354,7 @@ body.lite *,body.lite *:before,body.lite *:after{animation:none!important;transi
 .ailm{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:6px 14px;font-size:13px;color:#b9b49f;border-top:1px solid #ffffff14}.ailm b{color:#ecd08a;font-weight:700}.ailm b.dn{color:#f08a70}
 
 /* 相手国からの提案 */
-#modal.prm{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);height:auto;max-height:90vh}.prp{padding:16px 20px}.prh{display:flex;gap:16px;align-items:center}.prh b,.prh small{display:block}.prh>div>b{font:700 20px "Yu Mincho",serif}.prh small{margin-top:4px;color:#cfc9b4;font-size:13px}.prp blockquote{margin:16px 0 8px;font:700 19px/1.6 "Yu Mincho",serif;color:#ffe3a0}.prp>p{margin:0 0 14px;line-height:1.75}.pre{padding:10px 14px;background:#222825;border:1px solid var(--ln);line-height:1.65}.pre small{display:block;color:var(--gold);font-weight:700}.prh small b{display:inline}.aibs{display:flex;flex-direction:column;gap:6px;flex:none}.aibs button{justify-content:center}.opts.prb{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding:0 20px 18px}.prb button{flex:1 1 auto;white-space:nowrap}
+#modal.prm{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);height:auto;max-height:90vh}.prp{padding:16px 20px}.prh{display:flex;gap:16px;align-items:center}.prh b,.prh small{display:block}.prh>div>b{font:700 20px "Yu Mincho",serif}.prh small{margin-top:4px;color:#cfc9b4;font-size:13px}.prv{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding:7px 12px;background:#1b2120;border-left:3px solid var(--gold);font-size:14px}.prp blockquote{margin:16px 0 8px;font:700 19px/1.6 "Yu Mincho",serif;color:#ffe3a0}.prp>p{margin:0 0 14px;line-height:1.75}.pre{padding:10px 14px;background:#222825;border:1px solid var(--ln);line-height:1.65}.pre small{display:block;color:var(--gold);font-weight:700}.prh small b{display:inline}.aibs{display:flex;flex-direction:column;gap:6px;flex:none}.aibs button{justify-content:center}.opts.prb{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding:0 20px 18px}.prb button{flex:1 1 auto;white-space:nowrap}
 /* AI外交の履歴とグループ */
 .aihb{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--ln);font-size:13px;color:#cfc9b4}.aihb span{flex:1}.aihb button{display:flex;align-items:center;gap:6px}.aim>.dt{align-self:center;margin:4px 0 0;font-size:12px;color:var(--mut)}.aim p>small{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:12px;color:var(--gold)}
 .hrl{padding:4px 16px 16px}.hrw{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}.hrw>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:9px 12px}.hrw i{display:flex;gap:3px;flex:none;font-style:normal}.hrw span{flex:1;min-width:0}.hrw b,.hrw span small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrw small{color:#b9b49f;font-size:12.5px;font-weight:400}.hrw>button>small{text-align:right;flex:none}.hrw em{margin-right:7px;padding:1px 6px;font-style:normal;font-size:11.5px;border:1px solid #a08a4c;color:#ecd08a}
@@ -6172,7 +6172,7 @@ function aiAir(c){
 // 史実の設定で AI どうしが呼びあうときは、史実の参戦日まで待つ国がある
 function joinCall(to,o){const f=o.f,w=G.war.find(w=>w.id===o.w);if(!w||C(to).cap||hostile(to,f))return 0;const opp=w.A.includes(f)?w.D:w.A,fc=facOf(to);if(opp.some(x=>lordOf(to)===x||fc&&fc.m.includes(x)))return 0;if(!friendly(to,f))return 0;return isP(f)&&!G.obs||!G.hist?1:0}
 function aiAnswer(to,o){if(['join','fac'].includes(o.k)&&lordOf(to))return o.k==='join'&&lordOf(to)===o.f;if(o.k==='ask'&&facOf(to)&&pupBar(facOf(to),o.f))return false;if(o.k==='call'&&joinCall(to,o))return true;if(wait36(C(to).tag,o))return false;
- const f=o.f,op=opin(to,f),c=C(to);const jd=!G.sc&&JOINDATE[c.tag]&&(JOINDATE[c.tag][C(f).tag]);
+ const f=o.f,op=opin(to,f)+(o.b||0),c=C(to);const jd=!G.sc&&JOINDATE[c.tag]&&(JOINDATE[c.tag][C(f).tag]);
  if(hist10()&&c.tag==='USA'&&!past([1917,4,6])&&(o.k==='call'||['join','ask','fac'].includes(o.k)&&(WW()||atWar(f))))return false;
   if(o.k==='call'){if(lordOf(to)===f)return true;const w=G.war.find(w=>w.id===o.w);if(!w)return false;if(G.hist&&w.ww&&c.tag==='ITA'&&!past([1915,5,23]))return false;const opp=w.A.includes(f)?w.D:w.A;if(opp.some(x=>friendly(to,x)&&facOf(to)&&facOf(x)===facOf(to)))return false;if(atWar(to)&&warsOf(to).some(x=>x.sm))return false;const fc=facOf(to);if(fc&&fc.m.includes(f))return true;if(guards(to,f)&&defIn(w,f)||lordOf(f)===to)return true;return op>60}
  if(o.k==='peace'){const w=G.war.find(w=>w.id===o.w);if(!w)return false;const my=surr(c),th=surr(C(f));const yrs=(G.h-w.h)/8766;return my>th+.05&&my>.1||wsup(c)<.2||yrs>2.5&&wsup(c)<.35&&Math.abs(my-th)<.15}
@@ -11496,6 +11496,71 @@ UI.wnFit=function(){const e=$('wnews');if(!e||!this.wn)return;if(WNM.pos){e.hidd
  if(!x0||x0<W/2-290*u){e.style.left='';e.style.width='';e.hidden=false;return}const w=W-x0-24;if(w<340*u){e.hidden=true;return}e.hidden=false;e.style.width=Math.min(560,w/u)+'px';e.style.left=(x0+(W-x0)/2)/u+'px'};
 {const sh=UI.wnShow,dr=UI.draw,hd=UI.hide;UI.wnShow=function(n){sh.call(this,n);this.wnFit()};UI.draw=function(...a){const r=dr.apply(this,a);if(this.wn)this.wnFit();return r};if(hd)UI.hide=function(...a){const r=hd.apply(this,a);if(this.wn)this.wnFit();return r}}
 
+// ==== outlook.js
+// AIの国が外交提案を出すかどうかに使う、体制と国家観の相性
+// 印：+国 親しむ　~国 警戒する　-国 憎む　@体制 好む　#体制 憎む　n1 中立を好む　n2 永世中立・固い中立　c 閉鎖的
+//     t 商売　s 技術　m 軍事　g 後ろ盾を探す　a 仲間を探す　p 争いを避ける約束を好む　i2 体制にこだわる　i0 体制にこだわらない
+// 並び：文字だけ＝いつでも。[体制, 何年から, 何年まで, 印]＝その体制と年のときだけ。文章の国家観（aiview.js）と同じ読み方をする
+const OUTL={
+GER:['m',['mon',0,9999,'+AUH ~FRA ~RUS ~ENG'],['dem',0,9999,'p t @dem ~FRA'],['nat',1919,9999,'i2 a #soc -FRA ~SOV ~POL +ITA'],['soc',0,9999,'i2 @soc +SOV']],
+AUH:['t',['mon',0,1919,'+GER -SER ~RUS ~ITA'],['dem',0,9999,'g t +GER'],['nat',1933,9999,'g ~GER +ITA']],
+FRA:['@dem',['*',0,1919,'-GER +RUS +ENG a'],['*',1919,1933,'~GER +POL +CZE +ROM +YUG +BEL a'],['*',1933,9999,'~GER +ENG +POL p']],
+ENG:['i0 t',['*',0,1919,'~GER +FRA +JAP +BEL +POR'],['*',1919,1933,'p +FRA'],['dem',1933,9999,'p +FRA ~SOV']],
+RUS:['',['mon',0,1919,'+SER +FRA +MNT +BUL ~AUH ~GER ~JAP -TUR'],['dem',0,9999,'g @dem +FRA +ENG'],['nat',0,9999,'i2 g #soc -SOV'],['mon',1919,9999,'i2 #soc -SOV']],
+SOV:['i2 @soc',['*',0,1922,'p ~ENG ~FRA ~JAP'],['*',1922,1933,'t p'],['*',1933,9999,'p ~GER ~JAP ~POL ~ENG +MON +CCP']],
+ITA:['',['*',0,1915,'a ~AUH'],['dem',1915,9999,'~AUH ~YUG'],['nat',0,9999,'a m #soc +GER ~FRA ~ENG ~YUG']],
+TUR:['i0',['mon',0,9999,'g s -RUS ~ITA ~GRE ~BUL +GER'],['nat',1919,9999,'n1 p t']],
+JAP:['m',['*',0,1922,'+ENG ~RUS ~SOV'],['*',1922,1932,'p t +ENG +USA'],['nat',1932,9999,'a i2 #soc -SOV ~USA ~ENG ~CHI +MAN']],
+USA:['t s @dem',['*',0,1917,'n1 +ENG +FRA'],['*',1917,1920,'+ENG +FRA'],['*',1920,1939,'n1 +ENG +FRA +CHI ~JAP']],
+CHI:['',['mon',0,9999,'s ~JAP ~RUS ~ENG'],['dem',0,9999,'g s ~JAP +USA'],['nat',0,9999,'g -JAP #soc +USA']],
+SER:['',['*',0,1919,'-AUH +RUS +MNT +FRA ~BUL g a']],
+YUG:['~ITA ~HUN ~BUL',['mon',1933,9999,'n1 t +FRA']],
+BUL:['~SER ~YUG ~GRE ~ROM',['mon',0,1915,'+RUS +GER'],['mon',1933,9999,'n1 +GER']],
+ROM:['+FRA ~HUN ~BUL',['mon',0,1916,'n1 +GER'],['*',1919,9999,'g ~SOV']],
+GRE:['t +ENG ~BUL',['*',0,1923,'-TUR'],['*',1933,9999,'~ITA +TUR g']],
+MNT:['+SER +RUS -AUH ~TUR'],ALB:['g ~SER ~GRE ~YUG',['mon',1920,9999,'~ITA']],
+BEL:['t',['*',0,1919,'n2 ~GER +ENG'],['*',1919,1933,'a +FRA +ENG ~GER'],['*',1933,9999,'n2 ~GER +FRA +ENG']],
+NET:['n2 t i0'],LUX:['n2 t ~GER'],
+SWE:['n2 t s @dem',['*',0,1919,'+GER ~RUS +FIN'],['*',1933,9999,'+FIN +NOR +DEN']],
+NOR:['n2 t +ENG',['*',0,1919,'~SWE']],DEN:['n2 t p +SWE',['*',0,1920,'~GER']],SWI:['n2 t s i0'],
+SPA:['n1',['mon',0,9999,'~USA ~ENG'],['dem',1931,9999,'g +FRA']],SPN:['i2 #soc n1 -SOV +GER +ITA'],
+POR:['+ENG n1',['mon',0,9999,'g'],['nat',1926,9999,'#soc +SPN']],
+POL:['~GER ~RUS -SOV +FRA g a'],CZE:['s ~HUN',['dem',0,9999,'g a @dem +FRA ~GER']],SVK:['~HUN +GER'],CRO:['-SER ~YUG +GER'],
+HUN:['-ROM -CZE ~YUG',['mon',0,9999,'a #soc +ITA +GER'],['soc',0,9999,'g i2 +SOV']],
+FIN:['~RUS -SOV +SWE +NOR +EST'],EST:['n1 p g ~SOV +FIN +LAT'],LAT:['n1 p t ~SOV ~GER +EST'],LIT:['n1 -POL ~GER p'],
+UKR:['g t -SOV ~RUS ~POL'],BLR:['g ~POL ~SOV'],GEO:['g ~RUS -SOV ~TUR'],ARM:['g -TUR'],AZR:['g t +TUR ~RUS -SOV'],
+IRE:['~ENG +USA',['*',1922,9999,'n2']],ICE:['n2 t p'],TIB:['c -CHI ~RAJ'],MON:['~CHI',['soc',0,9999,'i2 +SOV -JAP -MAN']],
+MAN:['+JAP -CHI #soc'],KOR:['-JAP g'],PER:['~RUS ~SOV ~ENG +GER g',['mon',1925,9999,'s ~ENG +GER']],
+AFG:['n1 c ~ENG ~RUS ~SOV p'],SIA:['i0 t p ~FRA'],ETH:['-ITA g',['*',1933,9999,'g a']],LIB:['+USA g'],
+MEX:['~USA',['nat',0,1911,'t +ENG'],['soc',1917,9999,'#nat']],BRA:['t +USA ~ARG',['nat',1930,9999,'i0 s +GER']],
+ARG:['n1 t ~USA +ENG ~BRA'],CHL:['t ~PRU ~BOL'],PRU:['-CHL'],BOL:['-CHL',['*',1932,9999,'-PAR']],COL:['t ~USA'],VEN:['t i0'],
+ECU:['~PRU g'],PAR:['',['*',1932,9999,'-BOL']],URU:['p t @dem'],CUB:['t ~USA'],HAI:['~USA ~DOM'],DOM:['~HAI +USA'],
+GUA:['+USA t'],HON:['+USA'],SAL:['#soc'],NIC:['~USA'],COS:['n1 p @dem'],PAN:['~USA t'],
+NEJ:['-HEJ +ENG c'],HEJ:['-NEJ +ENG g'],YEM:['c ~ENG'],IRQ:['~ENG t'],SYR:['-FRA g'],JOR:['+ENG g'],ISR:['g a +USA'],LEB:['n1 t p'],
+PAL:['-ISR g'],EGY:['~ENG'],NEP:['+ENG +RAJ c'],BHU:['c +RAJ'],PAK:['g ~RAJ +USA'],
+CAN:['+ENG +USA t'],AST:['+ENG +NZL ~JAP g'],NZL:['+ENG +AST'],SAF:['+ENG'],RAJ:['+ENG'],PHI:['+USA ~JAP g'],INS:['-NET g'],VIE:['-FRA ~CHI g'],
+MOR:['~FRA ~SPA +GER g'],CRE:['+GRE -TUR'],
+CCP:['i2 @soc',['soc',0,1949,'g -JAP +SOV'],['soc',1949,9999,'+SOV ~USA -JAP']],SXI:['i0 p ~JAP'],YUN:['i0 t +FRA'],GXC:['-JAP'],XSM:['i2 #soc -CCP'],
+XIN:['',['soc',0,9999,'+SOV g']],WJW:['+JAP #soc -CCP'],VIC:['-ENG ~GER #soc'],RSI:['+GER #soc i2'],DDR:['+SOV @soc i2'],
+PRK:['+SOV +CCP +CHI -USA -KOR @soc i2'],SVN:['+USA +FRA #soc g'],LAO:['n1 p'],KHM:['n1 p ~SIA ~VIE'],MEN:['+JAP -CHI'],
+FNG:['i0 ~JAP -ZHL m'],ZHL:['-FNG +ENG +USA'],GMJ:['i0 +SOV ~FNG'],MAK:['c -SOV -RUS'],FER:['+SOV -JAP t'],FRD:['+SOV @soc -GER']};
+// 体制どうしの相性。民主・君主・社会・国粋の順
+const IDK=['dem','mon','soc','nat'],IDM=[[12,0,-14,-14],[0,10,-24,2],[-14,-24,20,-28],[-12,2,-28,10]];
+// 取り決めの種類ごとの、体制と国家観の重さ。商いでは軽く、同盟では重い
+const OLW={nap:[.5,.6],rel:[.8,1],trd:[.4,.7],mis:[1,1],sci:[.8,.8],guar:[.7,.8],aid:[.8,.8],gft:[1,1],acc:[1,1],pas:[1.1,1.1],fac:[1.6,1.4],join:[1.6,1.4],ask:[1.6,1.4]};
+// 好みの印が、どの提案を出しやすくするか
+const OLT={t:{trd:12},s:{sci:12},m:{mis:12},g:{guar:14,ask:10,aid:6},a:{fac:12,join:12,ask:12},p:{nap:14,rel:6}};
+// いまの体制と年で効く印
+function outMarks(c){const y=yearF(),S=new Set();for(const x of OUTL[c.tag]||(isChn(c.i)?['i0 ~JAP']:['g']))if(typeof x==='string')x.split(' ').forEach(k=>k&&S.add(k));else if(y>=x[1]&&y<x[2]&&(x[0]==='*'||x[0]===c.ideo))x[3].split(' ').forEach(k=>S.add(k));return S}
+// j が i へ種類 k の提案を出すときの相性。{d:体制, v:国家観, no:出さない理由, w:理由の文}
+function outlook(j,i,k){const a=C(j),b=C(i),S=outMarks(a),W=OLW[k]||[0,0],R={d:0,v:0,no:'',w:''};if(k==='peace')return R;const same=a.ideo===b.ideo,I=IDEO[b.ideo][0],q=S.has('+'+b.tag),h=S.has('-'+b.tag),z=S.has('~'+b.tag);
+ const big=['fac','join','ask'].includes(k),foe=(DIP.enemies[j]||[]).some(x=>hostile(i,x));
+ let d=IDM[IDK.indexOf(a.ideo)][IDK.indexOf(b.ideo)];if(S.has('@'+b.ideo))d+=8;if(S.has('#'+b.ideo))d-=16;d*=S.has('i2')?1.4:S.has('i0')?.4:1;if(d<0&&foe)d*=.4;// 共通の敵がいれば、体制の違いには目をつぶる
+ let v=q?16:h?-34:z?-14:0;if(k==='nap'&&z)v=6;if(k==='guar'&&z)v=-24;R.d=Math.round(d*W[0]);v*=W[1];for(const m in OLT)if(S.has(m)&&OLT[m][k])v+=OLT[m][k];if(S.has('n2')&&['trd','rel','nap'].includes(k))v+=6;R.v=Math.round(v);
+ // 国家観から見て、そもそも出さない提案。戦争に巻きこまれた国は、中立にこだわらない
+ const n=S.has('n2')?2:S.has('n1')?1:0;if(!atWar(j)&&!facOf(j)&&(n===2&&(big||['acc','pas','gft','mis'].includes(k))||n===1&&(big||k==='pas')))R.no='中立を守る国です';else if(S.has('c')&&['mis','sci','acc','pas','fac','join'].includes(k))R.no='外国を国内に入れたがらない国です';else if(h&&!foe&&k!=='nap')R.no='歴史的に対立しています';else if(S.has('#'+b.ideo)&&!foe&&(big||['guar','aid','gft','pas','mis'].includes(k)))R.no=I+'の国とは手を結びません';
+ R.w=q?'昔から貴国に親しみを持つ国です。':foe&&IDM[IDK.indexOf(a.ideo)][IDK.indexOf(b.ideo)]<0?'体制は違っても、同じ敵と戦う仲だと考えています。':z&&k==='nap'?'貴国を警戒しているからこそ、約束で縛っておきたいという思いがあります。':same&&R.d>3?'同じ'+I+'の国として、貴国を信頼しています。':S.has('t')&&k==='trd'?'商いを国の柱とする国です。':n&&k==='nap'?'中立を守ることを国の方針としています。':S.has('g')&&['guar','ask'].includes(k)?'独りで国を守りきれず、後ろ盾を探しています。':R.d<-3?'体制の違いには、あえて触れていません。':'';return R}
+
 // ==== propose.js
 // 相手国からの外交提案。AI外交を使わなくても届く。人が動かす国だけが受け取り、AIどうしの歴史には触れない
 // 記録は G.prp[国] = {h:最後に届いた時刻, c:{相手と種類:時刻}, l:[あとで返事する提案]}
@@ -11503,24 +11568,26 @@ const PRGAP={few:75,std:40,many:20};
 // 提案の種類。[題, 相手が言うこと, 受けるとどうなるか, 出やすさ, i へ j が出せるか（出せるなら、理由の文か提案の中身を返す）]
 const prBig=(a,b)=>powOf(a)>powOf(b)*2.5;
 const prFoe=(i,j)=>(DIP.enemies[j]||[]).find(x=>!C(x).cap&&!hostile(i,x)&&G._fr&&G._fr[i].has(x)&&!friendly(i,x));
+// 提案の判定では、感情に体制と国家観の相性を足す。相性のよい国は冷えた仲でも声をかけ、悪い国は仲がよくなるまで動かない
+let PRB=0;const prOp=(j,i)=>opin(j,i)+PRB;
 const PROP={
- nap:['不可侵条約の提案','互いに攻めないと約束したい。','二年間、両国は互いに攻撃できません。',3,(i,j)=>!DIPLO.nap[2](j,i)&&!friend(i,j)&&(G._fr&&G._fr[i].has(j)||isMajor(j))&&!(G.hist&&isMajor(i)&&isMajor(j))&&!prOpp(i,j)&&opin(j,i)>10&&aiAnswer(j,{k:'nap',f:i})&&(G._fr&&G._fr[i].has(j)?'国境を接する両国の間に、争いの種を残したくないと考えています。':'貴国と敵対する気はないと、形にして示したいと考えています。')],
- rel:['友好使節の派遣','使節を迎え、親交を深めてほしい。','両国の感情がどちらも 8 上がります。',3,(i,j)=>!prOpp(i,j)&&opin(j,i)>-20&&(G.op[opk(j,i)]||0)<50&&(isMajor(j)||G._fr&&G._fr[i].has(j)||opin(j,i)>15)&&(opin(j,i)<5?'冷えた関係を改めたいと考えています。':'両国の良い関係を、さらに確かなものにしたいと考えています。')],
- trd:['通商協定の提案','関税を下げ、商いを盛んにしたい。','両国の政治力が 20 増え、感情がどちらも 5 上がります。',3,(i,j)=>!prOpp(i,j)&&opin(j,i)>0&&!lordOf(j)&&!atWar(j)&&(isMajor(j)||isMajor(i)||G._fr&&G._fr[i].has(j))&&'両国の商人が、かねてから望んでいた取り決めです。'],
- mis:['軍事視察団の交換','互いの軍を見学し、学び合いたい。','両国の陸軍経験が 10 増え、感情がどちらも 3 上がります。',2.5,(i,j)=>!prOpp(i,j)&&opin(j,i)>8&&!lordOf(j)&&!atWar(i)&&!atWar(j)&&divs(j).length>=8&&'貴国の軍の訓練に、関心を寄せています。'],
- sci:['技術交流の提案','技師と学者を行き来させたい。','両国の、いま進めている研究が一割進みます。',2.5,(i,j)=>!prOpp(i,j)&&opin(j,i)>12&&!lordOf(j)&&C(i).res.some(Boolean)&&(isMajor(j)||isMajor(i))&&C(j).n.civ>=5&&'新しい技術を、共に育てたいと考えています。'],
- guar:['独立保証の求め','我が国の独立を保証してほしい。','相手が攻められたとき、我が国に参戦の機会が生まれます。相手の感情が 20 上がります。',3,(i,j)=>{if(isMajor(j)||!prBig(i,j)||friendly(i,j)||prOpp(i,j)||DIPLO.guar[2](i,j)||opin(j,i)<5)return'';const g=G.wg.find(x=>x.to===j&&x.by!==i);if(g)return nm(g.by)+'が我が国への戦争を準備しています。どうか後ろ盾になってほしい、と訴えています。';if(G.ten<12)return'';const x=[...(G._fr&&G._fr[j]||[]).keys()].find(x=>x!==i&&prBig(x,j)&&wantStates(x,j).length&&C(x).ex);return x?nm(x)+'に土地を狙われていると恐れています。':''}],
- aid:['小銃の供与の求め','戦いを続けるための小銃がほしい。','',4,(i,j)=>{const w=warsOf(j).find(w=>!w.A.includes(i)&&!w.D.includes(i));if(!w||prOpp(i,j)||opin(j,i)<5||C(i).eq.inf<8000||C(j).eq.inf>C(i).eq.inf*.5)return'';const n=Math.floor(Math.min(C(i).eq.inf*.06,4000)/100)*100;return{n,why:w.n+'で装備が足りなくなっています。'}}],
- gft:['小銃の供与の申し出','貴国の戦いを助けるため、小銃を送りたい。','',4,(i,j)=>{if(!warsOf(i).length||hostile(i,j)||prOpp(i,j)||opin(j,i)<30||lordOf(j)===i||C(j).eq.inf<9000||atWar(j)&&!isMajor(j))return'';const n=Math.floor(Math.min(C(j).eq.inf*.06,3000)/100)*100;return{n,why:'貴国の勝利を望んでいます。見返りは求めません。'}}],
- acc:['軍事通行権の要求','貴国の領内を、我が軍が通ることを認めてほしい。','相手の軍が我が国の領内を通れるようになります。相手の敵国との関係は悪くなります。',2,(i,j)=>{if(passOk(j,i)||hostile(i,j)||prOpp(i,j)||opin(j,i)<0||G.hist&&SMALLN.includes(TL[i-1]))return'';const x=prFoe(i,j);return x&&!friend(i,j)?nm(x)+'と戦うために、道が要ると述べています。':''}],
- pas:['通行の許可の申し出','貴国の軍が、我が国の領内を通ることを認めよう。','我が軍が相手の領内を通れるようになります。',2,(i,j)=>warsOf(i).length&&!passOk(i,j)&&!hostile(i,j)&&!prOpp(i,j)&&opin(j,i)>35&&!lordOf(j)&&!(G.hist&&SMALLN.includes(TL[j-1]))&&(DIP.enemies[i]||[]).some(x=>G._fr&&G._fr[j].has(x)&&!friendly(j,x))&&'貴国の戦いに心を寄せています。'],
- fac:['同盟の提案','新しい陣営を、共に作りたい。','相手を盟主とする新しい陣営ができ、我が国はその一員になります。',2,(i,j)=>!DIPLO.fac[2](j,i)&&!lordOf(i)&&!atWar(j)&&!prOpp(i,j)&&aiAnswer(j,{k:'fac',f:i})&&'いまの世界で、独りで立つのは危ういと考えています。'],
- join:['陣営への招待','我が陣営に加わってほしい。','我が国が相手の陣営に入ります。陣営が戦争中なら、参戦を求められます。',2,(i,j)=>!DIPLO.invite[2](j,i)&&!lordOf(i)&&aiAnswer(j,{k:'ask',f:i})&&'貴国を、信頼できる仲間と見ています。'],
- ask:['加盟の申請','貴国の陣営に加わりたい。','相手が我が国の陣営に入ります。',3,(i,j)=>{const f=facOf(i);return f&&f.l===i&&!lordOf(j)&&!DIPLO.ask[2](j,i)&&!DIPLO.invite[2](i,j)&&aiAnswer(j,{k:'join',f:i})&&'貴国の陣営に、自国の安全を託したいと考えています。'}],
+ nap:['不可侵条約の提案','互いに攻めないと約束したい。','二年間、両国は互いに攻撃できません。',3,(i,j)=>!DIPLO.nap[2](j,i)&&!friend(i,j)&&(G._fr&&G._fr[i].has(j)||isMajor(j))&&!(G.hist&&isMajor(i)&&isMajor(j))&&!prOpp(i,j)&&prOp(j,i)>10&&aiAnswer(j,{k:'nap',f:i,b:PRB})&&(G._fr&&G._fr[i].has(j)?'国境を接する両国の間に、争いの種を残したくないと考えています。':'貴国と敵対する気はないと、形にして示したいと考えています。')],
+ rel:['友好使節の派遣','使節を迎え、親交を深めてほしい。','両国の感情がどちらも 8 上がります。',3,(i,j)=>!prOpp(i,j)&&prOp(j,i)>-20&&(G.op[opk(j,i)]||0)<50&&(isMajor(j)||G._fr&&G._fr[i].has(j)||prOp(j,i)>15)&&(prOp(j,i)<5?'冷えた関係を改めたいと考えています。':'両国の良い関係を、さらに確かなものにしたいと考えています。')],
+ trd:['通商協定の提案','関税を下げ、商いを盛んにしたい。','両国の政治力が 20 増え、感情がどちらも 5 上がります。',3,(i,j)=>!prOpp(i,j)&&prOp(j,i)>0&&!lordOf(j)&&!atWar(j)&&(isMajor(j)||isMajor(i)||G._fr&&G._fr[i].has(j))&&'両国の商人が、かねてから望んでいた取り決めです。'],
+ mis:['軍事視察団の交換','互いの軍を見学し、学び合いたい。','両国の陸軍経験が 10 増え、感情がどちらも 3 上がります。',2.5,(i,j)=>!prOpp(i,j)&&prOp(j,i)>8&&!lordOf(j)&&!atWar(i)&&!atWar(j)&&divs(j).length>=8&&'貴国の軍の訓練に、関心を寄せています。'],
+ sci:['技術交流の提案','技師と学者を行き来させたい。','両国の、いま進めている研究が一割進みます。',2.5,(i,j)=>!prOpp(i,j)&&prOp(j,i)>12&&!lordOf(j)&&C(i).res.some(Boolean)&&(isMajor(j)||isMajor(i))&&C(j).n.civ>=5&&'新しい技術を、共に育てたいと考えています。'],
+ guar:['独立保証の求め','我が国の独立を保証してほしい。','相手が攻められたとき、我が国に参戦の機会が生まれます。相手の感情が 20 上がります。',3,(i,j)=>{if(isMajor(j)||!prBig(i,j)||friendly(i,j)||prOpp(i,j)||DIPLO.guar[2](i,j)||prOp(j,i)<5)return'';const g=G.wg.find(x=>x.to===j&&x.by!==i);if(g)return nm(g.by)+'が我が国への戦争を準備しています。どうか後ろ盾になってほしい、と訴えています。';if(G.ten<12)return'';const x=[...(G._fr&&G._fr[j]||[]).keys()].find(x=>x!==i&&prBig(x,j)&&wantStates(x,j).length&&C(x).ex);return x?nm(x)+'に土地を狙われていると恐れています。':''}],
+ aid:['小銃の供与の求め','戦いを続けるための小銃がほしい。','',4,(i,j)=>{const w=warsOf(j).find(w=>!w.A.includes(i)&&!w.D.includes(i));if(!w||prOpp(i,j)||prOp(j,i)<5||C(i).eq.inf<8000||C(j).eq.inf>C(i).eq.inf*.5)return'';const n=Math.floor(Math.min(C(i).eq.inf*.06,4000)/100)*100;return{n,why:w.n+'で装備が足りなくなっています。'}}],
+ gft:['小銃の供与の申し出','貴国の戦いを助けるため、小銃を送りたい。','',4,(i,j)=>{if(!warsOf(i).length||hostile(i,j)||prOpp(i,j)||prOp(j,i)<30||lordOf(j)===i||C(j).eq.inf<9000||atWar(j)&&!isMajor(j))return'';const n=Math.floor(Math.min(C(j).eq.inf*.06,3000)/100)*100;return{n,why:'貴国の勝利を望んでいます。見返りは求めません。'}}],
+ acc:['軍事通行権の要求','貴国の領内を、我が軍が通ることを認めてほしい。','相手の軍が我が国の領内を通れるようになります。相手の敵国との関係は悪くなります。',2,(i,j)=>{if(passOk(j,i)||hostile(i,j)||prOpp(i,j)||prOp(j,i)<0||G.hist&&SMALLN.includes(TL[i-1]))return'';const x=prFoe(i,j);return x&&!friend(i,j)?nm(x)+'と戦うために、道が要ると述べています。':''}],
+ pas:['通行の許可の申し出','貴国の軍が、我が国の領内を通ることを認めよう。','我が軍が相手の領内を通れるようになります。',2,(i,j)=>warsOf(i).length&&!passOk(i,j)&&!hostile(i,j)&&!prOpp(i,j)&&prOp(j,i)>35&&!lordOf(j)&&!(G.hist&&SMALLN.includes(TL[j-1]))&&(DIP.enemies[i]||[]).some(x=>G._fr&&G._fr[j].has(x)&&!friendly(j,x))&&'貴国の戦いに心を寄せています。'],
+ fac:['同盟の提案','新しい陣営を、共に作りたい。','相手を盟主とする新しい陣営ができ、我が国はその一員になります。',2,(i,j)=>!DIPLO.fac[2](j,i)&&!lordOf(i)&&!atWar(j)&&!prOpp(i,j)&&aiAnswer(j,{k:'fac',f:i,b:PRB})&&'いまの世界で、独りで立つのは危ういと考えています。'],
+ join:['陣営への招待','我が陣営に加わってほしい。','我が国が相手の陣営に入ります。陣営が戦争中なら、参戦を求められます。',2,(i,j)=>!DIPLO.invite[2](j,i)&&!lordOf(i)&&aiAnswer(j,{k:'ask',f:i,b:PRB})&&'貴国を、信頼できる仲間と見ています。'],
+ ask:['加盟の申請','貴国の陣営に加わりたい。','相手が我が国の陣営に入ります。',3,(i,j)=>{const f=facOf(i);return f&&f.l===i&&!lordOf(j)&&!DIPLO.ask[2](j,i)&&!DIPLO.invite[2](i,j)&&aiAnswer(j,{k:'join',f:i,b:PRB})&&'貴国の陣営に、自国の安全を託したいと考えています。'}],
  peace:['講和の提案','領土を変えずに、この戦争を終えたい。','戦争が終わります。占領地は調印と同時に元の国へ戻り、両軍は自動で帰国します。',30,(i,j)=>{if(!hostile(i,j))return'';const w=aiFoe(i,j);if(!w||w.ww||w.hk||w.sm||aiFoe(j,i)!==w||G.h-w.h<24*60||!aiAnswer(j,{k:'peace',f:i,w:w.id}))return'';return{w:w.id,why:wsup(C(j))<.35?'長引く戦いに、国民が疲れきっています。':'これ以上の戦いは、互いの益にならないと見ています。'}}]};
 // 敵どうしの陣営か、どちらかの敵と組んでいる
 const prOpp=(i,j)=>{if(hostile(i,j)||G.wg.some(w=>w.by===j&&w.to===i||w.by===i&&w.to===j)||(G.emb||[]).some(x=>x[0]===i&&x[1]===j||x[0]===j&&x[1]===i))return true;const a=facOf(i),b=facOf(j);if(a&&b&&a!==b&&(G.hist||G.war.some(w=>inWar(w,i)&&inWar(w,j))))return true;return(DIP.enemies[i]||[]).some(x=>friendly(j,x))};
-const prOk=(i,o)=>{const j=o.f;if(!C(j).ex||C(j).cap||C(i).cap||!PROP[o.k]||isP(j))return null;let r;try{r=PROP[o.k][4](i,j)}catch(e){r=null}return r?typeof r==='string'?{why:r}:r:null};
+const prOk=(i,o)=>{const j=o.f;if(!C(j).ex||C(j).cap||C(i).cap||!PROP[o.k]||isP(j))return null;let r;PRB=o.s||0;try{r=PROP[o.k][4](i,j)}catch(e){r=null}finally{PRB=0}return r?typeof r==='string'?{why:r}:r:null};
 const prOf=i=>{const P=G.prp=G.prp||{};return P[i]=P[i]||{h:G.h,c:{},l:[]}};
 // 世界の乱数を使わない。使うと、提案の有無で歴史が変わってしまう
 const prRnd=(a,b)=>{let x=Math.imul((G.id0||1)%2147483647^Math.imul(a,2654435761),1597334677)^Math.imul(b+7,3812015801);x=Math.imul(x^x>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296};
@@ -11530,9 +11597,9 @@ function propDay(){const i=+G.me;if(!i||!C(i).ex||C(i).cap)return;const d=Math.f
  const gap=PRGAP[CFG.prop];if(!gap||G.off.length||G.pc_)return;const peace=d%5===0,due=G.h-p.h>=gap*12&&prRnd(d,i)<2/gap;if(!peace&&!due)return;
  for(const k in p.c)if(G.h-p.c[k]>24*400)delete p.c[k];
  const L=[];for(let j=1;j<NC;j++){const c=C(j);if(j===i||!c.ex||c.cap||isP(j))continue;const foe=hostile(i,j);if(foe?!peace:!due||G.h-(p.c[j]??-9e9)<24*90)continue;
-  for(const k in PROP){if(k===p.k||(k==='peace')!==foe||G.h-(p.c[j+k]??-9e9)<24*(k==='peace'?60:300))continue;const o={k,f:j},r=prOk(i,o);if(r)L.push([isMajor(j)?1.5:1,{...o,...r}])}}
+  for(const k in PROP){if(k===p.k||(k==='peace')!==foe||G.h-(p.c[j+k]??-9e9)<24*(k==='peace'?60:300))continue;const q=outlook(j,i,k);if(q.no)continue;const o={k,f:j,...(k==='peace'?{}:{s:q.d+q.v,sv:[q.d,q.v]})},r=prOk(i,o);if(r)L.push([(isMajor(j)?1.5:1)*Math.exp(clamp((q.d+q.v)/18,-1.6,1.6)),{...o,...r,...(q.w&&r.why?{why:r.why+q.w}:{})}])}}
  if(!L.length)return;const pk=(A,n)=>{let x=prRnd(d,i+n)*sum(A.map(l=>l[0]));return A.find(l=>(x-=l[0])<0)||A[A.length-1]};// 先に種類を、次に国を選ぶ。そうしないと、出せる国の多い種類ばかりになる
- const K=[...new Set(L.map(l=>l[1].k))].map(k=>[PROP[k][3],k]),kd=pk(K,500)[1],o=pk(L.filter(l=>l[1].k===kd),900)[1];p.k=kd==='peace'?p.k:kd;p.c[o.f+o.k]=p.c[o.f]=G.h;p.h=G.h;offer(i,o)}
+ const K=[...new Set(L.map(l=>l[1].k))].map(k=>[PROP[k][3]*Math.sqrt(Math.max(...L.filter(l=>l[1].k===k).map(l=>l[0]))),k]),kd=pk(K,500)[1],o=pk(L.filter(l=>l[1].k===kd),900)[1];p.k=kd==='peace'?p.k:kd;p.c[o.f+o.k]=p.c[o.f]=G.h;p.h=G.h;offer(i,o)}
 {const e0=events;events=()=>{e0();if(!G.obs)forP(propDay)};
  const r0=resolve;resolve=(to,o,y)=>{if(!PROP[o.k]||!isP(to))return r0(to,o,y);const f=o.f;
   if(!y){r0Refuse(to,o);return}const r=prOk(to,o);if(!r){note(to,nm(f)+'の提案は、情勢が変わって流れました','dipb');return}
@@ -11547,11 +11614,13 @@ function propDay(){const i=+G.me;if(!i||!C(i).ex||C(i).cap)return;const d=Math.f
   else{r0(to,o,1);if(o.k==='acc'){setOp(f,to,12);for(const x of DIP.enemies[f]||[])setOp(x,to,-12)}else if(o.k!=='peace')setOp(f,to,6);if(o.k!=='peace')note(to,nm(f)+'の提案を受け入れました：'+PROP[o.k][0].replace(/の(提案|要求|申請)$/,''),'dipg')}rebuildDip()}}
 // 断ると少し嫌われる。友好や贈り物を断る方が、相手の面子は傷つかない
 function r0Refuse(to,o){if(o.k!=='peace')setOp(o.f,to,['gft','pas','rel','trd','mis','sci'].includes(o.k)?-2:-5)}
+// 提案を決めた三つの事情
+const prSee=o=>{if(!o.sv)return'';const v=[['関係',opin(o.f,G.me),'両国の感情です'],['体制',o.sv[0],'民主主義、君主主義、社会主義、国粋主義の相性です。同じ体制なら上がり、敵対する体制なら下がります'],['国家観',o.sv[1],'その国の歴史、恐れ、望みから見た、貴国とこの提案への気持ちです']];return`<div class="prv">${v.map(([n,x,t])=>`<span data-t="${t}">${n} <b class="${x>0?'up':x<0?'dn':''}">${sgn(x)}</b></span>`).join('')}</div>`};
 const prEff=o=>o.k==='aid'?'我が国の備蓄から小銃 '+num(o.n)+' 挺を渡します。相手の感情が大きく上がります。':o.k==='gft'?'小銃 '+num(o.n)+' 挺を、ただで受け取ります。':PROP[o.k][2];
 {const of=UI.offer,ao=ACT.offer;
  UI.offer=function(o){if(!PROP[o.k])return of.call(this,o);if(!prOk(+G.me,o)&&!MPL.cl){G.off.shift();this.big=null;return}
   const run=this.run||this.wasRun&&this.big==='offer',f=o.f,c=C(f),P=PROP[o.k],F=facOf(f),r=prOk(+G.me,o)||o;this.big='offer';this.run=false;this.wasRun=run;SND.play('wire',{g:'news',gap:800});
-  this.show(`<header>${ic('x_Handshake')}<h2>${P[0]}</h2></header><div class="prp"><div class="prh">${por(c)}<div><b>${c.lead}</b><small>${c.full}・${IDEO[c.ideo][0]}</small><small>我が国への感情 ${sgn(opin(f,G.me))}　${F?F.n:'陣営なし'}</small></div></div><blockquote>「${P[1]}」</blockquote><p>${nm(f)}は、${esc(o.why||r.why||'')}</p><div class="pre"><small>受け入れると</small>${prEff(o)}</div></div>
+  this.show(`<header>${ic('x_Handshake')}<h2>${P[0]}</h2></header><div class="prp"><div class="prh">${por(c)}<div><b>${c.lead}</b><small>${c.full}・${IDEO[c.ideo][0]}</small><small>我が国への感情 ${sgn(opin(f,G.me))}　${F?F.n:'陣営なし'}</small></div></div>${prSee(o)}<blockquote>「${P[1]}」</blockquote><p>${nm(f)}は、${esc(o.why||r.why||'')}</p><div class="pre"><small>受け入れると</small>${prEff(o)}</div></div>
 <div class="opts prb">${B('受け入れる','offer:1',{c:'pri'})}${B('断る','offer:0',{t:o.k==='peace'?'戦争を続けます':'相手の感情が少し下がります'})}${B('七日後に返事する','offer:2')}${typeof AIC!=='undefined'&&AIC.on&&(APP||AIC.key)?B('話し合う','offtalk',{t:'AIが演じる指導者と、この提案について話します。右下の窓で話しながら、ここで返事を選べます'}):''}</div>`,'prm')};
  ACT.offer=y=>{const o=G.off[0];if(o&&PROP[o.k]&&y==='2'){G.off.shift();prOf(+G.me).l.push({...o,lt:G.h+168});UI.hide();if(CFG.resume&&UI.wasRun&&!UI.big){UI.run=true;UI.top()}UI.wasRun=0;return}return ao(y)};
  ACT.offtalk=()=>{const o=G.off[0];if(o)UI.aitalk(o.f)}}
@@ -11663,7 +11732,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='ceeeafce37',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='ab203f3a88',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
