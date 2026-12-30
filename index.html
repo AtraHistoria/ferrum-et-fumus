@@ -4533,6 +4533,8 @@ function loadMap(W){
  const deg=new Int32Array(P+2);for(const k of E.keys())deg[Math.floor(k/65536)+1]++;for(let i=1;i<=P+1;i++)deg[i]+=deg[i-1];
  m.ao=deg.slice();m.at=new Int32Array(E.size);m.af=new Uint8Array(E.size);m.ad=new Float32Array(E.size);const w=deg.slice();
  for(const[k,f]of E){const a=Math.floor(k/65536),b=k%65536,i=w[a]++;m.at[i]=b;m.af[i]=f;m.ad[i]=Math.max(6,m.pd(a,b))}
+ // ヘントは内陸の町。境目の線がスヘルデ川の河口にわずかに触れるだけなので、海沿いに数えない
+ coast.delete(2499);
  m.coast=Array.from({length:P+1},(_,p)=>coast.has(p)?[...coast.get(p)]:null);
  m.zc=Array.from({length:Z+1},()=>[]);for(const[p,s]of coast)for(const z of s)m.zc[z].push(p);
  m.sad=sad.map(s=>[...s]);
@@ -4800,6 +4802,8 @@ const atAdd=d=>{if(M.imp[d.p]){d.p=impOut(d.p,d.o);d.path=[];d.mp=0;d.at=0}(G._a
 const saveTrim=()=>{const c=G.c.slice();while(c.length>1){const x=c[c.length-1];if(x.ex||x.cap||x.tpl.length||isP(x.i))break;c.pop()}return{...G,c}};
 const saveStr=()=>JSON.stringify(saveTrim(),(k,v)=>k[0]==='_'?undefined:typeof v==='number'&&!Number.isInteger(v)?Math.round(v*1e4)/1e4:v);
 function loadStr(s){const g=JSON.parse(s);if(!g||g.v!==3||!g.c)throw new Error('このバージョンのセーブデータではありません');G=g;names36();fixGen();if(!g.k3){const o={};for(const k in g.op)o[Math.floor(k/100)*1000+k%100]=g.op[k];g.op=o;g.k3=1}for(const w of G.wg||[])if(w.d>30)w.d=30;
+ // 前の版の保存で、海に面していない地に残る港を、同じ州の海沿いへ移す
+ for(const k in G.port)if(!M.coast[k]){const p=+k,L=M.S_[M.ps[p]].p.filter(q=>M.coast[q]),n=G.port[k];delete G.port[k];if(!L.length)continue;const t=L.find(q=>G.port[q])||L.sort((a,b)=>M.pd(a,p)-M.pd(b,p))[0];G.port[t]=Math.max(G.port[t]||0,n);for(const c of G.c)if(c)for(const f of c.fleets||[])if(f.p===p)f.p=t;for(const v of G.inv||[])if(v.from===p||v.to===p)for(const d of G.d)if(v.ds.includes(d.id))d.inv=0;if(G.inv)G.inv=G.inv.filter(v=>v.from!==p&&v.to!==p)}
  // 前の版の保存で、侵入不可の地を通る命令と、そこでの戦闘を取り消す
  if(M.impO.length){const B=new Set((G.b||[]).filter(b=>M.imp[b.p]).map(b=>b.id));if(B.size)G.b=G.b.filter(b=>!B.has(b.id));for(const d of G.d||[]){if(B.has(d.bt))d.bt=0;if(M.imp[d.p]||M.imp[d.at]||(d.path||[]).some(p=>M.imp[p])){d.path=[];d.mp=0;d.at=0}}}
  // 前の版の保存に、新しい初期の国民精神を足す
@@ -6674,7 +6678,7 @@ function rise(tag,names,o={}){
  if(!n.ex){const a=cdef(tag);for(const k of['tech','lv','fl','tpl','law'])n[k]=cp(src[k]);n.tid=src.tid;n.slots=1;n.res=[null];Object.assign(n,{full:a[0],name:a[1],ideo:a[3],lead:a[8],flag:a[9],st:a[10],ws:a[11],ex:1,cap:0,pp:60,pm:{},adv:[],bq:[],tq:[],lines:[],docks:[],imp:[],arms:[],gen:[],air:[],fleets:[],w0:0,defw:0,brk:0,loss:0,gie:null,dec:{},ai:{},foc:{done:{},cur:null,pr:0},capp:0,ideas:[]});for(const k in n.eq)n.eq[k]=0;n.party={dem:.1,mon:.1,soc:.1,nat:.1,[a[3]]:.7};n.man=0;for(const g of fnames(tag)||[pick(NAME_POOL)])newGen(n,g,2+Math.floor(rnd()*3));G.nap=G.nap.filter(x=>x[0]!==v&&x[1]!==v);delete G.sub[v]}
  if(o.set)Object.assign(n,o.set);for(const k of o.ideas||[])if(!n.ideas.includes(k))n.ideas.push(k);
  for(const b of[...G.b])if(S.has(M.ps[b.p]))endBattle(b,false,[],[]);
- for(const s of L){const r=G.so[s];G.so[s]=v;if(!isCore(s,v))G.core[s].push(v);delete G.occ[s];for(const p of M.S_[s].p)if(G.pc[p]===r)setCtl(p,v)}
+ for(const s of L){const r=G.so[s];if(RVT.has(tag)&&!RVT.has(TL[r-1]))(G.rvo=G.rvo||{})[s]=r;G.so[s]=v;if(!isCore(s,v))G.core[s].push(v);delete G.occ[s];for(const p of M.S_[s].p)if(G.pc[p]===r)setCtl(p,v)}
  if(!n.capp||G.pc[n.capp]!==v)n.capp=M.S_[L.find(s=>G.pc[M.S_[s].main]===v)||L[0]].main;if(!G.hub[n.capp])G.hub[n.capp]=2;
  for(const r of olds)for(const d of[...divs(r)])if(!d.sea&&!d.vf&&S.has(M.ps[d.p])&&G.pc[d.p]===v&&rnd()<(o.flip??.6))turnDiv(d,v);
  const k=o.div??3;n.eq.inf+=1500+k*500;n.eq.art+=20+k*6;n.eq.sup+=30;n.man+=o.man??40000;for(let j=0;j<k;j++){const m=M.S_[L[j%L.length]].main;addDiv(n,n.tpl[0].id,G.pc[m]===v?m:n.capp,{xp:.15,eq:.8})}
@@ -6682,6 +6686,10 @@ function rise(tag,names,o={}){
  dirty(n);rebuildDip();evictTroops();tally();if(!isP(v))aiSetup(n);return n}
 // 決起した勢力を、続いている内戦に加える。なければ相手 foe との戦争を始める
 function rvJoin(n,hk,name,sd,foe){if(!n)return null;const w=hkW(hk);if(w)joinWar(w,n.i,sd);else if(sd==='A')declareWar(n.i,TI[foe],name,{sm:1,hk});else declareWar(TI[foe],n.i,name,{sm:1,hk});refresh();return n}
+// 決起した勢力 v が、属国を守る宗主国 t に敗れたとき、奪われていた州を元の属国へ返す。
+// 元の持ち主の記録がない古い保存では、その地を中核とする属国へ返す
+function rvBack(v,t){if(!RVT.has(TL[v-1]))return;const R=new Map(),sub=i=>i&&i!==v&&C(i).ex&&lordOf(i)===t;for(let s=1;s<=M.SN;s++){if(G.so[s]!==v)continue;const r=G.rvo&&G.rvo[s],o=sub(r)?r:r&&C(r).ex?0:G.core[s].find(sub);if(!o)continue;G.so[s]=o;delete G.occ[s];for(const p of M.S_[s].p)if(G.pc[p]===v||G.pc[p]===t)setCtl(p,o);if(!R.has(o))R.set(o,[]);R.get(o).push(M.S_[s].n)}
+ for(const[o,N]of R){if(C(o).cap&&!warsOf(o).some(w=>!RVK[w.hk]))reviveCheck(o);dirty(C(o));say(nm(o)+'への復帰',N.join('、')+'は、'+nm(o)+'の手に戻った。',TL[o-1],1)}}
 // 勢力 v を t に吸収する。lose は敗北、keep は軍に残る師団の割合、core は中核も与える
 function absorb(v,t,o={}){
  const n=C(v),c=C(t);if(!n.ex||v===t||!c.ex)return;if(isP(v)&&!o.lose&&!(G.mp&&isP(t))){asP(v,()=>takeOver(c));note(t,n.name+'は'+c.name+'に加わりました。これからは'+c.name+'を操作します','pol')}
@@ -6696,7 +6704,7 @@ function absorb(v,t,o={}){
 function rvHold(i){if(h36()&&keep45(i))return true;const W=warsOf(i);if(!W.length||!W.every(w=>RVK[w.hk]))return false;if(!G.obs&&W.some(w=>warP(w)))return false;if(W.some(w=>(RVHOLD[w.hk]||[]).includes(TL[i-1])))return true;return W.some(w=>['xin','hug','huf','anz','fen'].includes(w.hk))||!!G.hist&&i===TI.SOV&&!pastF([1921,3,1],'r')}
 // 片側の一国だけが倒れたら、その国だけを相手に吸収し、残りは戦い続ける
 function rvEnd(w){if(w.hk==='bei'&&!w.D.some(upC)&&w.A.some(upC))beiNext();for(const[S,E]of[['A','D'],['D','A']]){const f=w[E].filter(upC);if(!f.length)continue;if(!w[S].some(upC)){warEndSm(w,E);return}
-  for(const x of[...w[S]])if(C(x).cap&&EEW.has(w.hk))eeOut(w,x);else if(C(x).cap){const cn=Object.fromEntries(f.map(i=>[i,0]));for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)if(G.pc[p]in cn)cn[G.pc[p]]++;let t=f.sort((a,b)=>cn[b]-cn[a])[0];if(RVT.has(TL[t-1])&&RUT.includes(TL[t-1])&&lordOf(t))t=lordOf(t);say(nm(x)+'の壊滅','最後の部隊が散り、'+C(x).full+'の支配地は'+nm(t)+'の手に落ちた。',TL[x-1],1);if(w.hk==='civ'&&!inner(x)){quitWar(w,[x]);vassal(x,C(t))}else absorb(x,t,{lose:1,keep:0,core:w.hk==='civ'});refresh()}}}
+  for(const x of[...w[S]])if(C(x).cap&&EEW.has(w.hk))eeOut(w,x);else if(C(x).cap){const cn=Object.fromEntries(f.map(i=>[i,0]));for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)if(G.pc[p]in cn)cn[G.pc[p]]++;let t=f.sort((a,b)=>cn[b]-cn[a])[0];if(RVT.has(TL[t-1])&&RUT.includes(TL[t-1])&&lordOf(t))t=lordOf(t);say(nm(x)+'の壊滅','最後の部隊が散り、'+C(x).full+'の支配地は'+nm(t)+'の手に落ちた。',TL[x-1],1);if(w.hk==='civ'&&!inner(x)){quitWar(w,[x]);vassal(x,C(t))}else{rvBack(x,t);absorb(x,t,{lose:1,keep:0,core:w.hk==='civ'})};refresh()}}}
 // 内戦の勢力ではない国（外モンゴルなど）は、吸収せずに従属国とする
 const inner=x=>RVT.has(TL[x-1])||['RUS','SOV','KAZ','TKS'].includes(TL[x-1]);
 function vassal(x,K){const c=C(x);c.cap=0;reviveCheck(x);if(!c.ex)return;G.sub[x]=[K.i,45];if(K.ideo==='soc')c.ideo='soc';rebuildDip();for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)if(!hostile(G.pc[p],x))setCtl(p,x)}
@@ -6720,7 +6728,7 @@ function rvPeace(w,sd){
  else if(hk==='fen'){if(sd==='A')T('CHI').lead='段祺瑞（奉天派の支持）';else if(!C(W[0]).cap)T('FNG').st-=.1}
  else{const K=W.some(isP)?W.find(isP):W.sort((a,b)=>divs(b).length-divs(a).length)[0];for(const x of L){const c=C(x);if(['SOV','RUS','POL','DON'].includes(c.tag)&&TL[K-1]!=='SOV'||isMajor(x)){for(const s in hold)if(G.so[s]===x){G.so[s]=hold[s];if(!isCore(+s,hold[s])&&M.S_[s].cores.includes(TL[hold[s]-1]))G.core[s].push(hold[s]);for(const p of M.S_[s].p)setCtl(p,hold[s])}reviveCheck(x);say(nm(x)+'、講和に応じる','戦線の位置が、そのまま新しい国境になった。',c.tag)}
    else if(c.tag==='POL'){c.ideo='soc';c.full='ポーランド社会主義ソヴィエト共和国';c.lead='ユリアン・マルフレフスキ';c.flag='h:#b3201f,#eee';G.sub[x]=[K,40];reviveCheck(x);say('赤いワルシャワ','赤軍がヴィスワ川を渡り、ポーランドに革命政府が立った。',c.tag)}
-   else{say(nm(x)+'の消滅',C(K).name+'の軍が、'+c.full+'の最後の抵抗を押しつぶした。',c.tag);absorb(x,K,{lose:1,keep:.1,core:TL[K-1]==='SOV'})}}}
+   else{say(nm(x)+'の消滅',C(K).name+'の軍が、'+c.full+'の最後の抵抗を押しつぶした。',c.tag);rvBack(x,K);absorb(x,K,{lose:1,keep:.1,core:TL[K-1]==='SOV'})}}}
  rebuildDip();for(let s=1;s<=M.SN;s++){const o=G.so[s];for(const p of M.S_[s].p)if(G.pc[p]!==o&&!hostile(G.pc[p],o))setCtl(p,o)}for(const x of[...W,...L])if(C(x).ex&&!divs(x).length)reviveCheck(x);refresh()}
 // 戦争を日付で打ち切り、支配を元に戻す
 function rvStop(w){if(!w)return;closeWar(w);for(const x of[...w.A,...w.D])C(x).cap=0;restore(w);refresh()}
@@ -7298,7 +7306,7 @@ function eePeace(hk,sd,W,L,hold){const K=W.slice().sort((a,b)=>divs(b).length-di
  if(hk==='hun'&&T('HUN').ideo==='soc'&&L.includes(TI.HUN))hunWhite();
  if(T('SVS').ex)absorb(TI.SVS,W.includes(TI.HUN)?TI.HUN:TI.CZE,{keep:.3});if(T('SIL').ex&&hk==='sil'&&alive('POL'))absorb(TI.SIL,TI.POL,{keep:.5,core:1})}
 // 多国の戦争で一国だけが倒れたとき、その国だけが戦列を離れる
-function eeOut(w,x){const S=w.A.includes(x)?'A':'D',O=w[S==='A'?'D':'A'];quitWar(w,[x]);const c=C(x);if(RVT.has(c.tag)){const t=O.filter(upC)[0];if(t)absorb(x,t,{lose:1,keep:0})}else{c.cap=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)setCtl(p,x);reviveCheck(x);esay(nm(x)+'の単独講和','首都を失った政府が、隣の国より先に銃を置いた。',c.tag)}refresh()}
+function eeOut(w,x){const S=w.A.includes(x)?'A':'D',O=w[S==='A'?'D':'A'];quitWar(w,[x]);const c=C(x);if(RVT.has(c.tag)){const t=O.filter(upC)[0];if(t){rvBack(x,t);absorb(x,t,{lose:1,keep:0})}}else{c.cap=0;for(let s=1;s<=M.SN;s++)if(G.so[s]===x)for(const p of M.S_[s].p)setCtl(p,x);reviveCheck(x);esay(nm(x)+'の単独講和','首都を失った政府が、隣の国より先に銃を置いた。',c.tag)}refresh()}
 // 東の戦線の満ち引き。史実設定で、操作国が加わっていない戦いだけに働く。攻める側の強さを時期で変える
 // [印, 攻める国, 守る国, [[ここまでの日付, 攻めの補正, 守りの補正], …]]
 const TIDE=[
@@ -12030,7 +12038,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='c93127eeec',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='f18e82cedf',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
