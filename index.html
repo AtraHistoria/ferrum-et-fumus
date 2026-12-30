@@ -370,6 +370,8 @@ body.lite *,body.lite *:before,body.lite *:after{animation:none!important;transi
 #aid .aid{flex-wrap:wrap;padding:9px 12px;flex:none}#aid .aid>div{flex:1 1 60%}#aid .aif{padding:8px 10px;flex:none}#aid .aif textarea{min-width:0;font-size:13.5px}#aid .aihb,#aid .gmh{padding:7px 12px;flex:none}#aid .hrl,#aid .gpl{padding:8px 12px}#aid .gpl{grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:hidden}#aid .gpl button{min-width:0;padding:6px 8px;gap:7px;font-size:13px}#aid .aih small b{display:inline;font:700 12px inherit}#aid .gmh{border-bottom:1px solid var(--ln)}#aid .gph,#aid .gpf{padding:9px 12px;flex:none}#aid .gmh{gap:5px 12px}#aid .gmh .face{width:30px;height:30px}#aid .ailm{padding:5px 12px;font-size:12px;flex:none}
 body.aidk #toasts,body.aidk #news{right:420px}body.aidb #toasts{margin-bottom:44px}body.title #aid,body.title #aidt,body.peace #aid,body.peace #aidt{visibility:hidden}body:has(#modal.prm:not([hidden])) #aid{z-index:21}
 @media(max-width:700px){#aid{left:8px;width:auto}body.aidk #toasts,body.aidk #news{right:5%}}
+
+.slb{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:max-content;max-width:100%;margin:0 auto 5px;padding:5px 9px;background:#151c1fee;border:1px solid var(--ln);pointer-events:auto}.slb>b{font-size:18px;margin-right:4px;white-space:nowrap}.slb>b small{font-size:12px;font-weight:400;color:#cfc9b4;margin-left:2px}.slb>i{width:1px;align-self:stretch;background:var(--ln);margin:0 3px}.slb button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:3px 10px;font-size:14px}.slb kbd{font-size:11px;opacity:.75}.slb .bic{width:19px;height:19px}
 </style></head>
 <body class="title"><main id="stage"><canvas id="map" aria-label="世界地図"></canvas><canvas id="gl"></canvas><canvas id="mtop"></canvas><div id="top"></div><div id="alerts"></div><aside id="panel" hidden></aside><div id="news"></div><div id="bot"></div><div id="br"><canvas id="mini" width="580" height="278"></canvas><div id="modes"></div></div><div id="toasts" role="status"></div><div id="hint" hidden></div></main>
 <section id="wnews" role="status" hidden></section><div id="modal" role="dialog" hidden></div><div id="title"><div class="tload">読み込んでいます…</div></div><div id="tip" hidden></div>
@@ -10239,6 +10241,7 @@ ${it('xp',c.xp.map(x=>Math.floor(x)).join(' / '),'陸軍 / 海軍 / 航空 の�
  bottom(){const c=me(),b=$('bot');const a=c.arms.find(x=>x.id===SEL.arm);let h='';
   if(a)h+=armBar(c,a)
   else{const q=selGrp();if(q)h+=grpBar(c,q)}
+  h+=selBar();
   {const D=divs(G.me),sea=D.filter(d=>d.sea).length,un=D.filter(d=>!armOf(d)).length,vn=volN(G.me);h+=`<div class="cards"><button class="card tot" data-a="tab:army" data-t="${esc('全師団 '+D.length+'\n海上を移動中 '+sea+'\n軍に属さない '+un+'\n他国へ派遣中 '+vn+'\n訓練中 '+c.tq.length+'\nクリックで陸軍画面（師団の増減の記録）')}"><small>師団</small><b>${D.length}</b></button>${un?`<button class="card tot" data-a="selfree" data-t="どの軍にも属さない師団。クリックで選択"><small>無所属</small><b>${un}</b></button>`:''}`}
   h+=`${armCards(c)}<button class="card new" data-a="newarm" data-t="選択中の師団、または所属のない師団で新しい軍を作る">${ic('plus')}</button></div>`;
   if(h!==this.hb){this.hb=h;b.innerHTML=h}},
@@ -10410,7 +10413,7 @@ function boot(){
  document.addEventListener('change',e=>{const s=e.target;if(s.id==='dq'||G&&G.obs&&s.dataset.c)return;if(s.dataset.c==='recarm'){UI.ra=+s.value;s.blur();UI.draw()}});
  document.addEventListener('input',e=>{if(e.target.id==='dq'){UI.dq=e.target.value;const v=e.target.selectionStart;UI.hp='';UI.draw();const n=$('dq');n.focus();n.setSelectionRange(v,v)}});
  document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-t]');UI.tipEl=t;clearTimeout(UI.tpT);if(t&&t.dataset.t){const X=e.clientX,Y=e.clientY;if(CFG.tip)UI.tpT=setTimeout(()=>{if(UI.tipEl===t&&t.isConnected){UI.tpS=t;UI.tip(t.dataset.t,X,Y)}},CFG.tip);else UI.tip(t.dataset.t,X,Y)}else if(e.target!==cv)UI.tipHide()});document.addEventListener('mousemove',e=>{if(UI.tipEl){if(!UI.tipEl.isConnected){UI.tipEl=null;UI.tipHide()}else if(UI.tipEl.dataset.t&&(!CFG.tip||UI.tpS===UI.tipEl))UI.tip(UI.tipEl.dataset.t,e.clientX,e.clientY)}});
- document.addEventListener('keydown',e=>{if(document.body.classList.contains('title')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;if(k===' '){e.preventDefault();if(e.target.blur)e.target.blur();if(!UI.big)UI.pause();return}if(k==='Escape'){if(UI.big&&['focus','tech','tpl','menu','world','gens','grps','mars','mvto','chtpl','help','credits','logs','nation','x','cfg','rev'].includes(UI.big))UI.hide();else if(!UI.big){if(SEL.tool||UI.bk){UI.bk='';UI.setTool('');UI.draw()}else if(UI.panel)ACT.close();else if(SEL.d.size){SEL.d.clear();SEL.arm=0;UI.bottom()}else UI.menu()}return}if((k==='m'||k==='M')&&!e.ctrlKey&&!e.metaKey){ACT.snd();return}if((k==='n'||k==='N')&&!e.ctrlKey&&!e.metaKey&&!G.obs){if(UI.big==='focus')UI.hide();else if(!UI.big){SND.play('paper');ACT.focus()}return}if(UI.big)return;if(/^[1-5]$/.test(k)){SND.play('click');UI.speed=+k;UI.top();return}if(k==='+'||k===';'){UI.speed=Math.min(5,UI.speed+1);UI.top()}if(k==='-'){UI.speed=Math.max(1,UI.speed-1);UI.top()}if(ordKey(e)||cfgKey(e))return;const f=k.match(/^F(\d)$/);if(f){const n=Object.keys(TABS).find(q=>TABS[q][1]===k);if(n){e.preventDefault();ACT.tab(n)}return}if(!e.ctrlKey&&!e.metaKey)MS.keys[k.length===1?k.toLowerCase():k]=1});
+ document.addEventListener('keydown',e=>{if(document.body.classList.contains('title')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;if(k===' '){e.preventDefault();if(e.target.blur)e.target.blur();if(!UI.big)UI.pause();return}if(k==='Escape'){if(UI.big&&['focus','tech','tpl','menu','world','gens','grps','mars','mvto','chtpl','help','credits','logs','nation','x','cfg','rev'].includes(UI.big))UI.hide();else if(!UI.big){if(SEL.tool||UI.bk){UI.bk='';UI.setTool('');UI.draw()}else if(UI.panel)ACT.close();else if(SEL.d.size){SEL.d.clear();SEL.arm=0;UI.bottom()}else UI.menu()}return}if((k==='m'||k==='M')&&!e.ctrlKey&&!e.metaKey){ACT.snd();return}if((k==='n'||k==='N')&&!e.ctrlKey&&!e.metaKey&&!G.obs){if(UI.big==='focus')UI.hide();else if(!UI.big){SND.play('paper');ACT.focus()}return}if(UI.big)return;if(/^[1-5]$/.test(k)){SND.play('click');UI.speed=+k;UI.top();return}if(k==='+'||k===';'){UI.speed=Math.min(5,UI.speed+1);UI.top()}if(k==='-'){UI.speed=Math.max(1,UI.speed-1);UI.top()}if(halfKey(e)||ordKey(e)||cfgKey(e))return;const f=k.match(/^F(\d)$/);if(f){const n=Object.keys(TABS).find(q=>TABS[q][1]===k);if(n){e.preventDefault();ACT.tab(n)}return}if(!e.ctrlKey&&!e.metaKey)MS.keys[k.length===1?k.toLowerCase():k]=1});
  document.addEventListener('keyup',e=>{delete MS.keys[e.key.length===1?e.key.toLowerCase():e.key]});window.addEventListener('blur',()=>MS.keys={});
  const mi=$('mini'),mg=e=>{const r=mi.getBoundingClientRect();V.fly=null;V.x=(e.clientX-r.left)/r.width*M.W;V.y=(e.clientY-r.top)/r.height*M.H;clampView()};mi.addEventListener('pointerdown',e=>{mi.setPointerCapture(e.pointerId);mg(e)});mi.addEventListener('pointermove',e=>{if(e.buttons)mg(e)});
  title();
@@ -10963,6 +10966,24 @@ const cardTo=(e,whole)=>{if(!G||G.obs||!SEL.d.size||!e.target.closest)return fal
 addEventListener('click',e=>{if(DG.no){DG.no=0;e.stopPropagation();e.preventDefault();return}if((e.ctrlKey||e.metaKey)&&cardTo(e,1)){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',e=>{cardTo(e,0)});
 
+// ==== subsel.js
+// 選んだ師団の中から、半分だけ・兵科ごとに選び直す
+// SB＝{all:もとの選択, rest:残りの半分, gr:もとの軍集団, k:いまの選択の印}。ほかの操作で選択が変わったら捨てる
+let SB=null;
+const sbKey=()=>[...SEL.d].sort((a,b)=>a-b).join(),sbL=a=>a.map(divById).filter(d=>d&&d.o===G.me),dvKind=d=>domKind(tplOf(C(d.o),d.t));
+const sbNow=()=>SB&&SB.k===sbKey()?SB:null,sbAll=()=>{const s=sbNow();return s?sbL(s.all):selD()};
+function subSel(L,all,rest,gr){UI.selDivs(L);if(L.length===all.length&&gr){SEL.arm=0;SEL.gr=gr}SB={all:all.map(d=>d.id),rest:rest?rest.map(d=>d.id):null,gr,k:sbKey()};UI.bottom()}
+// 兵科ごと、場所ごとに一つおきに取る。どちらの半分も、兵科と場所と兵力がかたよらない
+function halfOf(L){const S=L.map(d=>[dvKind(d),d.p,d.str*d.eq,d]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]||b[2]-a[2]||a[3].id-b[3].id).map(x=>x[3]);return[S.filter((_,i)=>i%2===0),S.filter((_,i)=>i%2)]}
+const kindN=L=>{const n={};for(const d of L){const k=dvKind(d);n[k]=(n[k]||0)+1}return Object.keys(BAT).filter(k=>n[k]).map(k=>[k,n[k]])};
+function selBar(){if(G.obs||!SEL.d.size)return'';const all=sbAll(),L=selD(),s=sbNow();if(all.length<2)return'';const K=kindN(all),now=new Map(kindN(L)),full=L.length===all.length;
+ return`<div class="slb"><b data-t="いま選んでいる師団${full?'':'（もとは '+all.length+'）'}">${L.length}<small>${full?'個師団':' / '+all.length}</small></b>${B('半分だけ<kbd>H</kbd>','shalf',{d:L.length<2,t:'選択中の師団の半分だけを選びます。\n兵科と場所がかたよらないように分けます。もう一度押すと、さらに半分になります'})}${s&&s.rest?B('残りの半分','srest',{t:'選ばなかったほうの半分に切り替えます'}):''}<i></i>${B('全部','sall',{c:full?'on':'',t:'はじめに選んだ師団に戻します'})}${K.map(([k,n])=>B(bic(k)+BAT[k][0]+' '+n,'skind:'+k,{c:!full&&now.has(k)&&now.size<K.length||K.length===1&&full?'on':'',t:BAT[k][0]+'の師団だけを選びます（'+n+'個）\nShift を押しながらで、ほかの兵科に足したり外したりできます'})).join('')}</div>`}
+Object.assign(ACT,{shalf(){const L=selD();if(L.length<2)return UI.toast('二個師団以上を選んでください','bad');const s=sbNow(),[a,b]=halfOf(L);subSel(a,s?sbL(s.all):L,b,s?s.gr:SEL.arm?0:SEL.gr)},
+ srest(){const s=sbNow();if(!s||!s.rest)return;const L=sbL(s.rest),o=selD();if(L.length)subSel(L,sbL(s.all),o,s.gr)},
+ sall(){const s=sbNow();if(s){const A=sbL(s.all);subSel(A,A,null,s.gr);SB=null;UI.bottom()}},
+ skind(k){const s=sbNow(),A=sbAll(),gr=s?s.gr:SEL.arm?0:SEL.gr;let L=A.filter(d=>dvKind(d)===k);if(EVS.shift){const now=selD(),full=now.length===A.length,h=!full&&now.some(d=>dvKind(d)===k),I=new Set(L.map(d=>d.id));if(!full){L=h?now.filter(d=>!I.has(d.id)):[...now,...L];if(!L.length)return}}subSel(L,A,null,gr)}});
+const halfKey=e=>{if(G.obs||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.toLowerCase()!=='h'||SEL.d.size<2)return false;ACT.shalf();return true};
+
 // ==== spirit.js
 // 国民精神の前提条件（画面）
 // ---- 表示
@@ -11246,7 +11267,7 @@ const cfgRow=([k,n,d,t,o])=>{const v=CFG[k],h=`<div><b>${n}</b>${d?`<small>${d}<
  if(t==='sw')return`<div class="cfr">${h}<button class="asw ${v?'on':''}" role="switch" aria-checked="${!!v}" aria-label="${n}" data-a="cset:${k}:${v?0:1}"><i></i><b>${v?'オン':'オフ'}</b></button></div>`;
  if(t==='seg')return`<div class="cfr">${h}<div class="opt seg">${o.map((x,j)=>`<button class="${x[0]===v?'on':''}" data-a="cset:${k}:${j}">${x[1]}</button>`).join('')}</div></div>`;
  return`<div class="cfr">${h}<label><input type="range" min="${o[0]}" max="${o[1]}" step="${o[2]}" value="${v}" data-cfg="${k}" aria-label="${n}"><output>${v}${o[3]}</output></label></div>`};
-function cfgKeys(){const hoi=CFG.keys==='hoi',K=(a,b)=>`<tr><td>${a.split(' ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</td><td>${b}</td></tr>`;return`<table class="ckey">${K('Space','時間の停止と再開')}${K('1 〜 5','時間の速さ')}${K('Esc','選択をやめる、画面を閉じる、メニュー')}${hoi?Object.keys(HKEY).map(k=>K(k.toUpperCase(),TABS[HKEY[k]][0])).join('')+HMOD.map((m,j)=>K('F'+(j+1),'地図：'+MODES[m][0])).join('')+K('← ↑ ↓ →','地図を動かす'):Object.keys(TABS).filter(k=>TABS[k][1]).map(k=>K(TABS[k][1],TABS[k][0])).join('')+K('W A S D','地図を動かす（矢印キーも可）')}${K('Z X C V B','軍を選んでいるとき：前線、攻勢線、突破、防衛線、退却線')}${K('Enter','軍の作戦を開始・中止')}${K('Delete','線を一本ずつ消す')}${K('N','国家方針を開く、閉じる')}${K('M','効果音のオンとオフ')}</table>`}
+function cfgKeys(){const hoi=CFG.keys==='hoi',K=(a,b)=>`<tr><td>${a.split(' ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</td><td>${b}</td></tr>`;return`<table class="ckey">${K('Space','時間の停止と再開')}${K('1 〜 5','時間の速さ')}${K('Esc','選択をやめる、画面を閉じる、メニュー')}${hoi?Object.keys(HKEY).map(k=>K(k.toUpperCase(),TABS[HKEY[k]][0])).join('')+HMOD.map((m,j)=>K('F'+(j+1),'地図：'+MODES[m][0])).join('')+K('← ↑ ↓ →','地図を動かす'):Object.keys(TABS).filter(k=>TABS[k][1]).map(k=>K(TABS[k][1],TABS[k][0])).join('')+K('W A S D','地図を動かす（矢印キーも可）')}${K('Z X C V B','軍を選んでいるとき：前線、攻勢線、突破、防衛線、退却線')}${K('H','選んだ師団を半分だけにする')}${K('Enter','軍の作戦を開始・中止')}${K('Delete','線を一本ずつ消す')}${K('N','国家方針を開く、閉じる')}${K('M','効果音のオンとオフ')}</table>`}
 function cfgView(){const g=CFGL[cfgT];return`<div class="cfg"><nav>${Object.keys(CFGL).map(k=>`<button data-a="ctab:${k}" class="${k===cfgT?'on':''}">${ic(CFGL[k][1])}${CFGL[k][0]}</button>`).join('')}<button data-a="creset" class="crs">${ic('back')}標準に戻す</button></nav><div class="scroll">${cfgT==='snd'?SND.menu0()+'':cfgT==='m3'?G3.menu():cfgT==='ai'?AIC.menu():g[2].map(cfgRow).join('')+(cfgT==='ctl'?'<h4>キーの一覧</h4>'+cfgKeys():'')}</div></div>`}
 UI.cfg=function(){if(document.body.classList.contains('title'))return title('cfg');this.big='cfg';this.run=false;this.show(this.head('設定')+cfgView(),'cfgm',1)};
 const cfgOpen=()=>document.body.classList.contains('title')?$('title').className==='cfg':UI.big==='cfg';
@@ -11732,7 +11753,7 @@ async function njoin(tok,on){const R=await nroom(tok);return new Promise((ok,ng)
 
 // ==== multi.js
 // マルチ。部屋主の画面だけが世界を進め、差分を全員に送る。参加者は自国への命令を送り返す
-const MPVER='ab203f3a88',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
+const MPVER='857ac14e4e',MPSITE='https://atrahistoria.github.io/ferrum-et-fumus/',MPMAX=8,MPWAIT=90e3,MPHOLD=45e3;
 const MPL={on:0,cl:0,host:0,room:0,st:'',run:0,spd:3,acc:0,tok:'',s:0,name:'',P:[],K:{},L:new Map(),ban:new Set(),cfg:{sc:0,hist:1,diff:0,wx:1},lock:0,
  H:null,B:null,seq:0,hold:0,done:new Set(),fx:new Map(),evT:new Map(),chat:[],unread:0,open:0,av:[],busy:'',err:'',ls:0,lb:0,lp:0,pt:0,link:null,sig:null,dirtyM:0};
 // 部屋主が代わりに実行する操作。自国の外に響くもの
